@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits List</title>
+</head>
+<body>
+    <script>
+        fruits = new Array(5)
+        document.write("Enter 5 fruits below")
+        for(i=0; i<5; i++)
+        {
+            fruits[i] = prompt("")
+        }
+
+        list = "<ol>"
+        for(i=0; i<5; i++)
+        {
+            list += "<li>" + fruits[i] + "</li>"
+        }
+        list += "</ol>"
+
+        document.write(list);
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.Graph;
+
+public class AdjListGraph implements Graph {
+
+}

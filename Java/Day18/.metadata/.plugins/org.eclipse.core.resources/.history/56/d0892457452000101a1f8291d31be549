@@ -1,0 +1,25 @@
+package com.cdac.acts.classes;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class MainMobilePhone
+{
+	public static void main(String args[])
+	{
+		Scanner scan = new Scanner(System.in);
+		List<MobilePhone> list = new ArrayList<>();
+		MobilePhone mp = new MobilePhone();
+		
+		char ch;
+		do
+		{
+			
+			
+			System.out.print("\nDo you want to continue(y/n): ");
+			ch = scan.next().charAt(0);
+		}while(ch != 'n');
+		scan.close();
+	}
+}

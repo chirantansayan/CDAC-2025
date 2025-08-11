@@ -1,0 +1,43 @@
+package com.cdac.acts.classes;
+
+import java.util.Date;
+
+public abstract class Account 
+{
+	private int accountNumber;
+	private String accountName;
+	private Date dateOfOpening;
+	private double balance;
+	private static int genAccNo = 0;
+	private  Account() 
+	{
+		super();
+		this.accountNumber= genAccNo++;
+		this.accountName = "";
+		this.dateOfOpening = null;
+		this.balance = 0.0;
+		
+	}
+	private  Account(int accountNumber, String accountName, Date dateOfOpening, double balance) 
+	{
+		super();
+		this.accountNumber = accountNumber;
+		this.accountName = accountName;
+		this.dateOfOpening = dateOfOpening;
+		this.balance = balance;
+	}
+	public abstract applyIntrest()
+	{
+		
+	}
+	@Override
+	public String toString() {
+		return "Account accountNumber=" + accountNumber 
+				+ "\n accountName=" + accountName 
+				+ "\n dateOfOpening="+ dateOfOpening 
+				+ "\n balance=" + balance;
+	}
+	
+}
+
+

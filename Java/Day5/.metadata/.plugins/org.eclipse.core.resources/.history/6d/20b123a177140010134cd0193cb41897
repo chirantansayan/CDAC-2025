@@ -1,0 +1,70 @@
+package com.cdac.acts.banking;
+
+public class Account 
+{
+	private String name;
+	private long accountNo;
+	private double balance;
+	public Account() 
+	{
+		this.name = "";
+		this.accountNo=0;
+		this.balance = 0.0;
+	}
+	public Account(String name, long accountNo, double balance)
+	{	
+		this.name = name;
+		this.accountNo = accountNo;
+		this.balance = balance;
+	}
+	
+	public static void Display(Account accounts[], long accountNoFind)
+	{
+		int ctr = 0;
+		for(int i=0;i<accounts.length;i++)
+		{
+			if(accounts[i].accountNo == accountNoFind)
+			{
+				ctr = 1;
+				System.out.println("Account details are, Name = " + accounts[i].name+"\nAccount Number = "+
+							+accounts[i].accountNo+"\nBalance = "+
+							+accounts[i].balance+"\n");
+				break;
+			}
+		}
+		if(ctr == 0)
+		{
+			System.out.println("No Account Found!");
+		}
+	}
+	public static void withdraw(Account accounts[], long accountNoFind, double amt)
+	{
+		int ctr = 0;
+		for(int i=0; i<accounts.length; i++)
+		{
+			if(accounts[i].accountNo == accountNoFind)
+			{
+				ctr = 1;
+				System.out.println("Balance too Low!");
+				accounts[i].balance = accounts[i].balance - amt;
+				System.out.println("Withdrawl of ₹" + amt + " successful.");
+				break;
+			}
+		}
+	}
+	public static void transfer(Account[] accounts, long accNo1, long accNo2, double amt)
+	{
+		for(int i = 0; i<accounts.length;i++)
+		{
+			if(accounts[i].accountNo == accNo1)
+			{
+			accounts[i].balance = accounts[i].balance - amt;
+			}
+			else if (accounts[i].accountNo == accNo2)
+			{
+				accounts[i].balance = accounts[i].balance + amt;
+			}
+		}
+		System.out.println("Money Transferred successfully! call Display method.");
+	}
+}

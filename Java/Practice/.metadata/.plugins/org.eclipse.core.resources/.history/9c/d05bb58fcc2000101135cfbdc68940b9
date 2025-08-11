@@ -1,0 +1,9 @@
+package com.cdac.acts.exceptions;
+
+public class RatingsException extends RuntimeException
+{
+	public RatingsException(String message)
+	{
+		super(message);
+	}
+}

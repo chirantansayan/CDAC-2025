@@ -1,0 +1,14 @@
+package Account;
+
+public class SavingAccount {
+
+	public SavingAccount() {
+		
+	}
+	
+	public double applyInterest() {
+		 
+		return 0.00;
+	}
+
+}

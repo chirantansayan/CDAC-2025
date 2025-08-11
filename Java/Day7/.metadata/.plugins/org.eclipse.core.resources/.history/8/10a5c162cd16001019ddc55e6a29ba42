@@ -1,0 +1,45 @@
+package com.cdac.acts.employee;
+
+import java.time.LocalDate;
+
+import com.cdac.acts.enummeration.Dept;
+
+public class Employee
+{
+	private long empid;
+	private String name;
+	private String dob;
+	private String doj;
+	
+	public Employee()
+	{
+		this.empid = 0;
+		this.name = "";
+		this.dob = "0000-00-00";
+		this.doj = "0000-00-00";
+	}
+	public Employee(long empid, String name, String dob, String doj)
+	{
+		this.empid = empid;
+		this.name = name;
+		this.dob = dob;
+		this.doj = doj;
+	}
+	
+	public static void gratuity(Employee employee)
+	{
+		int yearsOfService = 0, born = 0, joined = 0;
+		double grat = 0;
+		LocalDate birth = LocalDate.parse(employee.dob);
+		LocalDate join = LocalDate.parse(employee.doj);
+		
+		born = birth.getYear();
+		joined = join.getYear();
+		yearsOfService = joined - born;
+		
+		if(yearsOfService >= 5)
+		{
+			
+		}
+	}
+}

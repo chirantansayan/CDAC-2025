@@ -1,0 +1,31 @@
+package com.cdac.acts.scripts;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ArtOfTesting {
+	public static void main(String args[]) {
+		WebDriver driver = new ChromeDriver();
+
+		try {
+			driver.get("https://artoftesting.com/");
+			Thread.sleep(1000);
+			
+			WebElement obj_search = driver.findElement(By.id("search-modal-input"));
+			obj_search.sendKeys("Testing");
+			Thread.sleep(1000);
+			
+			WebElement obj_click = driver.findElement(By.id("Search"));
+			obj_click.click();
+			Thread.sleep(1000);
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}finally {
+			driver.quit();
+		}
+	}
+}

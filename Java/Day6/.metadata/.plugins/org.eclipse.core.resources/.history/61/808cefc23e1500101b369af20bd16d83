@@ -1,0 +1,9 @@
+package com.cdac.acts.builder;
+
+public class MobileFormat {
+
+	public static void main(String[] args) {
+
+	}
+
+}

@@ -1,0 +1,8 @@
+package com.cdac.acts.classes;
+
+public class SchoolKey
+{
+	protected int rollNo;
+	protected String division;
+	protected String standard;
+}

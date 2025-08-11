@@ -1,0 +1,12 @@
+package com.cdac.acts.comparators;
+
+import java.util.Comparator;
+
+import com.cdac.acts.classes.Accounts;
+
+public class AccNoComparator implements Comparator<Accounts> {
+	@Override
+	public int compare(Accounts acc1, Accounts acc2) {
+		return acc2.getAccNo().compareTo(acc1.getAccNo());
+	}
+}

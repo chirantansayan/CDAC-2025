@@ -1,0 +1,11 @@
+package com.cdac.acts.linkedList;
+
+import java.util.LinkedList;
+
+public class LinkedOperations
+{
+	public static void main(String args[])
+	{
+		List<LinkedOprations> list = new LinkedList<>();
+	}
+}

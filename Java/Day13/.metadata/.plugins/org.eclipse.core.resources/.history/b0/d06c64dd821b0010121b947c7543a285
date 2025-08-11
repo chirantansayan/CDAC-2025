@@ -1,0 +1,18 @@
+package com.cdac.acts;
+
+import java.time.LocalDate;
+
+public class JobSeeker
+{
+	private String registrationId;
+	private String name;
+	private String email;
+	private String password;
+	private LocalDate dateOfBirth;
+	private long aadharId;
+	private long phoneNumber;
+	private LocalDate graduationDate;
+	private Degrees degree;
+	
+	
+}

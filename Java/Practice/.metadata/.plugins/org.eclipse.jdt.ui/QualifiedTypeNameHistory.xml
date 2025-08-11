@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.cdac.acts.enums.ShoeType"/>
+    <fullyQualifiedTypeName name="java.util.Scanner"/>
+    <fullyQualifiedTypeName name="java.lang.management.RuntimeMXBean"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.exceptions.RatingsException"/>
+</qualifiedTypeNameHistroy>

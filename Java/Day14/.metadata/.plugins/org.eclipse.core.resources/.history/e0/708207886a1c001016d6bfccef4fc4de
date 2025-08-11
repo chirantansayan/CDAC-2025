@@ -1,0 +1,48 @@
+package com.cdac.acts.classes;
+
+public class Student extends StudentKey
+{
+	private int rollNo;
+	private String standard;
+	private String division;
+	private String name;
+	
+	public Student()
+	{
+		this.setName("NULL");
+		this.setAge(0);
+	}
+	public Student(int rollNo, String name, int age, String division, String standard)
+	{
+		super(rollNo, division, standard);
+		this.setName(name);
+		this.setAge(age);
+	}
+	
+	public String getName()
+	{
+		return name;
+	}
+	public void setName(String name)
+	{
+		this.name = name;
+	}
+	public int getAge()
+	{
+		return age;
+	}
+	public void setAge(int age)
+	{
+		this.age = age;
+	}
+	
+	@Override
+	public String toString()
+	{
+		return "RollNo: " + this.getRollNo()
+				+ "\nName: " + this.name
+				+ "\nAge: " + this.age
+				+ "\nDivision: " + this.getDivision()
+				+ "\nStandard: " + this.getStandard();
+	}
+}

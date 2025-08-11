@@ -1,0 +1,14 @@
+package collectionPractice;
+
+import java.time.LocalDate;
+
+public class Account {
+
+	int accNo;
+	String accName;
+	AccType accType;
+	LocalDate dateOfOpening; 
+	Double accBalance;
+	
+	
+}

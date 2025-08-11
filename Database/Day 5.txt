@@ -1,0 +1,742 @@
+Assignment – 5
+--------------------------------------------------------------------------------
+1. List sum of salary for each department.
+Query:
+
+select deptno,sum(sal) from emp
+group by deptno;
+
+output:
++--------+----------+
+| deptno | sum(sal) |
++--------+----------+
+|     10 | 10106.25 |
+|     20 | 12560.63 |
+|     30 | 10857.00 |
++--------+----------+
+3 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------
+
+2. List department wise sum sal only if the sum for any department is  > 10000.
+Query:
+Select deptno,sum(sal)
+From emp
+Group by deptno
+Having sum(sal)> 10000;
+
+Output:
++--------+----------+
+| deptno | sum(sal) |
++--------+----------+
+|     10 | 10106.25 |
+|     20 | 12560.63 |
+|     30 | 10857.00 |
++--------+----------+
+3 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------
+
+3. Display job wise sum of salary for all departments (excluding dept 30) whose sum salary is >9000.
+
+Query:
+Select job, Sum(sal)
+From emp
+Where deptno != 30
+Group By job
+Having Sum(sal) > 9000;
+
+Output:
+Empty set (0.00 sec)
+
+--------------------------------------------------------------------------------------
+
+4. Display job wise max sal only for managers, clerks, salesman working in dept 10 and 20. Sort the data by des order of the max salary.
+
+Query:
+Select job, Max(sal)
+From emp
+Where job In('MANAGER', 'CLERK', 'SALESMAN')
+And deptno In(10, 20)
+Group By job
+Order By Max(sal) Desc;
+
+Output:
++---------+----------+
+| job     | Max(sal) |
++---------+----------+
+| MANAGER |  3436.13 |
+| CLERK   |  1501.50 |
++---------+----------+
+2 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------------
+
+5. Display job wise number of employees in all the department with sum salary > 3000
+
+Query:
+Select job,count(*)
+From emp
+Group By job
+Having sum(sal)>3000;
+
+Output:
++-----------+----------+
+| job       | count(*) |
++-----------+----------+
+| CLERK     |        4 |
+| SALESMAN  |        4 |
+| MANAGER   |        3 |
+| ANALYST   |        2 |
+| PRESIDENT |        1 |
++-----------+----------+
+5 rows in set (0.00 sec)
+----------------------------------------------------------------------------------
+
+6. Display the department number having atleast 3 employees in it.
+Query:
+Select deptno 
+From emp
+Group By deptno
+Having Count(*)>=3;
+Output:
++--------+
+| deptno |
++--------+
+|     10 |
+|     20 |
+|     30 |
++--------+
+3 rows in set (0.00 sec)
+
+-----------------------------------------------------------------------------------
+
+8. Display deptno, salary sum and min(sum) for all employees who are managers.
+
+Query:
+Select deptno, Sum(sal), Min(sal)
+From emp
+Where job = 'MANAGER'
+Group By deptno;
+
+Output:
++--------+----------+----------+
+| deptno | Sum(sal) | Min(sal) |
++--------+----------+----------+
+|     10 |  2829.75 |  2829.75 |
+|     20 |  3436.13 |  3436.13 |
+|     30 |  3291.75 |  3291.75 |
++--------+----------+----------+
+3 rows in set (0.00 sec)
+
+---------------------------------------------------------------------------
+
+9. Find sum(sal) for each dept having more than 2 clerk. 
+
+Query:
+Select deptno, Sum(sal)
+From emp 
+Where deptno =Any
+(Select deptno From emp  
+ Where job = 'CLERK' 
+ Group By deptno
+ Having count(*) > 2)
+Group By deptno;
+
+Output:
+Empty set (0.00 sec)
+
+-------------------------------------------------------------------------------
+
+10. Calculate how many employees earn sal more than 1500 in each dept.
+
+Query:
+Select deptno,Count(*) 
+From emp
+Where sal>1500
+Group By deptno;
+Output:
++--------+----------+
+| deptno | Count(*) |
++--------+----------+
+|     10 |        3 |
+|     20 |        3 |
+|     30 |        3 |
++--------+----------+
+3 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------
+11. Display all employees who earn sal more that Allen earns.
+Query:
+Select * From emp
+Where sal> 
+(Select sal 
+From emp 
+Where ename = 'ALLEN');
+
+Output:
++-------+-------+-----------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB       | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+-----------+------+------------+---------+------+--------+
+|  7566 | JONES | MANAGER   | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7698 | BLAKE | MANAGER   | 7839 | 1981-05-01 | 3291.75 | NULL |     30 |
+|  7782 | CLARK | MANAGER   | 7839 | 1981-06-09 | 2829.75 | NULL |     10 |
+|  7788 | SCOTT | ANALYST   | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7839 | KING  | PRESIDENT | NULL | 1981-11-17 | 5775.00 | NULL |     10 |
+|  7902 | FORD  | ANALYST   | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+-----------+------+------------+---------+------+--------+
+6 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------
+
+12. Display all employees who are working in Smith's department.
+
+Query:
+Select * From emp
+Where deptno = 
+(Select deptno From emp
+ Where ename = 'SMITH');
+ 
+Output:
++-------+-------+---------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB     | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+---------+------+------------+---------+------+--------+
+|  7369 | SMITH | CLERK   | 7902 | 1980-12-17 |  924.00 | NULL |     20 |
+|  7566 | JONES | MANAGER | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7788 | SCOTT | ANALYST | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7876 | ADAMS | CLERK   | 7788 | 1983-01-12 | 1270.50 | NULL |     20 |
+|  7902 | FORD  | ANALYST | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+---------+------+------------+---------+------+--------+
+5 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------ 
+
+13. Display all employees who earn salary < Scott and salary > Adams sal.
+
+Query:
+Select * From emp
+Where sal >
+(Select sal From emp
+ Where ename = 'ADAMS')
+And sal <
+(Select sal From emp
+ Where ename = 'SCOTT');
+
+Output:
++-------+--------+----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB      | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+----------+------+------------+---------+---------+--------+
+|  7499 | ALLEN  | SALESMAN | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER  | 7839 | 1981-04-02 | 3436.13 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER  | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER  | 7839 | 1981-06-09 | 2829.75 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7934 | MILLER | CLERK    | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+----------+------+------------+---------+---------+--------+
+8 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------ 
+ 
+14. Display all employees with salary > either Ward's  salary or Blake's sal.
+
+Query:
+Select * From emp
+Where sal >ANY (Select sal 
+From emp Where ename in ('WARD','BLAKE')); 
+Output:
++-------+--------+-----------+------+------------+---------+--------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM   | DEPTNO |
++-------+--------+-----------+------+------------+---------+--------+--------+
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 | 300.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3436.13 |   NULL |     20 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3291.75 |   NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2829.75 |   NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |   NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |   NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |   0.00 |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |   NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |   NULL |     10 |
++-------+--------+-----------+------+------------+---------+--------+--------+
+9 rows in set (0.00 sec)
+-------------------------------------------------------------------------------------------
+
+15. Display all employees who earn more than average sal of dept 10.
+Query:
+Select * From emp
+Where sal >(Select avg(sal) From emp
+Where deptno = 10);
+Output:
++-------+-------+-----------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB       | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+-----------+------+------------+---------+------+--------+
+|  7566 | JONES | MANAGER   | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7788 | SCOTT | ANALYST   | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7839 | KING  | PRESIDENT | NULL | 1981-11-17 | 5775.00 | NULL |     10 |
+|  7902 | FORD  | ANALYST   | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+-----------+------+------------+---------+------+--------+
+4 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------------
+
+16. Display all employees who are working in research department.
+
+Query:
+Select * From emp
+Where deptno = 
+(Select deptno From dept
+ Where dname = 'RESEARCH');
+ 
+Output:
++-------+-------+---------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB     | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+---------+------+------------+---------+------+--------+
+|  7369 | SMITH | CLERK   | 7902 | 1980-12-17 |  924.00 | NULL |     20 |
+|  7566 | JONES | MANAGER | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7788 | SCOTT | ANALYST | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7876 | ADAMS | CLERK   | 7788 | 1983-01-12 | 1270.50 | NULL |     20 |
+|  7902 | FORD  | ANALYST | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+---------+------+------------+---------+------+--------+
+5 rows in set (0.02 sec)
+
+----------------------------------------------------------------------------- 
+
+17. Display deptno, sum of salary  and min(sal) for all employees who are managers.
+
+Query:
+Select deptno, Sum(sal), Min(sal)
+From emp
+Where job = 'MANAGER'
+Group By deptno;
+
+Output:
++--------+----------+----------+
+| deptno | Sum(sal) | Min(sal) |
++--------+----------+----------+
+|     10 |  2829.75 |  2829.75 |
+|     20 |  3436.13 |  3436.13 |
+|     30 |  3291.75 |  3291.75 |
++--------+----------+----------+
+3 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------
+
+18. Write a query which will display dept no and dept names to which no employee is assigned dept  . Use emp and dept table.
+Query:
+Select deptno, dname
+From dept 
+Where deptno not IN (Select deptno From emp);  
+Output:
++--------+------------+
+| deptno | dname      |
++--------+------------+
+|     40 | OPERATIONS |
++--------+------------+
+1 row in set (0.00 sec)
+---------------------------------------------------------------------------------------
+
+Create following tables and solve the  queries
+1. create table category(cid int primary key auto_increment, cname varchar (15) unique not null, description varchar(30))
+-----------------------------------------------------          
+cid    cname                   description
+------------------------------------------------------
+1      chips                   very crunchy
+2      chocolate               very chocolaty
+3      snacks                  yummy
+4      cold drinks             thanda thanda cool cool
+
+Query:
+Create table category( cid int primary key auto_increment,
+cname varchar(15) unique not null,
+description varchar(30));
+Output:
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| cid         | int         | NO   | PRI | NULL    | auto_increment |
+| cname       | varchar(15) | NO   | UNI | NULL    |                |
+| description | varchar(30) | YES  |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.01 sec)
+
+Insert into category(cname, description) values ('chips',"very crunchy"),
+('chocolate',"very chocolaty"),
+('snacks',"yummy"),
+('cold drinks',"thanda thanda cool cool");
+
++-----+-------------+-------------------------+
+| cid | cname       | description             |
++-----+-------------+-------------------------+
+|   1 | chips       | very crunchy            |
+|   2 | chocolate   | very chocolaty          |
+|   3 | snacks      | yummy                   |
+|   4 | cold drinks | thanda thanda cool cool |
++-----+-------------+-------------------------+
+4 rows in set (0.00 sec)
+-------------------------------------------------------------------------------
+
+2. create table Product(pid  int primary key, pname varchar (20), price float (6,2) default 20.00, qty int check(qty>0)   cid int  ,   sid int,   constraint fk_cid foreign key(cid) references category(cid) on delete set null, 
+ constraint fk_sid foreign key(sid) references salesman(sid));
+--------------------------------------------------------------------------------------------
+   prodid      pname               qty           price           cid            sid 
+----------------------------------------------------------------------------------------------
+   123           lays               30           30.00            1              12
+   111           pepsi              40           50.00            4              11
+   134           nachos             50           50.00            1              12
+   124           dairy milk         40           60.00            2              14 
+   125           pringles           40           60.00            1              14
+   213           Sketch Pens        56          150.00           null            11
+   167           eraser             90            5.00           null           null
+
+Query Create:
+Create Table product
+(
+ pid int,
+ pname varchar(20),
+ price float(6, 2) Default 20.00,
+ qty int Check(qty > 0),
+ cid int,
+ sid int,
+ Constraint pk_pid Primary Key(pid),
+ Constraint fk_cid Foreign Key(cid)
+ References category(cid)
+ On Delete Set NULL,
+ Constraint fk_sid Foreign Key(sid)
+ References salesman1(sid)
+);
+
+Output:
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pid   | int         | NO   | PRI | NULL    |       |
+| pname | varchar(20) | YES  |     | NULL    |       |
+| price | float(6,2)  | YES  |     | 20.00   |       |
+| qty   | int         | YES  |     | NULL    |       |
+| cid   | int         | YES  | MUL | NULL    |       |
+| sid   | int         | YES  | MUL | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+Query Insert:
+Insert Into product
+Values(123, 'lays', 30.00, 30, 1, 12),
+      (111, 'pepsi', 50.00, 40, 4, 11),
+	  (134, 'nachos', 50.00, 50, 1, 12),
+	  (124, 'dairy milk', 60.00, 40, 2, 14),
+	  (125, 'pringles', 60.00, 40, 1, 14),
+	  (213, 'Sketch Pens', 150.00, 56, null, 11),
+	  (167, 'eraser', 5.00, 90, null, null);
+	  
+Output:
++-----+-------------+--------+------+------+------+
+| pid | pname       | price  | qty  | cid  | sid  |
++-----+-------------+--------+------+------+------+
+| 111 | pepsi       |  50.00 |   40 |    4 |   11 |
+| 123 | lays        |  30.00 |   30 |    1 |   12 |
+| 124 | dairy milk  |  60.00 |   40 |    2 |   14 |
+| 125 | pringles    |  60.00 |   40 |    1 |   14 |
+| 134 | nachos      |  50.00 |   50 |    1 |   12 |
+| 167 | eraser      |   5.00 |   90 | NULL | NULL |
+| 213 | Sketch Pens | 150.00 |   56 | NULL |   11 |
++-----+-------------+--------+------+------+------+
+7 rows in set (0.00 sec)
+
+-----------------------------------------------------------------------------------------
+
+3. create table salesman(sid int primary key, sname varchar (15) unique not null, city varchar(15))
+--------------------------------- 
+sid     sname           city
+---------------------------------
+11      Rahul           Pune
+12      Kirti           Mumbai
+13      Prasad          Nashik
+14      Arnav           Amravati
+Query:
+Create table salesman1(sid int primary key,
+ sname varchar(15) unique not null,
+ city varchar(15));
+ 
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| sid   | int         | NO   | PRI | NULL    |       |
+| sname | varchar(15) | NO   | UNI | NULL    |       |
+| city  | varchar(15) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+Insert into salesman1 values(11, 'Rahul', 'Pune'),
+(12,'kriti','Mumbai'),
+(13,'Prasad','Nashik'),
+(14,'Arnav','Amravati');
+Output:
++-----+--------+----------+
+| sid | sname  | city     |
++-----+--------+----------+
+|  11 | Rahul  | Pune     |
+|  12 | kriti  | Mumbai   |
+|  13 | Prasad | Nashik   |
+|  14 | Arnav  | Amravati |
++-----+--------+----------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------------------
+1. List all pid, pname, cid, cname  with category chips
+
+Query:
+Select pid, pname, p.cid, cname
+From product p, category c
+Where p.cid = c.cid
+And cname = 'Chips';
+
+Output:
++-----+----------+------+-------+
+| pid | pname    | cid  | cname |
++-----+----------+------+-------+
+| 123 | lays     |    1 | chips |
+| 125 | pringles |    1 | chips |
+| 134 | nachos   |    1 | chips |
++-----+----------+------+-------+
+3 rows in set (0.00 sec)
+
+-----------------------------------------------------------------------------------
+
+2. Display all products sold by kriti
+Query:
+Select * from product
+where sid = (Select sid from salesman1
+where sname = 'kriti'); 
+Output:
++-----+--------+-------+------+------+------+
+| pid | pname  | price | qty  | cid  | sid  |
++-----+--------+-------+------+------+------+
+| 123 | lays   | 30.00 |   30 |    1 |   12 |
+| 134 | nachos | 50.00 |   50 |    1 |   12 |
++-----+--------+-------+------+------+------+
+2 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------------
+3. Display all salesmen who did not sell any product
+
+Query:
+Select * From salesman1
+Where sid Not In
+(Select sid From product
+ Where sid Is Not NULL);
+ 
+Output:
++-----+--------+--------+
+| sid | sname  | city   |
++-----+--------+--------+
+|  13 | Prasad | Nashik |
++-----+--------+--------+
+1 row in set (0.00 sec)
+
+-------------------------------------------------------------------------------------
+
+4. Display all category for which no product is assigned
+Query:
+Select * From category
+Where cid Not In(Select cid from product
+ where cid is not NULL);
+Output:
++-----+--------+-------------+
+| cid | cname  | description |
++-----+--------+-------------+
+|   3 | snacks | yummy       |
++-----+--------+-------------+
+1 row in set (0.00 sec)
+---------------------------------------------------------------------------
+
+5. Display all products to which  category is  not assigned
+
+Query:
+Select * From product
+Where cid Is NULL;
+
+Output:
++-----+-------------+--------+------+------+------+
+| pid | pname       | price  | qty  | cid  | sid  |
++-----+-------------+--------+------+------+------+
+| 167 | eraser      |   5.00 |   90 | NULL | NULL |
+| 213 | Sketch Pens | 150.00 |   56 | NULL |   11 |
++-----+-------------+--------+------+------+------+
+2 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------
+
+6. List all salesmen who live  in city where  name starts with P or N
+
+Query:
+Select * From salesman
+Where regexp_like(city, '^[PN].*');
+
+Output:
++-----+----------+--------+------------+
+| sid | sname    | city   | experience |
++-----+----------+--------+------------+
+|  11 | Seema    | Pune   |          8 |
+|  12 | Shailesh | Nagpur |          7 |
+|  13 | Rakhi    | Pune   |          2 |
++-----+----------+--------+------------+
+3 rows in set (0.02 sec)
+
+---------------------------------------------------------------------------------------
+
+ 19. Try all TCL commands. 
+
+Query Autocommit:
+Set Autocommit = 0;
+
+Delete From emp
+Where ename = 'ADAMS';
+
+Output:
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3436.13 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2829.75 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+13 rows in set (0.00 sec)
+
+Query Rollback:
+Rollback;
+
+Output:
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3436.13 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2829.75 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.00 sec)
+
+Query Savepoint:
+Delete From emp100
+Where job = 'MANAGER';
+
+Savepoint s;
+
+Output:
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+11 rows in set (0.00 sec)
+
+Query Delete:
+Delete From emp100
+Where deptno = 30;
+
+Output:
++-------+--------+-----------+------+------------+---------+------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+--------+-----------+------+------------+---------+------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 | NULL |     20 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 | NULL |     10 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 | NULL |     20 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 | NULL |     10 |
++-------+--------+-----------+------+------------+---------+------+--------+
+6 rows in set (0.00 sec)
+
+Query Rollback to Save:
+Rollback To s;
+
+Output:
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+11 rows in set (0.00 sec)
+
+Query Rollback:
+Rollback;
+
+Output:
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3436.13 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2829.75 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.00 sec)
+
+Query Commit:
+Delete From emp100
+Where deptno = 30;
+
+Commit;
+
+Output:
++-------+--------+-----------+------+------------+---------+------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+--------+-----------+------+------------+---------+------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 | NULL |     20 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2829.75 | NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 | NULL |     10 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 | NULL |     20 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 | NULL |     10 |
++-------+--------+-----------+------+------------+---------+------+--------+
+8 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------------------END-------------------------------------------------------------------------------

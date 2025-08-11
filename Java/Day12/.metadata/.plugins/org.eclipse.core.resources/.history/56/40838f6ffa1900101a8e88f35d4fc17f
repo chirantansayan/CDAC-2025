@@ -1,0 +1,32 @@
+package com.cdac.acts.classes;
+
+import java.time.LocalDate;
+import java.util.Date;
+
+public class Accounts 
+{
+	private String accNo;
+	private String accName;
+	private double balance;
+	private LocalDate dateOfOpening;
+	public Accounts() 
+	{
+		super();
+	}
+	public Accounts(String accNo, String accName, double balance, String dateOfOpening) {
+		super();
+		this.accNo = accNo;
+		this.accName = accName;
+		this.balance = balance;
+		this.dateOfOpening = LocalDate.parse(dateOfOpening);
+	}
+	@Override
+	public String toString() {
+		return "Accounts [accNo=" + accNo 
+				+ "\n accName=" + accName 
+				+ "\n balance=" + balance 
+				+ "\n dateOfOpening="
+				+ dateOfOpening + "]";
+	}
+	
+}

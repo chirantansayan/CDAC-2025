@@ -1,0 +1,9 @@
+package com.cdac.acts.menus;
+
+public class StudMenu
+{
+	public static void main(String[] args)
+	{
+		System.out.println("Hello World");
+	}
+}

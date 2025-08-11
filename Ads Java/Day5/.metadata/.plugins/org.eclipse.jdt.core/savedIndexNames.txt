@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\Users\dac\Desktop\DACBatch1\Ads Java\Day5\.metadata\.plugins\org.eclipse.jdt.core
+1865797976.index
+4001643149.index
+1092285197.index

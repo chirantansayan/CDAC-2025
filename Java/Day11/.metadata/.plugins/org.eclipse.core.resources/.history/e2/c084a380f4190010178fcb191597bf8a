@@ -1,0 +1,31 @@
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Scanner;
+
+public class listLinked1
+{
+	public static void main(String...args)
+	{
+		Scanner scanner = new Scanner(System.in);
+		List <Double> numbers = new LinkedList<Double>();
+		int count = 0;
+		System.out.println("Enter numbers: ");
+		
+		do {
+			double numbers1 = scanner.nextDouble();
+			numbers.add(numbers1);
+			count = count +1;
+		}while( count < 5);
+		System.out.println("before removal************************ \n" +numbers);
+	   numbers.remove(2);
+	   System.out.println("after removal************************* \n"+ numbers);
+	   numbers.add(3,35.00);
+	   System.out.println("after adding element************************* \n"+ numbers);
+	   System.out.println("Number at index 2 : "+numbers.get(2));
+	   System.out.println("modification at index 2 : "+numbers.set(2,55555555.00));
+
+		 
+			scanner.close();
+	}
+}	

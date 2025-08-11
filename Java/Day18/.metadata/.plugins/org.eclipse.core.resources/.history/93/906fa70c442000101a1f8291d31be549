@@ -1,0 +1,13 @@
+package com.cdac.acts.classes;
+
+public class MobilePhone
+{
+	private String serialNo;
+	private String brand;
+	private String os;
+	private String color;
+	private float price;
+	private int ram;
+	
+	
+}

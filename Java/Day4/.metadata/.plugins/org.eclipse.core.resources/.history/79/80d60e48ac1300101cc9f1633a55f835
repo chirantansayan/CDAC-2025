@@ -1,0 +1,57 @@
+package com.cdac.acts.menus;
+import java.util.Scanner;
+public class StudMenu
+{
+		private long rollNo;
+		private String name;
+		private int marks;
+		
+		// Default ctor
+		public StudMenu() 
+		{
+			this.rollNo = 0;
+			this.name = "";
+			this.marks = 0;
+		}
+
+
+		/**
+		 * @param rollNo
+		 * @param name
+		 * @param marks
+		 */
+		public StudMenu(long rollNo, String name, int marks) {
+			
+			this.rollNo = rollNo;
+			this.name = name;
+			this.marks = marks;
+		}
+		public static void main (String []args)
+		{
+			long rollNo;
+			String name;
+			int marks,ch;
+			Scanner sc = new Scanner(System.in);
+			System.out.println("Enter your choice: 1.Add student 2.Print Student by roll 3.Print sorted details by marks :");
+			ch = sc.nextInt();
+			StudMenu sarr[] = new StudMenu[5];
+			switch(ch)
+			{
+				case 1:
+					for(int i=0;i<5;i++)
+					{
+						
+						System.out.println("Enter the details of Student: ");
+						rollNo = sc.nextLong();
+						name = sc.next();
+						marks = sc.nextInt();
+						sarr[i]= new StudMenu(rollNo,name,marks);
+					}
+			}
+			
+			
+		}
+
+		
+}
+

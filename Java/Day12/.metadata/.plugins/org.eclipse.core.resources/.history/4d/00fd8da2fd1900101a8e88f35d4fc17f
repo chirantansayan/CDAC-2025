@@ -1,0 +1,15 @@
+package com.cdac.acts.comparators;
+
+import java.util.Comparator;
+
+import com.cdac.acts.classes.Accounts;
+public class balanceComparator implements Comparator <Accounts>
+{0
+	@Override
+	public int compare(Accounts acc1, Accounts acc2)
+	{
+		Double d1 = new d1(acc1.getBalance());
+		Double d2 = new d2(acc2.getBalance());
+		return d1.compareTo(d2);
+	}
+}

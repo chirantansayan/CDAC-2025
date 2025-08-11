@@ -1,0 +1,23 @@
+package com.cdac.acts.main;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.cdac.acts.fruits.Fruits;
+
+public class FruitsMain 
+{
+	public static void main(String []args) 
+	{
+		List <Fruits> arraylist = new ArrayList<>();
+		arraylist.add(new Fruits("Banana","Yellow",60,12));
+		arraylist.add(new Fruits("Apple","Red",80.33,10));
+		arraylist.add(new Fruits("Strawberry","Red",100.66,20));
+		arraylist.add(new Fruits("Watermellon","Green",40,5));
+		System.out.println("*****************************Before Removal:"+arraylist);
+		arraylist.remove(3);
+		System.out.println("******************************After Removal:"+arraylist);
+         
+		
+	}
+}

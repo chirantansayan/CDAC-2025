@@ -1,0 +1,9 @@
+package com.cdac.acts.classes.exceptions;
+
+public class AadharIdException extends RuntimeException
+{
+	public AadharIdException(String message)
+	{
+		super(message);
+	}
+}

@@ -1,0 +1,8 @@
+package com.cdac.acts.classes;
+
+public class BTNode 
+{
+	public int data;
+	public BTNode leftchild;
+	public BTNode rightchild;
+}

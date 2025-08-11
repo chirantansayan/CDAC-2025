@@ -1,0 +1,9 @@
+package com.cdac.acts.scripts;
+
+public class FirstScript
+{
+	public static void main(String args[])
+	{
+		
+	}
+}

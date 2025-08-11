@@ -1,0 +1,20 @@
+package com.cdac.acts.main;
+
+import java.util.Scanner;
+
+import com.cdac.acts.classes.Shape;
+import com.cdac.acts.classes.shapes.*;
+
+public class MainShape
+{
+	public static void main(String args[])
+	{
+		Scanner scan = new Scanner(System.in);
+		Shape circle = new Circle();
+		Shape rectangle = new Rectangle();
+		
+		Circle circ = (Circle) circle;
+		
+		scan.close();
+	}
+}

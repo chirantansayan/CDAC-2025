@@ -1,0 +1,9 @@
+package com.cdac.acts.association;
+
+public class Address 
+{
+	private String houseNo;
+	private String laneNo;
+	private String area;
+	private String pincode;
+}

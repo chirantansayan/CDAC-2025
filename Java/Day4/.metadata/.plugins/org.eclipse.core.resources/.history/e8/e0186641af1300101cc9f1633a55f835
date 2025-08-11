@@ -1,0 +1,111 @@
+package com.cdac.acts.menus;
+import java.util.Scanner;
+public class StudMenu
+{
+		private long rollNo;
+		private String name;
+		private int marks;
+		
+		// Default ctor
+		public StudMenu() 
+		{
+			this.rollNo = 0;
+			this.name = "";
+			this.marks = 0;
+		}
+
+
+		/**
+		 * @param rollNo
+		 * @param name
+		 * @param marks
+		 */
+		public StudMenu(long rollNo, String name, int marks) {
+			
+			this.rollNo = rollNo;
+			this.name = name;
+			this.marks = marks;
+		}
+		public void Sort(StudMenu[] sarr)
+		{
+			int i,j;
+			StudMenu temp;
+			for(i = 0;i<2;i++)
+			{
+				for(j = i+1;j<2;j++)
+				{
+					if (sarr[i].marks > sarr[j].marks)
+					{
+						temp = sarr[i];
+						sarr[i] = sarr[j];
+						sarr[j] = temp;
+					}
+				}
+			}
+			
+		}
+		@Override
+		public String toString() {
+			return "StudMenu [rollNo=" + rollNo + ", name=" + name + ", marks=" + marks + "]";
+		}
+
+
+		public static void main (String []args)
+		{
+			StudMenu men = new StudMenu();
+			long rollNo;
+			String name;
+			int marks,ch;
+			String choice;
+			Scanner sc = new Scanner(System.in);
+			StudMenu[] sarr = new StudMenu[2];
+			do
+			{
+			System.out.println("Enter your choice: 1.Add student 2.Print Student by roll 3.Print sorted details by marks :");
+			ch = sc.nextInt();
+			switch(ch)
+			{
+				case 1:
+					for(int i=0;i<2;i++)
+					{
+						
+						System.out.println("Enter the details of Student: ");
+						rollNo = sc.nextLong();
+						name = sc.next();
+						marks = sc.nextInt();
+						sarr[i]= new StudMenu(rollNo,name,marks);
+					}
+					break;
+				case 2:
+					System.out.println("Enter roll number to search");
+					rollNo = sc.nextLong();
+					for(int i = 0;i<2;i++)
+					{
+						if( sarr[i].rollNo == rollNo)
+						{
+						System.out.println(sarr[i]);
+						}
+					}
+					break; 
+				case 3:
+					for(int i = 0;i<2;i++)
+					{
+						System.out.println(sarr[i]);
+					}
+					break;
+				case 4:
+					System.out.println("Exiting................");
+					men.exit(0);
+					default:
+						System.out.println("Invalid Input!");
+			}
+			System.out.println("Do you want to continue (y/n)");
+			choice = sc.next();
+			}while(!choice.equalsIgnoreCase("n"));
+			
+			sc.close();
+		}
+
+		
+}
+

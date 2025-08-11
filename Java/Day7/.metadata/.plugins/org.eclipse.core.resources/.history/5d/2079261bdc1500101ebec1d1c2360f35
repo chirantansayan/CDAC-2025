@@ -1,0 +1,93 @@
+package com.cdac.acts.tester;
+
+import java.util.Scanner;
+import java.time.LocalDate;
+
+import com.cdac.acts.enummeration.Course;
+
+public class Student
+{
+		private long rollNo;
+		private String name;
+		private String dob;
+		private Course course;
+		
+		public Student() 
+		{
+			this.rollNo = 0;
+			this.name = "";
+			this.dob = "0000-00-00";
+			this.course = null;
+		}
+		
+		public void setRollNo(long rollNo)
+		{
+			this.rollNo = rollNo;
+		}
+		public void setName(String name)
+		{
+			this.name = name;
+		}
+		public void setMarks(int marks)
+		{
+			this.marks = marks;
+		}
+		public void setCourse(Course course)
+		{
+			this.course = course;
+		}
+
+		@Override
+		public String toString()
+		{
+			return "Student [rollNo=" + rollNo 
+					+ ", name=" + name 
+					+ ", marks=" + marks 
+					+ ", course=" 
+					+ course + "]";
+		}
+		public static void Sort(Student[] sarr)
+		{
+			int i,j;
+			Student temp;
+			for(i = 0;i<2;i++)
+			{
+				for(j = i+1;j<2;j++)
+				{
+					if (sarr[i].marks > sarr[j].marks)
+					{
+						temp = sarr[i];
+						sarr[i] = sarr[j];
+						sarr[j] = temp;
+					}
+				}
+			}	
+		}
+
+		public static void main (String []args)
+		{
+			LocalDate localDate;
+			Scanner sc = new Scanner(System.in);
+			long rollNo = 0;
+			String name = null;
+			String dob = null;
+			Student student= new Student();
+			
+				
+					{ 
+						String courseChoice;
+						System.out.println("Enter the details of Student: ");
+						student.setRollNo(rollNo);
+						student.setName(name);
+						student.setMarks(marks);
+						courseChoice = sc.nextLine();
+						student.setCourse(Course.valueOf(courseChoice));
+					}
+					
+			
+			sc.close();
+		}
+
+		
+}
+

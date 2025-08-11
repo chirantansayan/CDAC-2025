@@ -1,0 +1,9 @@
+package com.cdac.acts.classes;
+
+public class LeafNodes
+{
+	public int leafCount(BTNode root)
+	{
+		
+	}
+}

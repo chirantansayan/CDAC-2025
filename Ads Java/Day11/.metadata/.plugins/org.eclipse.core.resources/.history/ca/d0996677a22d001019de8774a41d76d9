@@ -1,0 +1,9 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.HashTable;
+
+public class HashTableOP {
+	public static void test01(HashTable ht) {
+		
+	}
+}

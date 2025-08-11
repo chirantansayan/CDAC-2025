@@ -1,0 +1,15 @@
+package com.cdac.acts.classes;
+
+import java.util.Date;
+
+import com.cdac.acts.enums.BookType;
+
+public class BookDetails 
+{
+	private String title;
+	private BookType bookType;
+	private double price;
+	private Date publishedDate;
+	private String authorName;
+	private int quantity;
+}

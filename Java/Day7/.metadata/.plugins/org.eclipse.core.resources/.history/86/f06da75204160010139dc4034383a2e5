@@ -1,0 +1,39 @@
+package com.cdac.acts.Person;
+
+
+import java.time.LocalDate;
+
+import com.cdac.acts.Person.Address;
+public class Person 
+{
+	private String aadhaar;
+	private String name;
+	private String dob;
+	private Address address;
+	private static final String FORMAT = "yyyy-dd-MM";
+	public Person() 
+	{
+		this.aadhaar = "";
+		this.name = "";
+		this.dob = "0000-00-00";
+		this.address = null;
+	}
+	public Person(String aadhaar, String name, String dob, Address address) 
+	{
+		this.aadhaar = aadhaar;
+		this.name = name;
+		this.dob = dob;
+		this.address = address;
+	}
+	public static int CalcAge(Person person) 
+	{
+		LocalDate localDate = LocalDate.parse(person.dob);
+		int year1,year2;
+		int age=0;
+		year1 = localDate.getYear(); 
+		localDate  = LocalDate.now();
+		year2 = localDate.getYear();
+		age = (100-year1)+year2;
+		return age;
+	}
+}

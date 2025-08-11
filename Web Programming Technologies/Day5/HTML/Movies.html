@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+</head>
+<body>
+    <script>
+        movies = [];
+        size = 3;
+        for(i=0; i<size; i++)
+        {
+            var n = prompt("Enter movie " + (i+1) + " name");
+            var p = parseFloat(prompt("Enter the price"));
+            var s = parseInt(prompt("Enter no. of seats"));
+            movie = {
+                name: n,
+                price: p,
+                seat: s
+            };
+            movies.push(movie);
+        }
+
+        table = "<table><tr><th>Name</th><th>Price</th><th>Seat</th></tr>";
+        for(i=0; i<movies.length; i++)
+        {
+            table += "<tr><td>" + movies[i].name + "</td><td>" + movies[i].price + "</td><td>" + movies[i].seat + "</td></tr>";
+        }
+        table += "</table>";
+        document.write(table);
+    </script>
+</body>
+</html>

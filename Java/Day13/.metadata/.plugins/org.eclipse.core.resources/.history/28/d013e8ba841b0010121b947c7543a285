@@ -1,0 +1,92 @@
+package com.cdac.acts.classes.main;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.Account;
+import com.cdac.acts.classes.comparators.AccDateComparator;
+import com.cdac.acts.classes.comparators.AccNoComparator;
+import com.cdac.acts.classes.exceptions.CreateAccountNotFoundException;
+import com.cdac.acts.classes.exceptions.MinBalException;
+
+public class JobPortal
+{
+	public static void main(String args[])
+	{
+		try (Scanner sc = new Scanner(System.in))
+		{
+			char ch;
+			int choice;
+			do
+			{
+				System.out.println("1. Add account\r\n" + "2. Print all accounts\r\n" + "3. Print account by no\r\n"
+						+ "4. Transfer funds\r\n" + "5. Remove account by no\r\n" + "6. Apply interest\r\n"
+						+ "7. Sort by accNo ascending\r\n"
+						+ "8. Sort by Date of opening\r\n");
+				System.out.println("Please enter your choice");
+				choice = sc.nextInt();
+				sc.nextLine();
+
+				switch(choice)
+				{
+				case 1:
+				{
+					System.out.println("Please enter Account Number");
+					String accNo = sc.next();
+					System.out.println("Please enter name");
+					String accName = sc.next();
+					System.out.println("Please enter dob in yyyy-mm-dd format");
+					String dob = sc.next();
+					LocalDate localDate = LocalDate.parse(dob);
+					System.out.println("Please enter balance");
+					Double balance = sc.nextDouble();
+					accountsList.add(new Account(accNo, accName, localDate, balance));
+					break;
+				}
+				case 2:
+				{
+					
+					break;
+				}
+				case 3:
+				{
+					
+					break;
+				}
+				case 4:
+				{
+					
+					break;
+				}
+				case 5:
+				{
+					
+					break;
+				}
+				case 6:
+				{
+					
+					break;
+				}
+				case 7:
+				{
+					
+					break;
+				}
+				case 8:
+				{
+					
+					break;
+				}
+				default :
+				{
+					System.out.println("Wrong choice!");
+				}
+				}
+				System.out.print("\nDo you want to continue(y/n): ");
+				ch = sc.next().charAt(0);
+			} while (ch != 'n');
+		}
+	}
+}

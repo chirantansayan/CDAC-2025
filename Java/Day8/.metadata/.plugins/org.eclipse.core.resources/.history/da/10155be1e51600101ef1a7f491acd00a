@@ -1,0 +1,28 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.classes.employees.Employee;
+
+public class ContractEmployee extends Employee
+{
+	private int duration;
+	private double amount;
+
+	public ContractEmployee()
+	{
+		this.duration = 0;
+		this.amount = 0;						
+	}
+	@Override
+	public void calcSal(float rate) 
+	{
+		this.amount = this.duration * rate;
+	}
+	@Override
+	public String toString() {
+		return "Contract Employee ID = " + empid 
+				+ "\nContract Employee Name = " + name 
+				+ "\nContract Employee Amount = " + salary 
+				+ "\nContract Employee Address = " + address
+				+ "\nContract Employee Duration = "+ duration;
+	}
+}

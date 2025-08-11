@@ -1,0 +1,20 @@
+package com.cdac.acts.array;
+
+public class ArrayPrinter 
+{
+	public static void printArray(int[] arr) 
+	{
+		
+	}
+	public static void printArrray(String[] arr) 
+	{
+		
+	}
+
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

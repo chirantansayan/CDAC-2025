@@ -1,0 +1,35 @@
+package com.cdac.acts.strings;
+
+import java.util.Scanner;
+
+public class WordPresent {
+	public static void Word(String str1)
+	{
+		char arr[] = new char[str1.length()];
+		/*for(int i = 0; i<str1.length(); i++)
+		{
+			if()
+			{
+				
+			}
+		}*/
+	}
+
+	public static void main(String[] args) {
+		/*Scanner scanner = new Scanner(System.in);
+		String str;
+		str = scanner.nextLine();
+		
+		String array[] = str.split(" ");
+		for(int i = 0; i<array.length; i++)
+		{
+			
+		}
+		
+		
+		scanner.close();*/
+		char a = 'z';
+		System.out.println((int)a);
+		}
+
+}

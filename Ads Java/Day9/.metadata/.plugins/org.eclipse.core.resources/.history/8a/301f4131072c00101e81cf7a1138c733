@@ -1,0 +1,24 @@
+package com.cdac.acts.search;
+
+public class BinarySearch 
+{
+	public boolean search(int[] arr, int element)
+	{
+		int low =0, high = arr.length-1;
+		int mid = low + (high - low)/2;
+		if(element < arr[mid])
+		{
+			high = mid - 1;
+		}
+		else
+		{
+			low = mid + 1;
+		}
+		if(element == arr[mid])
+		{
+			return true;
+		}
+		return false;
+		
+	}
+}

@@ -1,0 +1,32 @@
+package com.cdac.acts.stock;
+
+public class Item
+{
+	private long itemCode;
+	private String itemName;
+	private double price;
+	private int quantity;
+	
+	public long getItemCode()
+	{
+		return itemCode;
+	}
+	public String getItemName()
+	{
+		return itemName;
+	}
+	public double getPrice()
+	{
+		return price;
+	}
+	public int getQuantity()
+	{
+		return quantity;
+	}
+	
+	@Override
+	public String toString()
+	{
+		
+	}
+}

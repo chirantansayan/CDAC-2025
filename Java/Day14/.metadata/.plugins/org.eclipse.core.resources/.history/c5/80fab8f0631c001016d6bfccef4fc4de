@@ -1,0 +1,9 @@
+package com.cdac.acts.validations;
+
+public class BookQuantityExceeded extends RuntimeException
+{
+	public BookQuantityExceeded(String message)
+	{
+		super(message);
+	}
+}

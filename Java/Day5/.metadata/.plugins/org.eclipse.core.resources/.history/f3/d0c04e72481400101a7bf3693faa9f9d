@@ -1,0 +1,11 @@
+package com.cdac.acts.tester;
+import java.util.Scanner;
+import com.cdac.acts.banking.*;
+public class AccountTester {
+
+	public static void main(String[] args) {
+		Account []accounts = new Account[size];
+
+	}
+
+}

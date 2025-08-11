@@ -1,0 +1,19 @@
+package com.cdac.acts.classes;
+
+public class BTNode 
+{
+	public int data;
+	public BTNode leftchild;
+	public BTNode rightchild;
+	
+	public BTNode() {
+		leftchild = null;
+		rightchild = null;
+	}
+	public BTNode(int data)
+	{
+		this.data = data;
+		this.leftchild = null;
+		this.rightchild = null;
+	}
+}

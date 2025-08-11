@@ -1,0 +1,41 @@
+package com.cdac.acts.classes;
+
+public class NodeHeight
+{
+	private static int count = 0;
+	private static int leaves = 0;
+	private BTNode parent;
+	
+	public int mainRoot(BTNode root)
+	{
+		parent = root;
+		int treeHeight = height(parent);
+		return treeHeight;
+	}
+	public int height(BTNode root)
+	{
+		if(root == null)
+		{
+			return count;
+		}
+		if(root.leftChild != null)
+		{
+			count++;
+			height(root.leftChild);
+		}
+		if(root.rightChild != null)
+		{
+			count++;
+			height(root.rightChild);
+		}
+		if(root.leftChild == null && root.rightChild == null)
+		{
+			leaves++;
+		}
+		if(root == parent)
+		{
+			count = count - leaves;
+		}
+		return count;
+	}
+}

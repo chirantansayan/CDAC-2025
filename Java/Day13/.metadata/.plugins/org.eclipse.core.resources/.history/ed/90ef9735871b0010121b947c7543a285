@@ -1,0 +1,9 @@
+package com.cdac.acts.classes.exceptions;
+
+public class GraduationDateException extends RuntimeException
+{
+	public GraduationDateException(String message)
+	{
+		super(message);
+	}
+}

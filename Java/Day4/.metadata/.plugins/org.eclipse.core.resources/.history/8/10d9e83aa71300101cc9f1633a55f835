@@ -1,0 +1,12 @@
+package com.cdac.acts.menus;
+
+public class StudMenu
+{
+	public class Student
+	{
+		 long rollNo;
+		 String name;
+		private int marks;
+	}
+	
+}

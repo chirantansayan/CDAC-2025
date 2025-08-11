@@ -1,0 +1,27 @@
+package Account;
+
+import java.time.LocalDate;
+
+public class Account {
+	private int accountNumber;
+	private String accountName;
+	private Double balance;
+	LocalDate dateOfOpening;
+	
+	public Account() {
+		
+	}
+
+
+	public Account(int accountNumber, String accountName, Double balance, LocalDate dateOfOpening) {
+		super();
+		this.accountNumber = accountNumber;
+		this.accountName = accountName;
+		this.balance = balance;
+		this.dateOfOpening = dateOfOpening;
+	}
+	
+	
+	
+
+}

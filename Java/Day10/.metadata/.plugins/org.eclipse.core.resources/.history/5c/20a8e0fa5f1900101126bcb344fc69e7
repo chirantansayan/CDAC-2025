@@ -1,0 +1,9 @@
+package Account;
+
+public class DepositAccount {
+
+	public DepositAccount() {
+		// TODO Auto-generated constructor stub
+	}
+
+}

@@ -1,0 +1,26 @@
+package streamprtc;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class FruitTester {
+
+	public static void main(String[] args) {
+		
+		List<Fruit> list = new ArrayList<>();
+		list.add(new Fruit("Apple","Red","Sour",240.00));
+		list.add(new Fruit("Mango","Red","Sweet",200.00));
+		list.add(new Fruit("Watermelon","Green","Sour",240.00));
+		list.add(new Fruit("Apple","Red","Sour",245.00));
+		
+		list.stream()
+		.sorted().forEach(System.out::println);
+		list.stream()
+		.sorted(Comparator.comparing(Fruit::getFruitName))
+		.forEach(System.out::println);
+		
+	}
+
+	
+}

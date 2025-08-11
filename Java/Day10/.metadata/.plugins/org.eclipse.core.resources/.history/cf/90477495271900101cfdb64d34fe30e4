@@ -1,0 +1,21 @@
+package com.cdac.acts.fruits;
+
+public class Fruits 
+{
+	private String name;
+	private String colour;
+	private double price;
+	private int quantity;
+	public Fruits() 
+	{
+		super();
+	}
+	public Fruits(String name, String colour, double price, int quantity) 
+	{
+		super();
+		this.name = name;
+		this.colour = colour;
+		this.price = price;
+		this.quantity = quantity;
+	}
+}

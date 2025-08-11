@@ -1,0 +1,6 @@
+package com.cdac.acts.interfaces.accounts;
+
+public interface Depositable 
+{
+	double depositable(double amount);
+}

@@ -1,0 +1,434 @@
+1. Consider following tables
+   product(pid,pname,price,qty)
+   product_details(pid,amt)
+   amt =price * qty
+   Write a trigger which will calculate amt every time any update is done in the price of an item. 
+
+Query:
+Create table product1(pid int primary key, 
+pname varchar(20), 
+price float(7,2),
+qty int);
+
+Output:
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pid   | int         | NO   | PRI | NULL    |       |
+| pname | varchar(20) | YES  |     | NULL    |       |
+| price | float(7,2)  | YES  |     | NULL    |       |
+| qty   | int         | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+Query:
+Create table product_details(pid int, 
+amt float(7,2),
+constraint pk_pd primary key(pid));
+
+Output:
++-------+------------+------+-----+---------+-------+
+| Field | Type       | Null | Key | Default | Extra |
++-------+------------+------+-----+---------+-------+
+| pid   | int        | NO   | PRI | NULL    |       |
+| amt   | float(7,2) | YES  |     | NULL    |       |
++-------+------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+Query:
+delimiter //
+drop trigger if exists af_update;
+create trigger af_update
+after update 
+on product1
+for each row
+begin
+	declare amt float(7,2);
+	Set amt = new.price*new.qty;
+	insert into product_details(pid,amt)
+	values(new.pid, amt);
+end //
+delimiter ;
+
+Output Before Update:	
+mysql> Select * From product1;
++-----+-------+-------+------+
+| pid | pname | price | qty  |
++-----+-------+-------+------+
+|   1 | Pen   | 78.44 |   10 |
++-----+-------+-------+------+
+1 row in set (0.00 sec)
+
+mysql> Select * From product_details;
+Empty set (0.00 sec)
+
+Output After Update:
+mysql> Select * From product_details;
++-----+---------+
+| pid | amt     |
++-----+---------+
+|   1 | 1568.80 |
++-----+---------+
+1 row in set (0.00 sec)
+
+mysql> Select * From product1;
++-----+-------+-------+------+
+| pid | pname | price | qty  |
++-----+-------+-------+------+
+|   1 | Pen   | 78.44 |   20 |
++-----+-------+-------+------+
+1 row in set (0.00 sec)
+
+---------------------------------------------------------------------------------------
+2. Consider following table
+   emp_wage(eno,ename,sal,over_time)
+   eno : pk auto inc
+   Write a trigger which will insert over_time as 400 if value of over_time entered is null.
+
+Query:
+Create Table emp_wage
+(
+	eno int Primary Key Auto_increment,
+	ename varchar(15),
+	sal decimal(7, 2),
+	over_time int
+);
+
+Output:
++-----------+--------------+------+-----+---------+----------------+
+| Field     | Type         | Null | Key | Default | Extra          |
++-----------+--------------+------+-----+---------+----------------+
+| eno       | int          | NO   | PRI | NULL    | auto_increment |
+| ename     | varchar(15)  | YES  |     | NULL    |                |
+| sal       | decimal(7,2) | YES  |     | NULL    |                |
+| over_time | int          | YES  |     | NULL    |                |
++-----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+Query:
+Delimiter //
+Drop Trigger If Exists trig_wage;
+Create Trigger trig_wage
+Before Insert
+On emp_wage
+For Each Row
+Begin
+	If New.over_time Is NULL
+	Then
+		Set New.over_time = 400;
+	End If;
+End //
+Delimiter ;
+
+Output:
+mysql> Insert Into emp_wage
+    -> Values(6666, 'Amit', 10000, NULL);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * From emp_wage;
++------+-------+----------+-----------+
+| eno  | ename | sal      | over_time |
++------+-------+----------+-----------+
+| 6666 | Amit  | 10000.00 |       400 |
+| 7777 | Ajay  | 20000.00 |       200 |
++------+-------+----------+-----------+
+2 rows in set (0.00 sec)
+
+---------------------------------------------------------------------------------------
+
+3. Consider following table
+   order_master(oid,pname,qty,price)
+   oid : pk auto inc
+   order_log(oid,odate,amt)
+
+Write a trigger which will create a log of all orders once order is placed.
+
+Query:
+Create table order_master(oid int primary key auto_increment, 
+qty int, 
+price float(7,2));
+
+Create table order_log(oid int primary key, 
+odate date,
+amt float(7,2));
+
+delimiter //
+drop trigger if exists af_insert;
+create trigger af_insert
+after insert
+on order_master
+for each row
+begin
+  declare tot int;
+  set tot=new.qty*new.price;
+  insert into order_log
+  values(new.oid,curdate(),tot);
+end //
+delimiter ;
+
+Insert into order_master values ( 1,'5',12.25);
+
+mysql> select * from order_log;
+Empty set (0.00 sec)
+
+mysql> Select * From order_master;
++-----+------+-------+
+| oid | qty  | price |
++-----+------+-------+
+|   1 |    5 | 12.25 |
++-----+------+-------+
+1 row in set (0.00 sec)
+
+mysql> Select * From order_log;
++-----+------------+-------+
+| oid | odate      | amt   |
++-----+------------+-------+
+|   1 | 2025-03-28 | 61.00 |
++-----+------------+-------+
+1 row in set (0.00 sec)
+
+---------------------------------------------------------------------------
+
+4. Consider following table
+   cust_master(cid,cname,accno,city)
+   cust_details(cid,deleted_date)
+   Write a trigger which will save the information of deleted customer in cust_details table.
+   
+Query:
+Create Table cust_master
+(
+	cid int Primary Key,
+	cname varchar(15),
+	accno bigint,
+	city varchar(15)
+);
+
+Output:
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| cid   | int         | NO   | PRI | NULL    |       |
+| cname | varchar(15) | YES  |     | NULL    |       |
+| accno | bigint      | YES  |     | NULL    |       |
+| city  | varchar(15) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+Query:
+Create Table cust_details
+(
+	cid int Primary Key,
+	deleted_date date
+);
+
+Output:
++--------------+------+------+-----+---------+-------+
+| Field        | Type | Null | Key | Default | Extra |
++--------------+------+------+-----+---------+-------+
+| cid          | int  | NO   | PRI | NULL    |       |
+| deleted_date | date | YES  |     | NULL    |       |
++--------------+------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+Query:
+Delimiter //
+Create Trigger cust
+After Delete
+On cust_master
+For Each Row
+Begin
+	Insert Into cust_details
+	Values(Old.cid, Curdate());
+End //
+Delimiter ;
+
+Output:
+mysql> Select * From cust_master;
++-----+-------+--------------+---------+
+| cid | cname | accno        | city    |
++-----+-------+--------------+---------+
+| 123 | Amit  | 213761235125 | Kolkata |
++-----+-------+--------------+---------+
+1 row in set (0.00 sec)
+
+mysql> Select * From cust_details;
+Empty set (0.00 sec)
+
+mysql> Delete From cust_master;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * From cust_master;
+Empty set (0.00 sec)
+
+mysql> Select * From cust_details;
++-----+--------------+
+| cid | deleted_date |
++-----+--------------+
+| 123 | 2025-03-28   |
++-----+--------------+
+1 row in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------------------------------------------
+    
+5. create table med_master
+   (mno int primary key auto_increment,
+    mname varchar(15),
+    stock int
+   );
+   create table med_order
+   (mid int primary key auto_increment,
+    mno int,
+    qty int);
+   Create above tables and write the trigger which will insert data in med_order table if stock drops down below 15.
+   Use update after trigger.
+   
+Query:
+delimiter //
+drop trigger if exists med_after;
+Create trigger med_after 
+After Update
+On med_master for Each Row
+Begin
+	IF new.stock<15
+	then
+	insert into med_order(mno,qty) values(new.mno,200);
+	End IF;
+End //
+delimiter ;
+
+
+Output:
+mysql> select * from med_master;
++-----+--------+-------+
+| mno | mname  | stock |
++-----+--------+-------+
+|   1 | Kitkat |    15 |
++-----+--------+-------+
+1 row in set (0.00 sec)
+
+mysql> select * from med_order;
+Empty set (0.00 sec)
+
+
+mysql> Update med_master set stock = 14;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from med_master;
++-----+--------+-------+
+| mno | mname  | stock |
++-----+--------+-------+
+|   1 | Kitkat |    14 |
++-----+--------+-------+
+1 row in set (0.00 sec)
+
+mysql> Select * From med_order;
++-----+------+------+
+| mid | mno  | qty  |
++-----+------+------+
+|   1 |    1 |  200 |
++-----+------+------+
+1 row in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------------------------------
+6. Try all basic commands of mongodb
+
+Query:
+show dbs
+
+Output:
+test> show dbs
+admin   40.00 KiB
+config  12.00 KiB
+local   40.00 KiB
+
+Query:
+db
+
+Output:
+test> db
+test
+
+Query:
+db.createCollection('emp')
+
+Output:
+test> db.createCollection('emp')
+{ ok: 1 }
+test> show collections
+emp
+
+Query:
+db.emp.insert({empno: 7777, ename: 'Amit', sal: 20000})
+
+Output:
+test> db.emp.insert({empno: 7777, ename: 'Amit', sal: 20000})
+DeprecationWarning: Collection.insert() is deprecated. Use insertOne, insertMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedIds: { '0': ObjectId('67e6bbaec9e556515db71236') }
+}
+test> db.emp.find()
+[
+  {
+    _id: ObjectId('67e6bbaec9e556515db71236'),
+    empno: 7777,
+    ename: 'Amit',
+    sal: 20000
+  }
+]
+
+Query:
+db.emp.insertMany([{empno:1024,ename:'Raj',sal:30000},{emp:3035,name:'Abhishek',salary:30000,phno:123456789}])
+
+Output:
+test> db.emp.insertMany([{empno:1024,ename:'Raj',sal:30000},{emp:3035,name:'Abhishek',salary:30000,phno:123456789}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('67e6bd1dc9e556515db71237'),
+    '1': ObjectId('67e6bd1dc9e556515db71238')
+  }
+}
+test> db.emp.find()
+[
+  {
+    _id: ObjectId('67e6bbaec9e556515db71236'),
+    empno: 7777,
+    ename: 'Amit',
+    sal: 20000
+  },
+  {
+    _id: ObjectId('67e6bd1dc9e556515db71237'),
+    empno: 1024,
+    ename: 'Raj',
+    sal: 30000
+  },
+  {
+    _id: ObjectId('67e6bd1dc9e556515db71238'),
+    emp: 3035,
+    name: 'Abhishek',
+    salary: 30000,
+    phno: 123456789
+  }
+]
+
+test> db.emp.find({phno:123456789})
+[
+  {
+    _id: ObjectId('67e6bd1dc9e556515db71238'),
+    emp: 3035,
+    name: 'Abhishek',
+    salary: 30000,
+    phno: 123456789
+  }
+]
+
+Query:
+use Batch1
+
+Output:
+test> use Batch1
+switched to db Batch1
+Batch1> db
+Batch1
+----------------------------------------------------------------------------------END--------------------------------------------------------------------------------------------------

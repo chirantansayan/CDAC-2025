@@ -1,0 +1,70 @@
+package com.cdac.acts.banking;
+import java.util.Arrays;
+import java.util.Scanner;
+public class Account {
+	Scanner sc = new Scanner(System.in);
+	private String name;
+	private long accountNo;
+	private double balance;
+	public Account() 
+	{
+		this.name = "";
+		this.accountNo=0;
+		this.balance = 0.0;
+	}
+	public Account(String name, long accountNo, double balance) {
+		
+		this.name = name;
+		this.accountNo = accountNo;
+		this.balance = balance;
+	}
+	public void addAccount()
+	{
+		
+		sc.nextLine();
+		name  = sc.nextLine();
+		accountNo = sc.nextInt();
+		balance = sc.nextDouble();
+	}
+	
+	public void Display(Account accounts[])
+	{
+		long accountNoFind;
+		System.out.println("Enter account Number to be Searched :");
+		accountNoFind = sc.nextLong();
+		for(int i=0;i<accounts.length;i++)
+		{
+		if(accounts[i].accountNo == accountNoFind )
+		{
+		System.out.print(accounts[i].name+"\n"+
+							+accounts[i].accountNo+"\n"+
+							+accounts[i].balance+"\n");
+		}
+		else 
+		{
+			System.out.println("Account Not Found!");
+		}
+		}
+	}
+	public double withdraw(Account accounts[])
+	{
+		double result=0;
+		System.out.println("Enter amount to be withdrawn :");
+		double amt = sc.nextDouble();
+		if(balance < 500)
+		{
+			System.out.println("Low Balance!");
+		}
+		else
+		{
+		result = balance - amt;
+		}
+		return result;
+		
+	}
+	public int transfer()
+	{
+		
+	}
+	
+}

@@ -1,0 +1,7 @@
+package com.cdac.acts.classes;
+
+public abstract class Shape
+{
+	abstract double calcArea();
+	
+}

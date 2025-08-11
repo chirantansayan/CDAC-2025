@@ -1,0 +1,8 @@
+package com.cdac.acts.classes;
+
+public interface Shape
+{
+	double PI = 3.141;
+	double calculateArea();
+	double calculatePerimeter();
+}

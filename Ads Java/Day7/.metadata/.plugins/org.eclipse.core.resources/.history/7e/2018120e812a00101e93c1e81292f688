@@ -1,0 +1,144 @@
+package com.cdac.acts.bst;
+
+import com.cdac.acts.bt.BTNode;
+
+public class BinarySearchTree {
+	int value = 0;
+	BTNode root, curry;
+
+	public BinarySearchTree() {
+		root = null;
+	}
+
+	public void insert(int element) {
+		BTNode newNode = new BTNode(element);
+
+		if (root == null) {
+			root = newNode;
+			return;
+		}
+
+		BTNode current = root;
+		while (current != null) {
+			if (element < current.data) {
+				if (current.leftChild == null) {
+					current.leftChild = newNode;
+					return; // Or break the loop.
+				}
+				current = current.leftChild;
+			} else {
+				if (current.rightChild == null) {
+					current.rightChild = newNode;
+					return; // Or break the loop.
+				}
+				current = current.rightChild;
+			}
+		}
+	}
+
+//	public boolean search(int element) {
+//		BTNode current = root;
+//		
+//		while (current != null) {
+//			if (element == current.data) {
+//				return true;
+//			}
+//			
+//			if (element < current.data) {
+//				current = current.leftChild;
+//			} else {
+//				current = current.rightChild;
+//			}
+//		}
+//
+//		return false;
+//	}
+
+	private void printUsingInorder(BTNode root) {
+		if (root == null) {
+			return;
+		}
+
+		if (root.leftChild != null) {
+			printUsingInorder(root.leftChild);
+		}
+
+		System.out.print(root.data + " ");
+
+		if (root.rightChild != null) {
+			printUsingInorder(root.rightChild);
+		}
+	}
+
+	public void print() {
+		System.out.println("BST elements are ...");
+		printUsingInorder(root);
+		System.out.println();
+		System.out.println("Smallest node = " + findSmallest(root));
+		System.out.println("Largest node = " + findLargest(root));
+		delete(root);
+		System.out.println("After Deletion of Inorder predecessor are .......");
+		printUsingInorder(root);
+
+	}
+
+	public int findSmallest(BTNode root) {
+		if (root == null) {
+			return 0;
+		}
+		if (root.leftChild != null) {
+			findSmallest(root.leftChild);
+		} else {
+			value = root.data;
+			return value;
+		}
+		return value;
+	}
+
+	public int findLargest(BTNode root) {
+		if (root == null) {
+			return 0;
+		}
+		if (root.rightChild != null) {
+			findLargest(root.rightChild);
+		} else {
+			value = root.data;
+			return value;
+		}
+		return value;
+	}
+
+	public void delete(BTNode root) {
+		if(root == null)
+		{
+			return;
+		}
+		if (root.leftChild.data == 12) {
+			curry = root;
+		}
+		if(root.rightChild.data == 12)
+		{
+			curry = root;
+		}
+		if (root.data == 12) {
+			if (root.leftChild != null) {
+				curry.leftChild = root.leftChild;
+//				root.leftChild = null;
+			}
+			if (root.rightChild != null) {
+				curry.rightChild = root.rightChild;
+//				root.rightChild = null;
+			}
+//			root.data = 0;
+//			root = null;
+		}
+		if(root.leftChild != null)
+		{
+			delete(root.leftChild);
+		}
+		if(root.rightChild != null)
+		{
+			delete(root.rightChild);
+		}
+	}
+}

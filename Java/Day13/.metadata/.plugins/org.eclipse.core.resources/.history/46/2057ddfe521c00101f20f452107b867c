@@ -1,0 +1,41 @@
+package com.cdac.acts.classes;
+
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+import com.cdac.acts.enums.Degrees;
+
+public class DataUtils {
+	
+	public static Set<JobSeeker> getStudentSet() {
+		
+		Set<JobSeeker> jobs = new HashSet<>();
+		JobSeeker job = new JobSeeker();
+		/*LocalDate validDob1 = ValidationUtils.validateDob("2001-02-01");
+		LocalDate validDob2 = ValidationUtils.validateDob("2001-01-01");
+		Course validCourse1 = ValidationUtils.getValidCourse("DAC");
+		Course validCourse2 = ValidationUtils.getValidCourse("DESD");*/
+
+		job.addSeeker(124, "Rajesh", "Rajesh@gmail.com", "Raj@123","1997-05-12","124536987458","2008-04-12",Degrees.CSE);
+		(123, "Dinesh", validDob1, validCourse2));
+		(126, "Rupesh", validDob2, validCourse1));
+		(125, "Deepali", validDob2, validCourse2));
+		(127, "Rupali", validDob2, validCourse1));
+		return jobs;
+		
+	}
+	
+/*public static JobSeeker findByRollNo(Set<JobSeeker> set, Integer rollNo) {
+		
+		for(JobSeeker job : set) {
+			if( rollNo.equals(Job.getRollNo())) {
+				return job;
+			}
+		}
+		return null;
+	}*/
+
+}

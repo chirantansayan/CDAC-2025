@@ -1,0 +1,6 @@
+package com.cdac.acts.practice.classes;
+
+public class ShoesException 
+{
+	
+}

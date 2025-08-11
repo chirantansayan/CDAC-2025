@@ -1,0 +1,18 @@
+package com.cdac.acts.classes;
+
+public class Remainder
+{
+	public static int remain(int num1, int num2)
+	{
+		return 0;
+	}
+	
+	public static void main(String args[])
+	{
+		System.out.println(remain(3, 2));
+		System.out.println(remain(5, 3));
+//		System.out.println(remain(-5, 3));
+//		System.out.println(remain(3, -2));
+//		System.out.println(remain(-3, -2));
+	}
+}

@@ -1,0 +1,7 @@
+package com.cdac.acts.classes;
+
+public class School extends SchoolKey
+{
+	private String name;
+	private int age;
+}

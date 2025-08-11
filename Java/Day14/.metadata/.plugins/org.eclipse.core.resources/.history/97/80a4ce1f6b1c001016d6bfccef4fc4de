@@ -1,0 +1,9 @@
+package com.cdac.acts.main;
+
+public class School
+{
+	public static void main(String args[])
+	{
+		
+	}
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Movies Get By Id</title>
+
+        <script>
+            function check(event)
+            {
+                event.preventDefault();
+                
+                var n = event.target.name.value;
+                var p = parseFloat(event.target.price.value);
+                var s = parseInt(event.target.seat.value);
+                movie = {
+                    name: n,
+                    price: p,
+                    seat: s
+                };
+
+                var table = `<tr>
+                        <td>${movie.name}</td>
+                        <td>${movie.price}</td>
+                        <td>${movie.seat}</td>
+                        </tr>`;
+                document.getElementById("tableData").innerHTML += table;
+            }
+        </script>
+    </head>
+
+    <body>
+        <form action="" id="form">
+            Enter movie name: <input type="text" id="name"/><br/>
+            Enter the price: <input type="number" id="price"/><br/>
+            Enter no. of seats: <input type="number" id="seat"/><br/>
+            
+            <button type="submit">Book</button><br/>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Seat</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableData">
+
+            </tbody>
+        </table>
+
+        <script>
+            document.getElementById("form").addEventListener('submit', check);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,6 @@
+Delimiter //
+Create Procedure print()
+Begin
+	Select * From emp;
+End //
+Delimiter ;

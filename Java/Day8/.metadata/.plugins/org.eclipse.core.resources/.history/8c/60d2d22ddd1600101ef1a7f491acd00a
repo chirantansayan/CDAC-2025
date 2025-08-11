@@ -1,0 +1,14 @@
+package com.cdac.acts.main;
+
+import java.util.Scanner;
+
+import com.cdac.acts.classes.Shape;
+import com.cdac.acts.classes.shapes.*;
+
+public class MainShape
+{
+	public static void main(String args[])
+	{
+		
+	}
+}

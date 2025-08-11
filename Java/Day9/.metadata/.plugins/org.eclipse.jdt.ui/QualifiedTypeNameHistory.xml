@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.Depositable"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.Withdrawable"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.Maturable"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.Drawable"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.I1"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.accounts.Depositable"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.accounts.Withdrawable"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.interfaces.accounts.Maturable"/>
+    <fullyQualifiedTypeName name="java.text.SimpleDateFormat"/>
+    <fullyQualifiedTypeName name="java.text.ParseException"/>
+</qualifiedTypeNameHistroy>

@@ -1,0 +1,15 @@
+package com.cdac.acts.classes;
+
+public class ValueNodes
+{
+	private static int count = 0;
+	
+	public int valueCount(int value)
+	{
+		if(root == null)
+		{
+			return count;
+		}
+		
+	}
+}

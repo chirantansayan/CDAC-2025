@@ -1,0 +1,15 @@
+package com.cdac.acts.tester;
+import java.util.Scanner;
+import com.cdac.acts.banking.*;
+public class AccountTester {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int size;
+		System.out.println("Enter How many accounts to add : ");
+		size = sc.nextInt();I
+		Account []accounts = new Account[size];
+
+	}
+
+}

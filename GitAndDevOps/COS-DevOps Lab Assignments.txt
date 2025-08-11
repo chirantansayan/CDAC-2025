@@ -1,0 +1,20 @@
+1. Containerize a Plain Java Hello World Application.
+2. Java with MySQL Integration as discussed in the class.
+3. Do the above using Docker Compose.
+4. Start a Apache/Tomcat container. Change the home page to print "Hello C-DAC". Verify in the browser.
+5. For the above, add a Docker Volume.
+6. Push your "Hello World" Java image to DockerHub.
+7. Run a Docker container from one of your batch-mate's Docker image pulled from Docker Hub.
+8. Create an nginx Pod.
+9. Run the nginx Pod as a service.
+10. Change the replicas to 5.
+11. Manually delete a pod. Verify that a new pod gets created.
+12. Create a new repository on GitHub. Clone it on the local machine. Add a "Hello World" Java program and push it to GitHub and verify.
+13. Now create two branches for the above program on the local machine. Edit the same file in both the branches, merge changes, and push the final version on to GitHub.
+14. Use a yaml file to run nginx deployment with 5 pods in Kubernetes.
+15. Write a Java program to accept two numbers from the user and display their sum. Create a Docker image and run it as a container.
+16. Run an Ubuntu container. Open a terminal inside it. Create a directory called cdac. Create a file named hello.txt and store your name in it.
+17. Stop and remove the above container, this time rerun with a volume attached.
+18. Stop and remove the container and restart it. Check if the earlier file still exists.
+19. Run a fresh Ubuntu container. Install nano editor in it. Open nano and create file 'cdac.txt' containing text 'Hello C-DAC'.
+20. Start a MySQL container. Open a terminal inside it. Create a database named testdb. In that database, create a table named 'customer' with fields customer_id and name. Add 5 records.

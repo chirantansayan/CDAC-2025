@@ -1,0 +1,15 @@
+package Account;
+
+public class SavingAccount extends Account {
+
+	public SavingAccount() {
+		
+	}
+	
+	public double applyInterest() {
+	    double = getBalance();	 
+		double interest = bal*0.03;
+		return 0.00;
+	}
+
+}

@@ -1,0 +1,36 @@
+package com.cdac.acts.scripts;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ArtOfTesting {
+	public static void main(String args[]) {
+		WebDriver driver = new ChromeDriver();
+
+		try {
+			driver.get("https://www.google.com");
+			Thread.sleep(1000);
+			
+			WebElement obj_search = driver.findElement(By.className("gLFyf"));
+			obj_search.sendKeys("Virat Kohli");
+			Thread.sleep(1000);
+			
+			WebElement obj_click = driver.findElement(By.className("gNO89b"));
+			obj_click.click();
+			Thread.sleep(10000);
+			
+			if (driver.getCurrentUrl().contains("https://www.google.com/search?q=virat+kohli&sca_esv=8c342fd051715880&sxsrf=AHTn8zo252zNM830RZgLfQgs3cS8gWsd2A%3A1746431258280&source=hp&ei=Gm0YaMSwD9nl1e8P8ZGXaA&iflsig=ACkRmUkAAAAAaBh7KtUoZXRMTnqf_cNFNM36473xNNba&gs_ssp=eJzj4tLP1TcwLswuq0wzYPTiLsssSixRyM7PyMkEAGaQCFc&oq=vira&gs_lp=Egdnd3Mtd2l6IgR2aXJhKgIIADINEC4YgAQYsQMYQxiKBTIQEAAYgAQYsQMYQxiDARiKBTINEAAYgAQYsQMYQxiKBTIKEAAYgAQYQxiKBTIOEAAYgAQYsQMYgwEYigUyDRAAGIAEGLEDGEMYigUyChAAGIAEGEMYigUyChAuGIAEGEMYigUyChAAGIAEGEMYigUyCBAAGIAEGLEDSPm0FlDJzApYh68WcAR4AJABAJgB5wGgAY0PqgEFMC44LjK4AQHIAQD4AQGYAg6gAscPqAILwgIGELMBGIUEwgIKEAAYAxjqAhiPAcICERAuGIAEGLEDGNEDGIMBGMcBwgILEAAYgAQYsQMYgwHCAgsQLhiABBixAxiDAcICCxAuGIAEGLEDGNQCwgIIEC4YgAQYsQPCAgsQABiABBixAxiKBcICEBAuGIAEGNEDGEMYxwEYigXCAgUQABiABMICBxAAGIAEGArCAgUQLhiABMICCBAuGIAEGOUEwgILEC4YgAQY0QMYxwHCAgsQLhiABBixAxjlBMICDhAuGIAEGLEDGNEDGMcBwgITEC4YgAQYsQMY0QMYQxjHARiKBZgDB_EFh1xmT5NyRoCSBwU0LjYuNKAH8F-yBwUwLjYuNLgHsQ8&sclient=gws-wiz")) {
+				System.out.println("Search successful!");
+			} else {
+				System.out.println("Search failed.");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}finally {
+			driver.quit();
+		}
+	}
+}

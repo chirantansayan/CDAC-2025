@@ -1,0 +1,12 @@
+package collectionPractice;
+
+public class MyExceptions extends Exception{
+	public MyException()
+	{
+		
+	}
+	
+	 public MyException(String Message) {
+		  super(Message);
+	  }
+}

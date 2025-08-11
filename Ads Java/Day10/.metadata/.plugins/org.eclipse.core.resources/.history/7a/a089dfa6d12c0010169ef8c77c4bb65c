@@ -1,0 +1,9 @@
+package com.cdac.acts.main;
+
+public class MainArray
+{
+	public static void main(String args[])
+	{
+		
+	}
+}

@@ -1,0 +1,502 @@
+1. Write a stored procedure which will find avg of all the salaries in the table. Display avg sal in the procedure.
+Query:
+
+delimiter //
+Create procedure avg_sal()
+Begin
+select avg(sal)
+From emp;
+End //
+delimiter ;
+
+> call avg_sal;
+
+Output:
++-------------+
+| avg(sal)    |
++-------------+
+| 2394.562857 |
++-------------+
+1 row in set (0.02 sec)
+
+---------------------------------------------------------------------------------------------------------
+
+2. Write a stored procedure which will find avg salary of dept no 20. Display  avg salary out of the procedure.
+
+delimiter //
+Create procedure avg_sal1(out p float(7,2))
+Begin
+select avg(sal) into p
+From emp
+Where deptno = 20;
+End //
+delimiter ;
+
+>call avg_sal1(@p);
+>select @p;
+
+Output:
++-----------------+
+| @p              |
++-----------------+
+| 2512.1298828125 |
++-----------------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------------------------------
+
+3. Write a stored procedure which will find avg salary for any deptno passed to it.  Pass deptno as in parameter and avg(sal) as out parameter.          
+
+Query:
+> Set @deptno = 30;
+
+Delimiter //
+Create Procedure avg_emp(In dno int, Out avgSal Decimal(7, 2))
+Begin
+      Select Avg(sal) Into avgSal
+	  From emp
+	  Where deptno = dno;
+End //
+Delimiter ;
+
+> Call avg_emp(@deptno, @avgSal);
+> Select @avgSal;
+
+Output:
++---------+
+| @avgSal |
++---------+
+| 1809.50 |
++---------+
+1 row in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------------
+
+4. Write a procedure to calculate total salary of all employees. 
+   Total sal = sal +comm.
+
+Query:
+Delimiter //
+Drop Procedure If Exists tot_sal;
+Create Procedure tot_sal()
+Begin
+      Select sal+Ifnull(comm, 0) As "Total Salary"
+	  From emp;
+End //
+Delimiter ;
+
+> Call tot_sal();
+
+Output:
++--------------+
+| Total Salary |
++--------------+
+|       924.00 |
+|      2148.00 |
+|      1943.75 |
+|      3436.13 |
+|      2843.75 |
+|      3291.75 |
+|      2829.75 |
+|      3465.00 |
+|      5775.00 |
+|      1732.50 |
+|      1270.50 |
+|      1097.25 |
+|      3465.00 |
+|      1501.50 |
++--------------+
+14 rows in set (0.00 sec)
+Query OK, 0 rows affected (0.01 sec)
+
+---------------------------------------------------------------------------------------------------
+
+5. Pass any number to the procedure and check if it is a perfect number. If the number is perfect, procedure should set value of out parameter as 1 otherwise as 0.   
+Query:
+delimiter //
+Create Procedure perfect(In n int, Out m int)
+Begin
+declare i int default 1;
+declare sum int default 0;
+while i<n
+do
+if n%i = 0 and i!=n
+then
+Set sum = sum+i;
+end if;
+Set i=i+1;
+end while;
+if sum = n
+then
+set m = 1;
+else
+set m = 0;
+end if;
+end //
+delimiter ;
+> call perfect(6,@p)
+>Select @p;
+Output:
++------+
+| @p   |
++------+
+|    1 |
++------+
+1 row in set (0.00 sec)
+> call perfect(5,@p)
+>Select @p;
+
++------+
+| @p   |
++------+
+|    0 |
++------+
+1 row in set (0.00 sec)
+---------------------------------------------------------------------------------------------------
+6. Pass empno as a in parameter to the procedure. If empno is found in the table then, display corrosponding salary out of the procedure. If empno is not found in the table then, display 0 out of the parameter.  
+
+Query:
+Delimiter //
+Create Procedure found(In eno int, Out salary Decimal(7, 2))
+Begin
+      Select sal Into salary
+	  From emp
+	  Where empno = eno;
+	  If salary Is NULL
+	  Then
+	       Set salary = 0;
+	  End If;
+End //
+Delimiter ;
+
+> Call found(7556, @salary);
+> Select @salary;
+
+Output:
++---------+
+| @salary |
++---------+
+|    0.00 |
++---------+
+1 row in set (0.00 sec)
+
+> Call found(7566, @salary);
+> Select @salary;
+
+Output:
++---------+
+| @salary |
++---------+
+| 3436.13 |
++---------+
+1 row in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------------  
+7. Write procedure 'prime' which will check if number passed to the procedure is prime. 
+Procedure should display 1 if prime or 0 if not prime. Use out parameter to display value out of the procedure and in parameter to pass value to the procedure.
+
+Query:
+delimiter //
+drop procedure if exists prime;
+Create Procedure prime(In n int, Out m int)
+Begin
+declare i int default 2;
+declare flag int default 1;
+while i<n-1
+do
+if n%i = 0
+then
+Set flag = 0;
+end if;
+Set i=i+1;
+end while;
+if flag = 0
+then
+Set m = 0;
+else
+Set m = 1;
+end if;
+end //
+delimiter ;
+
+Output:
+> Call prime(7, @p);
+mysql> Select @p;
++------+
+| @p   |
++------+
+|    1 |
++------+
+1 row in set (0.00 sec)
+
+> Call prime(8, @p);
+mysql> Select @p;
++------+
+| @p   |
++------+
+|    0 |
++------+
+1 row in set (0.00 sec)
+	
+---------------------------------------------------------------------------------------------------
+8. Copy table emp as empTmp.
+   Write the procedure to accept job as in parameter and perform following actions.
+   Hike in sal by  5% if employee is manager.
+   Hike in sal by 10% if employee is clerk
+   Hike in sal by 7% if employee is analyst
+   otherwise hike by 3%.
+   ???????Make necessary changes in empTmp table.
+   
+Query:
+Delimiter //
+Create Procedure tmp(In jb varchar(15))
+Begin
+	  If jb = 'MANAGER'
+	  Then 
+	       Update empTmp
+		   Set sal=sal+sal*0.05
+	       Where job = jb;
+	  Elseif jb='CLERK' Then
+	         Update empTmp
+		     Set sal=sal+sal*0.10
+	         Where job = jb;
+	  Elseif jb='ANALYST' Then
+	         Update empTmp
+		     Set sal=sal+sal*0.07
+	         Where job = jb;
+	  Else
+	       Update empTmp
+		   Set sal=sal+sal*0.03
+	       Where job Not In('MANAGER', 'CLERK', 'ANALYST');
+	  End If;
+End //
+Delimiter ;
+
+Output:
+mysql> Call tmp('MANAGER');
+Query OK, 3 rows affected, 3 warnings (0.01 sec)
+
+mysql> Select * From empTmp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3607.94 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3456.34 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2971.24 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.00 sec)
+
+mysql> Call tmp('CLERK');
+Query OK, 4 rows affected, 1 warning (0.01 sec)
+
+mysql> Select * From empTmp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 | 1016.40 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3607.94 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3456.34 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2971.24 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1397.55 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1206.98 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1651.65 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.00 sec)
+
+mysql> Call tmp('MANAGE');
+Query OK, 5 rows affected, 3 warnings (0.01 sec)
+
+mysql> Select * From empTmp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 | 1016.40 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1903.44 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1487.06 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3607.94 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1487.06 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 3456.34 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2971.24 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5948.25 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1784.48 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1397.55 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 | 1206.98 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1651.65 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.00 sec)
+
+
+
+---------------------------------------------------------------------------------------------------
+
+1. Write a function to calculate total salary of an employee.  Call the function in the select clause. 
+   total sal=sal+comm
+Query;
+
+Delimiter //
+Create function total_sal(a decimal(7,2),b int)
+returns Decimal(7, 2)
+Begin
+	declare res decimal(7, 2) Default 0;
+    Set res = a+Ifnull(b, 0);
+	Return res;
+End //
+Delimiter ;
+
+Select total_sal(sal, comm)
+From emp;
+
+Output:
++----------------------+
+| total_sal(sal, comm) |
++----------------------+
+|               924.00 |
+|              2148.00 |
+|              1943.75 |
+|              3436.13 |
+|              2843.75 |
+|              3291.75 |
+|              2829.75 |
+|              3465.00 |
+|              5775.00 |
+|              1732.50 |
+|              1270.50 |
+|              1097.25 |
+|              3465.00 |
+|              1501.50 |
++----------------------+
+14 rows in set (0.00 sec)
+ 
+---------------------------------------------------------------------------------------------------
+
+2. Write a function to generate an email. Call the function in select clause.email is generated as follows
+   ????? first 2 letters of name + last 2 letters of job @acts.com. Call the function in the select clause.
+   
+Query:
+Delimiter //
+Drop Function If Exists email;
+Create Function email(name Varchar(15), jb Varchar(15))
+Returns Varchar(15)
+Begin
+    Declare res Varchar(15);
+	Set res = Concat(Substr(name, 1, 2), Substr(jb, -2), '@acts.com');
+	Return res;
+End //
+Delimiter ;
+
+Select email(ename, job) Email
+From emp;
+
+Output:
++---------------+
+| Email         |
++---------------+
+| SMRK@acts.com |
+| ALAN@acts.com |
+| WAAN@acts.com |
+| JOER@acts.com |
+| MAAN@acts.com |
+| BLER@acts.com |
+| CLER@acts.com |
+| SCST@acts.com |
+| KINT@acts.com |
+| TUAN@acts.com |
+| ADRK@acts.com |
+| JARK@acts.com |
+| FOST@acts.com |
+| MIRK@acts.com |
++---------------+
+14 rows in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------------
+3. Write a procedure which accepts job as a 'in' parameter, and display maximunm salary for that job.
+   Write a function cal_sal() which calculates maximum salary for the job. Function should return maximum salary to the procedure. Print max sal in the procedure.
+   
+Query:
+delimiter //
+drop procedure if exists max_sal;
+create procedure max_sal(in jb varchar(10))
+begin 
+select cal_sal(job,sal) from emp
+Where job = jb;
+end //
+delimiter ;
+
+delimiter //
+drop function if exists cal_sal;
+create function cal_sal(jb varchar(10),sali decimal(7,2))
+returns decimal(7,2)
+begin
+declare res decimal(7,2);
+Select Max(sal) Into res
+From emp
+Where job = jb;
+Return res;
+end //
+delimiter ; 
+
+Output:
+mysql> Call max_sal('MANAGER');
++------------------+
+| cal_sal(job,sal) |
++------------------+
+|          3436.13 |
+|          3436.13 |
+|          3436.13 |
++------------------+
+3 rows in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------------
+1. Write a cursor which will handle all rows having deptno 20;
+---------------------------------------------------------------------------------------------------
+2. Write a cursor to increment salary as follows
+   Clerk 10 % rise
+   Manager 5% rise
+   Analyst 7% rise.
+   No rise given for other jobs.
+
+Query:
+delimiter //
+drop procedure if exists cursor_p
+create procedure cursor_p
+Begin
+declare flag int default value 0;
+declare name varchar(15);
+declare salary decimal (7,2);
+declare jobs varchar(15);
+
+declare cur cursor for
+select ename,sal,job
+From emp 
+declare continue handler for NOT FOUND
+set flag =1;
+open cur;
+print:loop
+fetch cur int name,salary,job
+  
+
+---------------------------------------------------------------------------------------------------
+3. Pass job as a parameter to procedure and display all employees working
+   ???????    for the specified job using cursor.
+
+

@@ -1,0 +1,9 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.classes.employees.Employee;
+
+public class ContractEmployee extends Employee
+{
+	private int duration;
+	private double salary;
+}

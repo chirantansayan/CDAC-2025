@@ -1,0 +1,32 @@
+package com.cdac.acts.bst;
+
+public class MainBST
+{
+	public static void testBST()
+	{
+		BinarySearchTree bst01 = new BinarySearchTree();
+		
+		int[] valuesToInsert = {10, 5, 8,20, 15, 30, 1, 12};
+
+		for (int value : valuesToInsert) {
+			bst01.insert(value);
+		}
+
+//		int[] valuesToSearch = {1, 5, 100, 4, 20};
+//
+//		for (int value : valuesToSearch) {
+//			if (bst01.search(value) == true) {
+//				System.out.println(value + " is present in BST.");
+//			} else {
+//				System.out.println(value + " is NOT present in BST.");
+//			}
+//		}
+		
+		bst01.print();
+	}
+
+	public static void main(String[] args)
+	{
+		testBST();
+	}
+}

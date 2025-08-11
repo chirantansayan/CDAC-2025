@@ -1,0 +1,36 @@
+package com.cdac.acts.scripts;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class GoogleTest {
+	public static void main(String args[]) {
+		WebDriver driver = new ChromeDriver();
+
+		try {
+			driver.get("https://www.google.com");
+			Thread.sleep(1000);
+			
+			WebElement obj_search = driver.findElement(By.className("gLFyf"));
+			obj_search.sendKeys("Virat Kohli");
+			Thread.sleep(1000);
+			
+			WebElement obj_click = driver.findElement(By.className("gNO89b"));
+			obj_click.click();
+			Thread.sleep(30000);
+			
+			if (driver.getCurrentUrl().contains("https://www.google.com/search?q=Virat+Kohli&sca_esv=05e16821a1d41d04&source=hp&ei=PBEbaOXiOZjX1sQPwPWD2A8&iflsig=ACkRmUkAAAAAaBsfTBjgHmr6Nz3TPXkaNF1oBpzdqqCu&ved=0ahUKEwjl8KCe8JCNAxWYq5UCHcD6APsQ4dUDCA8&oq=Virat+Kohli&gs_lp=Egdnd3Mtd2l6IgtWaXJhdCBLb2hsaTIIEC4YgAQYsQMyCBAAGIAEGLEDMggQABiABBixAzIIEAAYgAQYsQMyCBAAGIAEGLEDMggQABiABBixAzIIEAAYgAQYsQMyCBAAGIAEGLEDMggQABiABBixAzIIEAAYgAQYsQNI0QhQAFgTcAB4AJABAZgBqQGgAYEFqgEDMC40uAEMyAEA-AEBmAIDoALkA5gDAJIHAzAuM6AH0B2yBwMwLjO4B-QDwgcFMC4yLjHIBws&sclient=gws-wiz&sei=QBEbaJLSLLqW4-EP2ZuU-Aw")) {
+				System.out.println("Search successful!");
+			} else {
+				System.out.println("Search failed.");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}finally {
+			driver.quit();
+		}
+	}
+}

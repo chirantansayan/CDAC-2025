@@ -1,0 +1,40 @@
+package com.cdac.acts.classes;
+
+import java.util.Date;
+
+public abstract class Account 
+{
+	protected int accountNumber;
+	protected String accountName;
+	protected Date dateOfOpening;
+	protected double balance;
+	protected static int genAccNo = 0;
+	private  Account() 
+	{
+		super();
+		this.accountNumber= genAccNo++;
+		this.accountName = "";
+		this.dateOfOpening = null;
+		this.balance = 0.0;
+		
+	}
+	private  Account(int accountNumber, String accountName, Date dateOfOpening, double balance) 
+	{
+		super();
+		this.accountNumber = accountNumber;
+		this.accountName = accountName;
+		this.dateOfOpening = dateOfOpening;
+		this.balance = balance;
+	}
+	
+	@Override
+	public String toString() {
+		return "Account accountNumber=" + accountNumber 
+				+ "\n accountName=" + accountName 
+				+ "\n dateOfOpening="+ dateOfOpening 
+				+ "\n balance=" + balance;
+	}
+	
+}
+
+

@@ -1,0 +1,15 @@
+package com.cdac.acts.sorts;
+
+public class MergeSort
+{
+	public void sort(int[] array)
+	{
+		long start = System.currentTimeMillis();
+		
+		
+		
+		long end = System.currentTimeMillis();
+		long time = end - start;
+		System.out.println("Merge Sort execution time = " + time + " ms");
+	}
+}

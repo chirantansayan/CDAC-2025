@@ -1,0 +1,90 @@
+package com.cdac.acts.classes.main;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.Account;
+import com.cdac.acts.classes.comparators.AccDateComparator;
+import com.cdac.acts.classes.comparators.AccNoComparator;
+import com.cdac.acts.classes.exceptions.CreateAccountNotFoundException;
+import com.cdac.acts.classes.exceptions.MinBalException;
+
+public class JobPortal
+{
+	public static void main(String args[])
+	{
+		try (Scanner sc = new Scanner(System.in))
+		{
+			char ch;
+			int choice;
+			do
+			{
+				System.out.print("--------------------------- Menu -------------------------"
+								+ "\n1. Job Seeker Registration" 
+								+ "\n2. Update Email" 
+								+ "\n3. Display Job Seeker by Degree"
+								+ "\n4. Sort Job Seeker by Email" 
+								+ "\n5. Sort Job Seeker by Date of Birth" 
+								+ "\n6. Sort Job Seeker by Graduation Date"
+								+ "\n----------------------------------------------------------"
+								+ "\nEnter your choice: ");
+				choice = sc.nextInt();
+				sc.nextLine();
+
+				switch(choice)
+				{
+				case 1:
+				{
+					System.out.print("Enter Job Seeker details :-" + "\nRegistration ID: ");
+					String reg = sc.nextLine();
+					System.out.print("Name: ");
+					String name = sc.nextLine();
+					System.out.print("Email: ");
+					String mail = sc.nextLine();
+					System.out.print("Password: ");
+					String password = sc.nextLine();
+					String dob = sc.next();
+					LocalDate localDate = LocalDate.parse(dob);
+					System.out.print("Please enter balance");
+					Double balance = sc.nextDouble();
+					accountsList.add(new Account(accNo, accName, localDate, balance));
+					break;
+				}
+				case 2:
+				{
+					
+					break;
+				}
+				case 3:
+				{
+					
+					break;
+				}
+				case 4:
+				{
+					
+					break;
+				}
+				case 5:
+				{
+					
+					break;
+				}
+				case 6:
+				{
+					
+					break;
+				}
+				default :
+				{
+					System.out.println("Wrong choice!");
+				}
+				}
+				
+				System.out.print("\nDo you want to continue(y/n): ");
+				ch = sc.next().charAt(0);
+			} while (ch != 'n');
+		}
+	}
+}

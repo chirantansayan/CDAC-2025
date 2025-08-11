@@ -1,0 +1,31 @@
+package com.cdac.acts.menus;
+
+public class StudMenu
+{
+		private long rollNo;
+		private String name;
+		private int marks;
+		
+		// Default ctor
+		public StudMenu() 
+		{
+			this.rollNo = 0;
+			this.name = "";
+			this.mark = 0;
+		}
+
+
+		/**
+		 * @param rollNo
+		 * @param name
+		 * @param marks
+		 */
+		public StudMenu(long rollNo, String name, int marks) {
+			super();
+			this.rollNo = rollNo;
+			this.name = name;
+			this.marks = marks;
+		}
+
+		
+}

@@ -1,0 +1,26 @@
+package com.cdac.acts.employee;
+
+import com.cdac.acts.enummeration.Dept;
+
+public class Employee
+{
+	private long empid;
+	private String name;
+	private String dob;
+	private String doj;
+	
+	public Employee()
+	{
+		this.empid = 0;
+		this.name = "";
+		this.dob = "0000-00-00";
+		this.doj = "0000-00-00";
+	}
+	public Employee(long empid, String name, String dob, String doj)
+	{
+		this.empid = empid;
+		this.name = name;
+		this.dob = dob;
+		this.doj = doj;
+	}
+}

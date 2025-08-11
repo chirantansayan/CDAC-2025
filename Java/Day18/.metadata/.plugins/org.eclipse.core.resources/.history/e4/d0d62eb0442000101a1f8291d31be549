@@ -1,0 +1,18 @@
+package com.cdac.acts.classes;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class MainMobilePhone
+{
+	public static void main(String args[])
+	{
+		Scanner scan = new Scanner(System.in);
+		List<MobilePhone> list = new ArrayList<>();
+		MobilePhone mp = new MobilePhone();
+		
+		
+		scan.close();
+	}
+}

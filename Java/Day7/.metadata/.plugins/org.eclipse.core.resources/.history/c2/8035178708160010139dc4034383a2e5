@@ -1,0 +1,9 @@
+package com.cdac.acts.enummeration;
+
+public enum Dept
+{
+	DEV("Software Development"),
+	HR("Human Resources"),
+	ACC("Accounting"),
+	
+}

@@ -1,0 +1,17 @@
+package com.cdac.acts.main;
+
+import java.util.Scanner;
+
+import com.cdac.acts.employee.Employee;
+import com.cdac.acts.enummeration.Dept;
+
+public class MainEmployee
+{
+	public static void main(String args[])
+	{
+		Scanner scan = new Scanner(System.in);
+		
+		
+		scan.close();
+	}
+}

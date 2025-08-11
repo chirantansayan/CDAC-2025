@@ -1,0 +1,22 @@
+package com.cdac.acts.Main;
+
+public class Tester {
+
+	public static void main(String[] args) {
+		
+		
+		
+		
+		Animal a= new Dog();
+		
+		a.bark();
+		
+		a = new Cat();
+		a.bark();
+		
+		
+
+		
+	}
+
+}

@@ -1,0 +1,90 @@
+package com.cdac.acts.tester;
+
+import java.util.Arrays;
+import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import com.cdac.acts.enummeration.Course;
+
+public class Student
+{
+		private long rollNo;
+		private String name;
+		private String dob;
+		private Course course;
+		
+		public Student() 
+		{
+			this.rollNo = 0;
+			this.name = "";
+			this.dob = "0000-00-00";
+			this.course = null;
+		}
+		
+		public void setRollNo(long rollNo)
+		{
+			this.rollNo = rollNo;
+		}
+		public void setName(String name)
+		{
+			this.name = name;
+		}
+		public void setDob(String dob)
+		{
+			this.dob = dob;
+		}
+		public void setCourse(Course course)
+		{
+			this.course = course;
+		}
+
+		@Override
+		public String toString()
+		{
+			return "\nStudent RollNo = " + rollNo 
+					+ "\nStudent Name = " + name 
+					+ "\nStudent DOB = " + dob 
+					+ "\nStudent Course = " + course.getvalue();
+		}
+		public static void Sort(Student[] sarr)
+		{
+			
+		}
+
+		public static void main (String []args)
+		{
+			Scanner sc = new Scanner(System.in);
+			long rollNo = 0;
+			String name = null;
+			String dob = null;
+			String courseChoice = null;
+			Student []student= new Student[2];
+			
+			for(int i = 0;i<2;i++)
+			{
+			System.out.print("Enter Student Rollno: ");
+			rollNo = sc.nextLong();
+			System.out.print("Enter Student Name: ");
+			sc.nextLine();
+			name = sc.nextLine();
+			System.out.print("Enter Student Date of Birth: ");
+			dob = sc.nextLine();
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+			LocalDate localDate = LocalDate.parse(dob);
+			dob = localDate.format(formatter);
+			System.out.print("Enter Student Course: ");
+			courseChoice = sc.nextLine();
+			
+			Student stud = new Student();
+			stud.setRollNo(rollNo);
+			stud.setName(name);
+			stud.setDob(dob);
+			stud.setCourse(Course.valueOf(courseChoice));
+			student[i] = stud;
+			}
+			
+			System.out.println(Arrays.toString(student));
+			sc.close();
+		}		
+}

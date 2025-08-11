@@ -1,0 +1,38 @@
+body
+{
+    background-color: rgb(64, 81, 85);
+    font-size: xx-large;
+    color: rgb(130, 131, 133);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.input_align{
+   display: flex; 
+   flex-direction: column;
+justify-content: center; 
+}
+h1
+{
+    text-align: center;
+}
+input
+{
+    border: 0px;
+    background-color: rgb(64, 81, 85);
+    font-size: large;
+}
+hr
+{
+    width: 310px;
+}
+button
+{
+    background-color: rgb(9, 173, 97);
+    color: rgb(241, 239, 239);
+    border: 0;
+    height: 50px;
+    width: 300px;
+    border-radius: 5px;
+}

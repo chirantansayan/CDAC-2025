@@ -1,0 +1,6 @@
+package com.cdac.acts.accounts;
+
+public class ChildAccount extends Account
+{
+
+}

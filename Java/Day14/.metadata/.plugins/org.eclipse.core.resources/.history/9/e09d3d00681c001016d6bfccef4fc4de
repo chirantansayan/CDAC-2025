@@ -1,0 +1,33 @@
+package com.cdac.acts.classes;
+
+public class SchoolKey
+{
+	private int rollNo;
+	private String division;
+	private String standard;
+	
+	protected SchoolKey()
+	{
+		this.setRollNo(0);
+		this.setDivision("NULL");
+		this.standard = "NULL";
+	}
+	protected SchoolKey(int rollNo, String division, String standard)
+	{
+		this.setRollNo(rollNo);
+		this.setDivision(division);
+		this.standard = standard;
+	}
+	public int getRollNo() {
+		return rollNo;
+	}
+	public void setRollNo(int rollNo) {
+		this.rollNo = rollNo;
+	}
+	public String getDivision() {
+		return division;
+	}
+	public void setDivision(String division) {
+		this.division = division;
+	}
+}

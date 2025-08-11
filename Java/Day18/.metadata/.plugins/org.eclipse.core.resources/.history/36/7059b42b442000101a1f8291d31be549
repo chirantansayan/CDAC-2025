@@ -1,0 +1,26 @@
+package com.cdac.acts.classes;
+
+public class MobilePhone
+{
+	private String serialNo;
+	private String brand;
+	private String os;
+	private String color;
+	private double price;
+	private int ram;
+	private float weight;
+	public String getColor() {
+		return color;
+	}
+	public void setColor(String color) {
+		this.color = color;
+	}
+	public float getWeight() {
+		return weight;
+	}
+	public void setWeight(float weight) {
+		this.weight = weight;
+	}
+	
+	
+}

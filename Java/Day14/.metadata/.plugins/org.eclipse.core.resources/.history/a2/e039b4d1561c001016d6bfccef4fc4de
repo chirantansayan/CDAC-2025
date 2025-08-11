@@ -1,0 +1,6 @@
+package com.cdac.acts.enums;
+
+public enum BookTitle 
+{
+	
+}

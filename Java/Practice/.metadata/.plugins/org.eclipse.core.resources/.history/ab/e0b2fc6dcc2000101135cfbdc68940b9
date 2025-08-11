@@ -1,0 +1,6 @@
+package com.cdac.acts.exceptions;
+
+public class RatingsException implements RuntimeException
+{
+	
+}

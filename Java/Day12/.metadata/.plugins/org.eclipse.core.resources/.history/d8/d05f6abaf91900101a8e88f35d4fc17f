@@ -1,0 +1,11 @@
+package com.cdac.acts.classes;
+
+import java.util.Date;
+
+public class Accounts 
+{
+	private String accNo;
+	private String accName;
+	private double balance;
+	private Date dateOfOpening;
+}

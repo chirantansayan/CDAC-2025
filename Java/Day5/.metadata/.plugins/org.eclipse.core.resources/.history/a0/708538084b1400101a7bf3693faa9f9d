@@ -1,0 +1,91 @@
+package com.cdac.acts.banking;
+import java.util.Scanner;
+public class Account {
+	Scanner sc = new Scanner(System.in);
+	private String name;
+	private long accountNo;
+	private double balance;
+	public Account() 
+	{
+		this.name = "";
+		this.accountNo=0;
+		this.balance = 0.0;
+	}
+	/*public Account(String name, long accountNo, double balance) {
+		
+		this.name = name;
+		this.accountNo = accountNo;
+		this.balance = balance;
+	}*/
+	public void scan()
+	{
+	sc.close();
+	}
+	public Account addAccount()
+	{
+		Account account = new Account();
+		account.name  = sc.next();
+		account.accountNo = sc.nextInt();
+		account.balance = sc.nextDouble();
+		return account;
+	}
+	
+	public void Display(Account accounts[])
+	{
+		long accountNoFind;
+		System.out.println("Enter account Number to be Searched :");
+		accountNoFind = sc.nextLong();
+		for(int i=0;i<accounts.length;i++)
+		{
+		if(accounts[i].accountNo == accountNoFind )
+		{
+		System.out.print(accounts[i].name+"\n"+
+							+accounts[i].accountNo+"\n"+
+							+accounts[i].balance+"\n");
+		}
+		else 
+		{
+			System.out.println("Account Not Found!");
+		}
+		}
+	}
+	public double withdraw(Account accounts[])
+	{
+		double result=0;
+		System.out.println("Enter amount to be withdrawn :");
+		double amt = sc.nextDouble();
+		if(balance < 500)
+		{
+			System.out.println("Low Balance!");
+		}
+		else
+		{
+		result = balance - amt;
+		}
+		return result;
+		
+	}
+	public void transfer(Account accounts[])
+	{
+		long accNo1,accNo2;
+		double amt;
+		System.out.println("Enter Account Numbers to Transfer Money: To - From ");
+		accNo1 = sc.nextLong();
+		accNo2 = sc.nextLong();
+		System.out.println("Enter amount to be transferred: ");
+		amt = sc.nextDouble();
+		for(int i = 0; i<accounts.length;i++)
+		{
+			if(accounts[i].accountNo == accNo1)
+			{
+			accounts[i].balance = accounts[i].balance - amt;
+			}
+			else if (accounts[i].accountNo == accNo2)
+			{
+				accounts[i].balance = accounts[i].balance + amt;
+			}
+		}
+		System.out.println("Money Transferred call Display()");
+	}
+	
+}

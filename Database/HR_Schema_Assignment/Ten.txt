@@ -1,0 +1,1276 @@
+
+-------------------------------------------- Restricting and Sorting Data-------------------------------------------
+The HR department needs your assistance in creating some queries.
+1.	Because of budget issues, the HR department needs a report that displays the last name and salary of employees earning more than $12,000.
+
+Query:
+Select last_name 
+From employees
+Where salary > 12000;
+
+Output;
++-----------+
+| last_name |
++-----------+
+| King      |
+| Kochhar   |
+| De Haan   |
+| Weiss     |
+| Russell   |
+| Partners  |
+| Hartstein |
++-----------+
+7 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------------------------------
+
+2.	Open a new SQL Worksheet. Create a report that displays the last name and department number for employee number 176.
+
+
+
+3.	The HR department needs to find high-salary and low-salary employees. Modify lab_03_01.sql to display the last name and salary for all employees whose salary is not in the range $5,000 through $12,000.
+
+4.	Modify above query  to list the last name and salary of employees who earn between
+	$5,000 and $12,000, and are in department 20 or 50. Label the columns Employee and Monthly Salary, respectively.
+6.	Modify lab_03_03.sql to list the last name and salary of employees who earn between
+	$5,000 and $12,000, and are in department 20 or 50. Label the columns Employee and Monthly Salary, respectively.
+
+5.	Create a report to display the last name, job ID, and hire date for employees with the last names of Matos and Taylor. Order the query in ascending order by hire date.
+
+6.	Display the last name and department ID of all employees in departments 20 or 50 in ascending alphabetical order by last_name.
+
+
+7.	The HR department needs a report that displays the last name and hire date of all employees who were hired in 2006.
+
+8.	Create a report to display the last name and job title of all employees who do not have a manager.
+
+
+9.	Create a report to display the last name, salary, and commission for all employees who earn commissions. Sort data in descending order of salary and commissions. Use the column’s numeric position in the ORDER BY clause.
+
+
+
+10.	Display the last names of all employees where the third letter of the name is “a.”
+
+
+11.	Display the last names of all employees who have both an “a” and an “e” in their last name.
+
+
+12.	Display the last name, job, and salary for all employees whose job is that of a sales representative or a stock clerk, and whose salary is not equal to $2,500, $3,500, or $7,000.
+
+13.	Display the last name, salary, and commission for all employees whose commission amount is 20%. 
+
+
+----------------------------------------------- Aggregate Function -------------------------------------
+The HR department needs the following reports:
+14.	Find the highest, lowest, sum, and average salary of all employees. Label the columns Maximum, Minimum, Sum, and Average, respectively. Round your results to the nearest whole number.
+
+
+15.	Create a query that displays employees’ last names, and indicates the amounts of their salaries with asterisks. Each asterisk signifies a thousand dollars. Sort the data in descending order of salary. Label the column EMPLOYEES_AND_THEIR_SALARIES.
+
+------------------------------------------ Joins --------------------------------------------------------
+16.	Write a query for the HR department to produce the addresses of all the departments. Use the LOCATIONS and COUNTRIES tables. Show the location ID, street address, city, state or province, and country in the output. 
+
+
+17.	The HR department needs a report of all employees with corresponding departments. Write a query to display the last name, department number, and department name for all the employees.
+
+
+18.	The HR department needs a report of employees in Toronto. Display the last name, job, department number, and department name for all employees who work in Toronto.
+
+19.	Create a report to display employees’ last names and employee numbers along with their managers’ last names and manager numbers. Label the columns Employee, Emp#, Manager, and Mgr#, respectively. 
+
+20.	Modifyabove to display all employees, including King, who has no manager. Order the results by employee number.
+
+21.	Create a report for the HR department that displays employee last names, department numbers, and all employees who work in the same department(colleague) as a given employee. Give each column an appropriate label.
+
+22.	The HR department needs a report on job grades and salaries. To familiarize yourself with the JOB_GRADES table, first show the structure of the JOB_GRADES table. Then create a query that displays the name, job, department name, salary, and grade for all employees.
+DESC JOB_GRADES;
+
+
+23.	The HR department wants to determine the names of all employees who were hired after Davies. 
+Create a query to display the name and hire date of any employee hired after employee Davies.
+
+Select concat(first_name," ",last_name) AS Name ,hire_date
+From employees
+Where year(hire_date) > 1997
+Order BY hire_date;
+
++------------------+------------+
+| Name             | hire_date  |
++------------------+------------+
+| WinstonTaylor    | 1998-01-24 |
+| TaylerFox        | 1998-01-24 |
+| ValliPataballa   | 1998-02-05 |
+| JohnSeo          | 1998-02-12 |
+| JeanFleaur       | 1998-02-23 |
+| Jose ManuelUrman | 1998-03-07 |
+| RandallMatos     | 1998-03-15 |
+| HarrisonBloom    | 1998-03-23 |
+| JonathonTaylor   | 1998-03-24 |
+| ChristopherOlsen | 1998-03-30 |
+| JoshuaPatel      | 1998-04-06 |
+| JackLivingston   | 1998-04-23 |
+| AlanaWalsh       | 1998-04-24 |
+| KevinFeeney      | 1998-05-23 |
+| JuliaDellinger   | 1998-06-24 |
+| SamuelMcCain     | 1998-07-01 |
+| PeterVargas      | 1998-07-09 |
+| TimothyGates     | 1998-07-11 |
+| MichaelRogers    | 1998-08-26 |
+| IreneMikkilineni | 1998-09-28 |
+| SarathSewall     | 1998-11-03 |
+| GuyHimuro        | 1998-11-15 |
+| NanetteCambrault | 1998-12-09 |
+| JamesLandry      | 1999-01-14 |
+| DianaLorentz     | 1999-02-07 |
+| AnthonyCabrio    | 1999-02-07 |
+| WilliamSmith     | 1999-02-23 |
+| VanceJones       | 1999-03-17 |
+| DanielleGreene   | 1999-03-19 |
+| ElizabethBates   | 1999-03-24 |
+| TJOlson          | 1999-04-10 |
+| KimberelyGrant   | 1999-05-24 |
+| MarthaSullivan   | 1999-06-21 |
+| DonaldOConnell   | 1999-06-21 |
+| KarenColmenares  | 1999-08-10 |
+| GeraldCambrault  | 1999-10-15 |
+| KevinMourgos     | 1999-11-16 |
+| OliverTuvault    | 1999-11-23 |
+| LuisPopp         | 1999-12-07 |
+| KiGee            | 1999-12-12 |
+| RandallPerkins   | 1999-12-19 |
+| CharlesJohnson   | 2000-01-04 |
+| DouglasGrant     | 2000-01-13 |
+| MatteaMarvins    | 2000-01-24 |
+| EleniZlotkey     | 2000-01-29 |
+| GirardGeoni      | 2000-02-03 |
+| HazelPhiltanker  | 2000-02-06 |
+| DavidLee         | 2000-02-23 |
+| StevenMarkle     | 2000-03-08 |
+| SundarAnde       | 2000-03-24 |
+| AmitBanda        | 2000-04-21 |
+| SunditaKumar     | 2000-04-21 |
++------------------+------------+
+52 rows in set (0.01 sec)
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+24.	The HR department needs to find the names and hire dates of all employees who were hired before their managers, along with their managers’ names and hire dates.
+
+
+ ------------------------------------------------ Using Subqueries to Solve Queries -------------------------
+ 
+25.	The HR department needs a query the to display  the last name and hire date of any employee in the same department as the employee whose name the user supplies (excluding that employee). For example, if the user enters Zlotkey, find all employees who work with Zlotkey (excluding Zlotkey).
+
+26. Create a report that displays the employee number, last name, and salary of all employees who earn more than the average salary. Sort the results in ascending order by salary.
+
+27.	Write a query that displays the employee number and last name of all employees who work in a department with any employee whose last name contains the letter “u.” 
+
+28.	The HR department needs a report that displays the last name, department number, and job ID of all employees whose department location ID is 1700.
+
+29.	Create a report for HR that displays the last name and salary of every employee who reports to King.
+
+
+30.	Create a report for HR that displays the department number, last name, and job ID for every employee in the Executive department.
+
+31.	Create a report that displays a list of all employees whose salary is more than the salary of any employee from department 60.
+
+32.	Modify above query in display the employee number, last name, and salary of all employees who earn more than the average salary and who work in a department with any employee whose last name contains letter 'u'.
+
+------------------------------------: Using Set Operators :--------------------------
+
+33.	The HR department needs a list of department IDs for departments that do not contain the job ID ST_CLERK. Use the set operators to create this report.
+
+34.	The HR department needs a list of countries that have no departments located in them. Display the country IDs and the names of the countries. Use the set operators to create this report.
+
+35.	Produce a list of all the employees who work in departments 50 and 80. Display the employee ID, job ID, and department ID by using the set operators.
+
+36.	Create a report that lists the detail of all employees who are sales representatives and are currently working in the sales department.
+
+----------------------------------------Managing Tables by Using DML Statements-------------------------------------------
+Insert data into the MY_EMPLOYEE table.
+37.	Create a table called MY_EMPLOYEE.
+
+CREATE TABLE my_employee
+(id int CONSTRAINT my_employee_id_pk PRIMARY Key,
+ last_name VARCHAR(25),
+first_name VARCHAR(25),
+userid VARCHAR(8), salary decimal(9,2));
+
+
+
+38.	Create an INSERT statement to add the first row of data to the MY_EMPLOYEE table from the following sample data. Do not list the columns in the INSERT clause.
+
+ID	LAST_NAME	FIRST_NAME	USERID	SALARY
+1	Patel	Ralph	rpatel	895
+2	Dancs	Betty	bdancs	860
+3	Biri	Ben	bbiri	1100
+4	Newman	Chad	cnewman	750
+5	Ropeburn	Audrey	aropebur	1550
+
+pass values to id last_name,first_name and salary and generate userid as given
+
+------------------------------------- procedure ----------------------
+1. Retrieve Employees by Manager
+Objective: Create a stored procedure that retrieves all employees under a specific manager.
+
+Input: p_manager_id IN NUMBER (Manager's employee ID)
+Output: List of employees with their details (Employee ID, First Name, Last Name, Job Title, Salary)
+Business Logic: The procedure should return employees whose manager_id matches the given p_manager_id.
+
+Query:
+Delimiter //
+drop procedure if exists EmployeesUnderManager;
+Create procedure EmployeesUnderManager(p_manager_id INT)
+Begin
+Select employee_id,first_name,e.last_name,job_title,salary 
+From employees e, jobs j
+Where manager_id = p_manager_id AND e.job_id = j.job_id;
+End //
+delimiter ;
+
+Output:
+mysql> call EmployeesUnderManager(103);
++-------------+------------+-----------+----------------+---------+
+| employee_id | first_name | last_name | job_title      | salary  |
++-------------+------------+-----------+----------------+---------+
+|         141 | Trenna     | Rajs      | Stock Clerk    | 3500.00 |
+|         142 | Curtis     | Davies    | Stock Clerk    | 3100.00 |
+|         143 | Randall    | Matos     | Stock Clerk    | 2600.00 |
+|         144 | Peter      | Vargas    | Stock Clerk    | 2500.00 |
+|         196 | Alana      | Walsh     | Shipping Clerk | 3100.00 |
+|         197 | Kevin      | Feeney    | Shipping Clerk | 3000.00 |
+|         198 | Donald     | OConnell  | Shipping Clerk | 2600.00 |
+|         199 | Douglas    | Grant     | Shipping Clerk | 2600.00 |
++-------------+------------+-----------+----------------+---------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+-------------------------------------------------------------------------------------------------------------------
+
+2. Update Employee Salary
+Objective: Create a stored procedure that updates the salary of a given employee based on their employee ID.
+Input: p_employee_id IN NUMBER, p_new_salary IN NUMBER
+Output: Success message or error message if the employee is not found.
+Business Logic: The procedure should check if the employee exists and then update their salary. If the employee doesn't exist, return an error message.
+
+Query:
+Delimiter //
+Drop Procedure If Exists UpdateSalaryOfEmployee;
+Create Procedure UpdateSalaryOfEmployee(p_employee_id int)
+Begin
+	Declare empid int;
+	Select employee_id Into empid
+	From employees
+	Where employee_id = p_employee_id;
+	If empid Is NULL
+	Then
+		Select "Error: Employee Not Found!" As Message;
+	Else
+		Update employees
+		Set salary = salary + 5000
+		Where employee_id = p_employee_id;
+		Select "Success: Employee Updated, please check." As Message;
+	End If;
+End //
+Delimiter ;
+
+Output:
+mysql> Call UpdateSalaryOfEmployee(1234);
++----------------------------+
+| Message                    |
++----------------------------+
+| Error: Employee Not Found! |
++----------------------------+
+1 row in set (0.00 sec)
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> Select employee_id, first_name, salary From employees Where employee_id = 120;
++-------------+------------+----------+
+| employee_id | first_name | salary   |
++-------------+------------+----------+
+|         120 | Matthew    | 13000.00 |
++-------------+------------+----------+
+1 row in set (0.00 sec)
+
+mysql> Call UpdateSalaryOfEmployee(120);
++------------------------------------------+
+| Message                                  |
++------------------------------------------+
+| Success: Employee Updated, please check. |
++------------------------------------------+
+1 row in set (0.01 sec)
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> Select employee_id, first_name, salary From employees Where employee_id = 120;
++-------------+------------+----------+
+| employee_id | first_name | salary   |
++-------------+------------+----------+
+|         120 | Matthew    | 18000.00 |
++-------------+------------+----------+
+1 row in set (0.00 sec)
+
+-------------------------------------------------------------------------------------------------------------
+
+3. Employee Count by Department
+Objective: Create a stored procedure that returns the count of employees in a specific department.
+Input: p_department_id IN NUMBER
+Output: Count of employees in that department.
+Business Logic: The procedure should count the employees in the specified department and return the result.
+
+Query:
+Delimiter //
+drop procedure if exists DeptCount;
+Create procedure DeptCount(in p_department_id int, out count int)
+Begin
+	Select count(*) into count
+	From employees
+	where department_id = p_department_id;
+	select count;
+End //
+Delimiter ;
+
+Output:
+mysql> Call DeptCount(50, @p);
++-------+
+| count |
++-------+
+|    45 |
++-------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select @p;
++------+
+| @p   |
++------+
+|   45 |
++------+
+1 row in set (0.00 sec)
+	
+
+4. Employee Job Title and Salary Information
+Objective: Create a stored procedure that retrieves employees' job titles and salary information based on a specific job title.
+Input: p_job_id IN VARCHAR2
+Output: List of employees with job title and salary.
+Business Logic: The procedure should return the employee ID, first name, last name, and salary for employees with the specified job title.
+
+Query:
+Delimiter //
+Create Procedure JobAndSalOfEmp(p_job_id varchar(225))
+Begin
+	Select employee_id, first_name, last_name, salary, job_id
+	From employees
+	Where job_id = p_job_id;
+End //
+Delimiter ;
+
+Output:
+mysql> call JobAndSalOfEmp('SA_REP');
++-------------+-------------+------------+----------+--------+
+| employee_id | first_name  | last_name  | salary   | job_id |
++-------------+-------------+------------+----------+--------+
+|         150 | Peter       | Tucker     | 10000.00 | SA_REP |
+|         151 | David       | Bernstein  |  9500.00 | SA_REP |
+|         152 | Peter       | Hall       |  9000.00 | SA_REP |
+|         153 | Christopher | Olsen      |  8000.00 | SA_REP |
+|         154 | Nanette     | Cambrault  |  7500.00 | SA_REP |
+|         155 | Oliver      | Tuvault    |  7000.00 | SA_REP |
+|         156 | Janette     | King       | 10000.00 | SA_REP |
+|         157 | Patrick     | Sully      |  9500.00 | SA_REP |
+|         158 | Allan       | McEwen     |  9000.00 | SA_REP |
+|         159 | Lindsey     | Smith      |  8000.00 | SA_REP |
+|         160 | Louise      | Doran      |  7500.00 | SA_REP |
+|         161 | Sarath      | Sewall     |  7000.00 | SA_REP |
+|         162 | Clara       | Vishney    | 10500.00 | SA_REP |
+|         163 | Danielle    | Greene     |  9500.00 | SA_REP |
+|         164 | Mattea      | Marvins    |  7200.00 | SA_REP |
+|         165 | David       | Lee        |  6800.00 | SA_REP |
+|         166 | Sundar      | Ande       |  6400.00 | SA_REP |
+|         167 | Amit        | Banda      |  6200.00 | SA_REP |
+|         168 | Lisa        | Ozer       | 11500.00 | SA_REP |
+|         169 | Harrison    | Bloom      | 10000.00 | SA_REP |
+|         170 | Tayler      | Fox        |  9600.00 | SA_REP |
+|         171 | William     | Smith      |  7400.00 | SA_REP |
+|         172 | Elizabeth   | Bates      |  7300.00 | SA_REP |
+|         173 | Sundita     | Kumar      |  6100.00 | SA_REP |
+|         174 | Ellen       | Abel       | 11000.00 | SA_REP |
+|         175 | Alyssa      | Hutton     |  8800.00 | SA_REP |
+|         176 | Jonathon    | Taylor     |  8600.00 | SA_REP |
+|         177 | Jack        | Livingston |  8400.00 | SA_REP |
+|         178 | Kimberely   | Grant      |  7000.00 | SA_REP |
+|         179 | Charles     | Johnson    |  6200.00 | SA_REP |
++-------------+-------------+------------+----------+--------+
+30 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.07 sec)
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5. Promote Employee
+Objective: Create a stored procedure to promote an employee by changing their job title and salary.
+Input: p_employee_id IN NUMBER, p_new_job_id IN VARCHAR2, p_salary_increase IN NUMBER
+Output: Success or failure message.
+Business Logic: The procedure should check if the employee exists, and then update the job_id and salary based on the provided values. Ensure salary increase is not less than a certain percentage (e.g., 10%).
+
+Query:
+Delimiter //
+drop procedure if exists Promotion;
+create procedure Promotion(p_employee_id int, p_new_job_id varchar(10),  p_salary_increase int)
+Begin
+    Declare empid int;
+	Declare sal int;
+	Select employee_id, salary Into empid, sal
+	From employees
+	Where employee_id = p_employee_id;
+	If empid Is NULL
+	Then
+		Select "Error: Employee Not Found!" As Message;
+	Elseif p_salary_increase > sal+(sal*0.10)
+	Then
+		Select "Error: Bhai kitna promote KAREGA!?????????????????????? Kam kar." As Message;
+	Else
+	Update employees set job_id = p_new_job_id, salary = p_salary_increase
+	Where employee_id = p_employee_id;
+	End If;
+End //
+Delimiter ;
+
+Output:
+mysql> Select * From employees
+    -> Where employee_id = 204;
++-------------+------------+-----------+-------+--------------+------------+--------+----------+----------------+------------+---------------+
+| employee_id | first_name | last_name | email | phone_number | hire_date  | job_id | salary   | commission_pct | manager_id | department_id |
++-------------+------------+-----------+-------+--------------+------------+--------+----------+----------------+------------+---------------+
+|         204 | Hermann    | Baer      | HBAER | 515.123.8888 | 1994-06-07 | MK_MAN | 10110.00 |           NULL |        101 |            70 |
++-------------+------------+-----------+-------+--------------+------------+--------+----------+----------------+------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> call Promotion(10000,'CEO',5000);
++----------------------------+
+| Message                    |
++----------------------------+
+| Error: Employee Not Found! |
++----------------------------+
+1 row in set (0.00 sec)
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> Call Promotion(204, 'PK_REP', 50000);
++------------------------------------------------------------------+
+| Message                                                          |
++------------------------------------------------------------------+
+| Error: Bhai kitna promote KAREGA!?????????????????????? Kam kar. |
++------------------------------------------------------------------+
+1 row in set (0.00 sec)
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> Call Promotion(204, 'PR_REP', 10500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * From employees
+    -> Where employee_id = 204;
++-------------+------------+-----------+-------+--------------+------------+--------+----------+----------------+------------+---------------+
+| employee_id | first_name | last_name | email | phone_number | hire_date  | job_id | salary   | commission_pct | manager_id | department_id |
++-------------+------------+-----------+-------+--------------+------------+--------+----------+----------------+------------+---------------+
+|         204 | Hermann    | Baer      | HBAER | 515.123.8888 | 1994-06-07 | PR_REP | 10500.00 |           NULL |        101 |            70 |
++-------------+------------+-----------+-------+--------------+------------+--------+----------+----------------+------------+---------------+
+1 row in set (0.00 sec)
+
+-------------------------------------------------------------------------------------------------------------
+
+6. Employee Payroll Report
+Objective: Create a stored procedure that generates a payroll report for a specific date range.
+Input: p_start_date IN DATE, p_end_date IN DATE
+Output: A list of employees along with their payroll details (Employee ID, Name, Job Title, Salary, Bonus, Total Pay).
+Business Logic: The procedure should return payroll data (including salary and any bonuses) for employees who were active during the specified date range.
+
+7. Employee Tenure
+Objective: Create a stored procedure that calculates and returns the tenure (in years) for an employee based on their hire date.
+Input: p_employee_id IN NUMBER
+Output: Employee's tenure in years.
+Business Logic: The procedure should calculate the difference between the current date and the employee's hire date, returning the number of years the employee has worked.
+
+8. Department Budget Summary
+Objective: Create a stored procedure that calculates and returns the total salary expense for a department.
+Input: p_department_id IN NUMBER
+Output: Total salary expense for the department.
+Business Logic: The procedure should sum the salaries of all employees in the given department and return the total salary expense.
+
+9. Find Employees with No Manager
+Objective: Create a stored procedure that identifies employees who do not have a manager assigned.
+Input: None
+Output: List of employees without a manager (Employee ID, Name, Job Title).
+Business Logic: The procedure should return a list of employees whose manager_id is NULL.
+
+
+10. Employee Turnover Rate
+Objective: Create a stored procedure that calculates the turnover rate for a department within a given period.
+Input: p_department_id IN NUMBER, p_start_date IN DATE, p_end_date IN DATE
+Output: Turnover rate as a percentage of the total number of employees in that department who left during the specified period.
+Business Logic: The procedure should calculate the number of employees who left the department within the given date range and divide by the total number of employees in the department during that period.
+
+
+----------------------------- Function -----------------------
+1. Problem: "The finance department needs to calculate the average salary for each department to analyze salary distribution and budget planning."
+Function: GetAverageDepartmentSalary(dept_id INT)
+
+Query:
+Delimiter //
+Create Function GetAverageDepartmentSalary(dept_id int)
+Returns decimal(8, 2)
+Begin
+	Declare asal decimal(8, 2);
+	Select Avg(salary) Into asal
+	From employees
+	Where department_id = dept_id;
+	Return asal;
+End //
+Delimiter ;
+
+Output:
+mysql> Select GetAverageDepartmentSalary(110) As "Average Salary";
++----------------+
+| Average Salary |
++----------------+
+|       10150.00 |
++----------------+
+1 row in set (0.00 sec)
+
+------------------------------------------------------------------------------------------------------------------------------
+
+2. Problem: "As an HR analyst, I need to quickly retrieve the full name of an employee given their employee ID for reporting purposes."
+
+Function: GetEmployeeFullName(emp_id INT)
+
+Query:
+Delimiter //
+drop function if exists GetEmployeeFullName;
+Create function GetEmployeeFullName(emp_id INT)
+returns varchar(225)
+Begin
+	declare name varchar(225);
+	Select concat(first_name, " ", last_name) into name 
+	From employees
+	Where employee_id = emp_id;
+	Return name;
+end //
+Delimiter ;
+
+Output:
+
+mysql> Select GetEmployeeFullName(147);
++--------------------------+
+| GetEmployeeFullName(147) |
++--------------------------+
+| Alberto Errazuriz        |
++--------------------------+
+1 row in set (0.00 sec)
+---------------------------------------------------------------------------------------------------------------------------------------
+
+3.Problem: "When reviewing employee information, I need to know the department name an employee belongs to, given their employee ID."
+Function: GetEmployeeDepartmentName(emp_id INT)
+
+Query:
+Delimiter //
+Create Function GetEmployeeDepartmentName(emp_id int)
+Returns varchar(25)
+Begin
+	Declare name varchar(25);
+	Select department_name Into name
+	From departments
+	Where department_id =
+	(Select department_id From employees
+	 Where employee_id = emp_id);
+	Return name;
+End //
+Delimiter ;
+
+Output:
+mysql> Select GetEmployeeDepartmentName(130) As "Department Name";
++-----------------+
+| Department Name |
++-----------------+
+| Shipping        |
++-----------------+
+1 row in set (0.00 sec)
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+4.Problem: "The HR department requires a count of employees in each department for workforce planning and resource allocation."
+
+Function: CountEmployeesInDepartment(dept_id INT)
+Query:
+Delimiter //
+drop function if exists CountEmployeesInDepartment;
+Create function CountEmployeesInDepartment(dept_id INT)
+Returns int
+Begin
+	Declare count int;
+	Select count(*) into count
+	From employees 
+	Where department_id = dept_id;
+	Return count;
+end //
+delimiter ;
+
+Output:
+mysql> select CountEmployeesInDepartment(80) as Count;
++-------+
+| Count |
++-------+
+|    34 |
++-------+
+1 row in set (0.00 sec)
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+5.Problem: "The HR department needs to know the highest salary within each department for salary benchmarking and to identify potential pay disparities."
+Function: GetHighestSalaryInDepartment(dept_id INT)
+
+Query:
+Delimiter //
+Create Function GetHighestSalaryInDepartment(dept_id int)
+Returns decimal(8, 2)
+Begin
+	Declare mx decimal(8, 2);
+	Select Max(salary) Into mx
+	From employees
+	Where department_id = dept_id;
+	Return mx;
+End //
+Delimiter ;
+
+Output:
+mysql> Select GetHighestSalaryInDepartment(80) As "Highest Salary";
++----------------+
+| Highest Salary |
++----------------+
+|       14000.00 |
++----------------+
+1 row in set (0.00 sec)
+
+-------------------------------------------------------------------MONGODB-------------------------------------------------------------------------------------------------------------
+
+C:\Program Files\MongoDB\Server\8.0\bin>mongoimport --db dac --collection movie --file "C:\Program Files\MongoDB\Server\8.0\bin\movie.json"
+2025-03-29T12:09:49.976+0530    connected to: mongodb://localhost/
+2025-03-29T12:09:50.000+0530    18 document(s) imported successfully. 0 document(s) failed to import.
+
+test> use dac
+switched to db dac
+dac> show collections
+movie
+dac> db.movie.find()
+[
+  {
+    _id: ObjectId('5aaa31ee639395f86922a87f'),
+    name: '3 idiots',
+    actor: [ 'Kareena Kapoor', 'amir', 'kareena', 'mahadavan', 'sharman' ],
+    rating: 3,
+    ticket_no: 150,
+    price: 200
+  },
+  {
+    _id: ObjectId('5c8283789eb55675f0272933'),
+    name: 'uri',
+    rating: 5,
+    actor: [ 'vicky kaushal', 'yami', 'Paresh Rawal' ]
+  },
+  {
+    _id: ObjectId('5aab6da4639395f86922a883'),
+    name: 'kahani 2',
+    ticket_no: 820,
+    actor: [
+      'vidya',  'Arjun',
+      'Jonny',  'nawaz',
+      'prasad', 'Shreyas',
+      'Jonny',  'yash'
+    ],
+    rating: 5,
+    price: 200
+  },
+  {
+    _id: ObjectId('5d6935a3470e2bef2a82cdfa'),
+    name: 'mission mangal',
+    price: 350,
+    actor: [ 'Sonakshi', 'Vidya Balan' ],
+    rating: 6
+  },
+  {
+    _id: ObjectId('5d89e9adfd4adc2f84279f43'),
+    name: 'chichore',
+    price: 274,
+    rating: 4.3,
+    actor: [ 'sushant', 'shradha kapoor', 'zzz', 'harshal' ]
+  },
+  {
+    _id: ObjectId('5d8f51ce065d3e2aa902aa22'),
+    name: 'dream girl',
+    actor: [ 'ayushman', 'nushrat bharucha' ],
+    price: 250,
+    rating: null
+  },
+  { _id: ObjectId('5d8f6eec620d2353221b91dd'), price: 280 },
+  {
+    _id: ObjectId('5ca47e5b2952ebdd7ae2a931'),
+    name: 'padmavat',
+    rating: 4,
+    price: 250,
+    ticket_no: 300,
+    actor: [
+      'Deepika',
+      'shahid kapoor',
+      'ranveer singh',
+      'aditi Rao',
+      'aaaaa'
+    ],
+    cancellation: { date: Timestamp({ t: 1567175239, i: 1 }) }
+  },
+  {
+    _id: ObjectId('5ca47ef82952ebdd7ae2a932'),
+    name: 'newton',
+    ticket_no: 690,
+    actor: [ 'Rajkumar Rao', 'Pankaj Tripathi' ],
+    price: 310,
+    lastmodified: ISODate('2019-09-28T14:47:49.204Z')
+  },
+  {
+    _id: ObjectId('5bf6a36f57b2d4cc676c7a95'),
+    name: 'Andhadhund',
+    price: 400,
+    actor: [ 'Ayushman', 'radhika' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a880'),
+    name: 'lagaan',
+    actor: [ 'amir', 'angraz' ],
+    rating: 6,
+    ticket_no: 410,
+    price: 350,
+    cancellation: {
+      date: Timestamp({ t: 1554356003, i: 1 }),
+      reason: 'user request'
+    },
+    lastModified: ISODate('2019-04-04T05:33:23.022Z')
+  },
+  {
+    _id: ObjectId('5bf6a38c57b2d4cc676c7a96'),
+    name: 'Andhadhund',
+    price: null,
+    actor: [ 'Tabbu' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5ca456072952ebdd7ae2a930'),
+    name: 'paa',
+    actor: [ 'Amitabh', 'vidya balan', 'Abhishek' ],
+    rating: 2,
+    price: 270,
+    ticket_no: 210,
+    rdate: ISODate('2019-01-23T00:00:00.000Z'),
+    others: { director: 'R Balki', songs: 'Amit trivedi' }
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a881'),
+    name: 'sholay',
+    actor: [
+      'Dharamendra',
+      'Amitabh',
+      'Sachin Pilgaokar',
+      'Dharamendra',
+      'Dharamendra',
+      'Mr. Khote',
+      'jaya bacchan',
+      'sanjiv kapoor'
+    ],
+    rating: 6,
+    ticket_no: 550,
+    price: 350,
+    position: [ 2, 2 ]
+  },
+  {
+    _id: ObjectId('5aaa31a2639395f86922a87e'),
+    name: 'kahani',
+    actor: [ 'aaaa', 'bbbb', 'karan', 'karri', 'vidya' ],
+    ticket_no: 420,
+    price: 200,
+    ac7tors: [ 'bbbb' ],
+    rating: 8,
+    lastmodified: ISODate('2019-04-07T11:25:40.634Z')
+  },
+  {
+    _id: ObjectId('5c865923d82c19b8ed996550'),
+    name: 'Dil dhadakane do',
+    rating: 3,
+    price: 340,
+    actor: "['Anil kapoor']"
+  },
+  {
+    _id: ObjectId('5ca453ef2952ebdd7ae2a92f'),
+    name: 'Kesari',
+    actor: [ 'Akshay Kumar', 'Pariniti chopra' ],
+    rating: 6,
+    price: 350,
+    ticket_no: 270,
+    rdate: ISODate('2019-01-23T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a882'),
+    name: 'aradhana',
+    actor: [ 'amitabh', 'prem', 'rajesh khanna' ],
+    rating: 3,
+    ticket_no: 550,
+    price: 260
+  }
+]
+dac> db.movie.find({rating:3})
+[
+  {
+    _id: ObjectId('5aaa31ee639395f86922a87f'),
+    name: '3 idiots',
+    actor: [ 'Kareena Kapoor', 'amir', 'kareena', 'mahadavan', 'sharman' ],
+    rating: 3,
+    ticket_no: 150,
+    price: 200
+  },
+  {
+    _id: ObjectId('5c865923d82c19b8ed996550'),
+    name: 'Dil dhadakane do',
+    rating: 3,
+    price: 340,
+    actor: "['Anil kapoor']"
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a882'),
+    name: 'aradhana',
+    actor: [ 'amitabh', 'prem', 'rajesh khanna' ],
+    rating: 3,
+    ticket_no: 550,
+    price: 260
+  }
+]
+dac> db.movie.find({rating:3,price:200})
+[
+  {
+    _id: ObjectId('5aaa31ee639395f86922a87f'),
+    name: '3 idiots',
+    actor: [ 'Kareena Kapoor', 'amir', 'kareena', 'mahadavan', 'sharman' ],
+    rating: 3,
+    ticket_no: 150,
+    price: 200
+  }
+]
+dac> db.movie.find({rating:{$gt:3}})
+[
+  {
+    _id: ObjectId('5c8283789eb55675f0272933'),
+    name: 'uri',
+    rating: 5,
+    actor: [ 'vicky kaushal', 'yami', 'Paresh Rawal' ]
+  },
+  {
+    _id: ObjectId('5aab6da4639395f86922a883'),
+    name: 'kahani 2',
+    ticket_no: 820,
+    actor: [
+      'vidya',  'Arjun',
+      'Jonny',  'nawaz',
+      'prasad', 'Shreyas',
+      'Jonny',  'yash'
+    ],
+    rating: 5,
+    price: 200
+  },
+  {
+    _id: ObjectId('5d6935a3470e2bef2a82cdfa'),
+    name: 'mission mangal',
+    price: 350,
+    actor: [ 'Sonakshi', 'Vidya Balan' ],
+    rating: 6
+  },
+  {
+    _id: ObjectId('5d89e9adfd4adc2f84279f43'),
+    name: 'chichore',
+    price: 274,
+    rating: 4.3,
+    actor: [ 'sushant', 'shradha kapoor', 'zzz', 'harshal' ]
+  },
+  {
+    _id: ObjectId('5ca47e5b2952ebdd7ae2a931'),
+    name: 'padmavat',
+    rating: 4,
+    price: 250,
+    ticket_no: 300,
+    actor: [
+      'Deepika',
+      'shahid kapoor',
+      'ranveer singh',
+      'aditi Rao',
+      'aaaaa'
+    ],
+    cancellation: { date: Timestamp({ t: 1567175239, i: 1 }) }
+  },
+  {
+    _id: ObjectId('5bf6a36f57b2d4cc676c7a95'),
+    name: 'Andhadhund',
+    price: 400,
+    actor: [ 'Ayushman', 'radhika' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a880'),
+    name: 'lagaan',
+    actor: [ 'amir', 'angraz' ],
+    rating: 6,
+    ticket_no: 410,
+    price: 350,
+    cancellation: {
+      date: Timestamp({ t: 1554356003, i: 1 }),
+      reason: 'user request'
+    },
+    lastModified: ISODate('2019-04-04T05:33:23.022Z')
+  },
+  {
+    _id: ObjectId('5bf6a38c57b2d4cc676c7a96'),
+    name: 'Andhadhund',
+    price: null,
+    actor: [ 'Tabbu' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a881'),
+    name: 'sholay',
+    actor: [
+      'Dharamendra',
+      'Amitabh',
+      'Sachin Pilgaokar',
+      'Dharamendra',
+      'Dharamendra',
+      'Mr. Khote',
+      'jaya bacchan',
+      'sanjiv kapoor'
+    ],
+    rating: 6,
+    ticket_no: 550,
+    price: 350,
+    position: [ 2, 2 ]
+  },
+  {
+    _id: ObjectId('5aaa31a2639395f86922a87e'),
+    name: 'kahani',
+    actor: [ 'aaaa', 'bbbb', 'karan', 'karri', 'vidya' ],
+    ticket_no: 420,
+    price: 200,
+    ac7tors: [ 'bbbb' ],
+    rating: 8,
+    lastmodified: ISODate('2019-04-07T11:25:40.634Z')
+  },
+  {
+    _id: ObjectId('5ca453ef2952ebdd7ae2a92f'),
+    name: 'Kesari',
+    actor: [ 'Akshay Kumar', 'Pariniti chopra' ],
+    rating: 6,
+    price: 350,
+    ticket_no: 270,
+    rdate: ISODate('2019-01-23T00:00:00.000Z')
+  }
+]
+dac> db.movie.find({rating:{$gt:3},price:{$gt:300}})
+[
+  {
+    _id: ObjectId('5d6935a3470e2bef2a82cdfa'),
+    name: 'mission mangal',
+    price: 350,
+    actor: [ 'Sonakshi', 'Vidya Balan' ],
+    rating: 6
+  },
+  {
+    _id: ObjectId('5bf6a36f57b2d4cc676c7a95'),
+    name: 'Andhadhund',
+    price: 400,
+    actor: [ 'Ayushman', 'radhika' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a880'),
+    name: 'lagaan',
+    actor: [ 'amir', 'angraz' ],
+    rating: 6,
+    ticket_no: 410,
+    price: 350,
+    cancellation: {
+      date: Timestamp({ t: 1554356003, i: 1 }),
+      reason: 'user request'
+    },
+    lastModified: ISODate('2019-04-04T05:33:23.022Z')
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a881'),
+    name: 'sholay',
+    actor: [
+      'Dharamendra',
+      'Amitabh',
+      'Sachin Pilgaokar',
+      'Dharamendra',
+      'Dharamendra',
+      'Mr. Khote',
+      'jaya bacchan',
+      'sanjiv kapoor'
+    ],
+    rating: 6,
+    ticket_no: 550,
+    price: 350,
+    position: [ 2, 2 ]
+  },
+  {
+    _id: ObjectId('5ca453ef2952ebdd7ae2a92f'),
+    name: 'Kesari',
+    actor: [ 'Akshay Kumar', 'Pariniti chopra' ],
+    rating: 6,
+    price: 350,
+    ticket_no: 270,
+    rdate: ISODate('2019-01-23T00:00:00.000Z')
+  }
+]
+dac> db.movie.find({rating:{$gt:3},price:{$gt:300}},{name:1,rating:1,price:1,_id:0})
+[
+  { name: 'mission mangal', price: 350, rating: 6 },
+  { name: 'Andhadhund', price: 400, rating: 4 },
+  { name: 'lagaan', rating: 6, price: 350 },
+  { name: 'sholay', rating: 6, price: 350 },
+  { name: 'Kesari', rating: 6, price: 350 }
+]
+dac> db.movie.find({$or:[{rating:4},{price:{$gt:300}}]})
+[
+  {
+    _id: ObjectId('5d6935a3470e2bef2a82cdfa'),
+    name: 'mission mangal',
+    price: 350,
+    actor: [ 'Sonakshi', 'Vidya Balan' ],
+    rating: 6
+  },
+  {
+    _id: ObjectId('5ca47e5b2952ebdd7ae2a931'),
+    name: 'padmavat',
+    rating: 4,
+    price: 250,
+    ticket_no: 300,
+    actor: [
+      'Deepika',
+      'shahid kapoor',
+      'ranveer singh',
+      'aditi Rao',
+      'aaaaa'
+    ],
+    cancellation: { date: Timestamp({ t: 1567175239, i: 1 }) }
+  },
+  {
+    _id: ObjectId('5ca47ef82952ebdd7ae2a932'),
+    name: 'newton',
+    ticket_no: 690,
+    actor: [ 'Rajkumar Rao', 'Pankaj Tripathi' ],
+    price: 310,
+    lastmodified: ISODate('2019-09-28T14:47:49.204Z')
+  },
+  {
+    _id: ObjectId('5bf6a36f57b2d4cc676c7a95'),
+    name: 'Andhadhund',
+    price: 400,
+    actor: [ 'Ayushman', 'radhika' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a880'),
+    name: 'lagaan',
+    actor: [ 'amir', 'angraz' ],
+    rating: 6,
+    ticket_no: 410,
+    price: 350,
+    cancellation: {
+      date: Timestamp({ t: 1554356003, i: 1 }),
+      reason: 'user request'
+    },
+    lastModified: ISODate('2019-04-04T05:33:23.022Z')
+  },
+  {
+    _id: ObjectId('5bf6a38c57b2d4cc676c7a96'),
+    name: 'Andhadhund',
+    price: null,
+    actor: [ 'Tabbu' ],
+    rating: 4
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a881'),
+    name: 'sholay',
+    actor: [
+      'Dharamendra',
+      'Amitabh',
+      'Sachin Pilgaokar',
+      'Dharamendra',
+      'Dharamendra',
+      'Mr. Khote',
+      'jaya bacchan',
+      'sanjiv kapoor'
+    ],
+    rating: 6,
+    ticket_no: 550,
+    price: 350,
+    position: [ 2, 2 ]
+  },
+  {
+    _id: ObjectId('5c865923d82c19b8ed996550'),
+    name: 'Dil dhadakane do',
+    rating: 3,
+    price: 340,
+    actor: "['Anil kapoor']"
+  },
+  {
+    _id: ObjectId('5ca453ef2952ebdd7ae2a92f'),
+    name: 'Kesari',
+    actor: [ 'Akshay Kumar', 'Pariniti chopra' ],
+    rating: 6,
+    price: 350,
+    ticket_no: 270,
+    rdate: ISODate('2019-01-23T00:00:00.000Z')
+  }
+]
+dac> db.movie.find({$or:[{actor:'Amitabh'},{rating:6},{price:{$lt:300}}]})
+[
+  {
+    _id: ObjectId('5aaa31ee639395f86922a87f'),
+    name: '3 idiots',
+    actor: [ 'Kareena Kapoor', 'amir', 'kareena', 'mahadavan', 'sharman' ],
+    rating: 3,
+    ticket_no: 150,
+    price: 200
+  },
+  {
+    _id: ObjectId('5aab6da4639395f86922a883'),
+    name: 'kahani 2',
+    ticket_no: 820,
+    actor: [
+      'vidya',  'Arjun',
+      'Jonny',  'nawaz',
+      'prasad', 'Shreyas',
+      'Jonny',  'yash'
+    ],
+    rating: 5,
+    price: 200
+  },
+  {
+    _id: ObjectId('5d6935a3470e2bef2a82cdfa'),
+    name: 'mission mangal',
+    price: 350,
+    actor: [ 'Sonakshi', 'Vidya Balan' ],
+    rating: 6
+  },
+  {
+    _id: ObjectId('5d89e9adfd4adc2f84279f43'),
+    name: 'chichore',
+    price: 274,
+    rating: 4.3,
+    actor: [ 'sushant', 'shradha kapoor', 'zzz', 'harshal' ]
+  },
+  {
+    _id: ObjectId('5d8f51ce065d3e2aa902aa22'),
+    name: 'dream girl',
+    actor: [ 'ayushman', 'nushrat bharucha' ],
+    price: 250,
+    rating: null
+  },
+  { _id: ObjectId('5d8f6eec620d2353221b91dd'), price: 280 },
+  {
+    _id: ObjectId('5ca47e5b2952ebdd7ae2a931'),
+    name: 'padmavat',
+    rating: 4,
+    price: 250,
+    ticket_no: 300,
+    actor: [
+      'Deepika',
+      'shahid kapoor',
+      'ranveer singh',
+      'aditi Rao',
+      'aaaaa'
+    ],
+    cancellation: { date: Timestamp({ t: 1567175239, i: 1 }) }
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a880'),
+    name: 'lagaan',
+    actor: [ 'amir', 'angraz' ],
+    rating: 6,
+    ticket_no: 410,
+    price: 350,
+    cancellation: {
+      date: Timestamp({ t: 1554356003, i: 1 }),
+      reason: 'user request'
+    },
+    lastModified: ISODate('2019-04-04T05:33:23.022Z')
+  },
+  {
+    _id: ObjectId('5ca456072952ebdd7ae2a930'),
+    name: 'paa',
+    actor: [ 'Amitabh', 'vidya balan', 'Abhishek' ],
+    rating: 2,
+    price: 270,
+    ticket_no: 210,
+    rdate: ISODate('2019-01-23T00:00:00.000Z'),
+    others: { director: 'R Balki', songs: 'Amit trivedi' }
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a881'),
+    name: 'sholay',
+    actor: [
+      'Dharamendra',
+      'Amitabh',
+      'Sachin Pilgaokar',
+      'Dharamendra',
+      'Dharamendra',
+      'Mr. Khote',
+      'jaya bacchan',
+      'sanjiv kapoor'
+    ],
+    rating: 6,
+    ticket_no: 550,
+    price: 350,
+    position: [ 2, 2 ]
+  },
+  {
+    _id: ObjectId('5aaa31a2639395f86922a87e'),
+    name: 'kahani',
+    actor: [ 'aaaa', 'bbbb', 'karan', 'karri', 'vidya' ],
+    ticket_no: 420,
+    price: 200,
+    ac7tors: [ 'bbbb' ],
+    rating: 8,
+    lastmodified: ISODate('2019-04-07T11:25:40.634Z')
+  },
+  {
+    _id: ObjectId('5ca453ef2952ebdd7ae2a92f'),
+    name: 'Kesari',
+    actor: [ 'Akshay Kumar', 'Pariniti chopra' ],
+    rating: 6,
+    price: 350,
+    ticket_no: 270,
+    rdate: ISODate('2019-01-23T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('5aaa3334639395f86922a882'),
+    name: 'aradhana',
+    actor: [ 'amitabh', 'prem', 'rajesh khanna' ],
+    rating: 3,
+    ticket_no: 550,
+    price: 260
+  }
+]
+
+
+
+
+
+
+
+
+
+
+
+

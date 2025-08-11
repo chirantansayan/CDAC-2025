@@ -1,0 +1,27 @@
+package com.cdac.acts.classes;
+
+import java.util.Date;
+
+public class Account 
+{
+	private String accountNumber;
+	private String accountName;
+	private Date dateOfOpening;
+	private double balance;
+	public Account() 
+	{
+		super();
+	}
+	public Account(String accountNumber, String accountName, Date dateOfOpening, double balance) 
+	{
+		super();
+		this.accountNumber = accountNumber;
+		this.accountName = accountName;
+		this.dateOfOpening = dateOfOpening;
+		this.balance = balance;
+	}
+	
+	
+}
+
+

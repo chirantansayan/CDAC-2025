@@ -1,0 +1,29 @@
+package com.cdac.acts.classes;
+
+import java.util.Date;
+
+public abstract class Account 
+{
+	protected int accountNumber;
+	protected String accountName;
+	protected Date dateOfOpening;
+	protected double balance;
+	protected static int genAccNo = 0;
+	private  Account() 
+	{
+		//ctor for child classes
+	}
+	
+	protected abstract void applyIntrest();
+	
+	@Override
+	public String toString() {
+		return "Account accountNumber=" + accountNumber 
+				+ "\n accountName=" + accountName 
+				+ "\n dateOfOpening="+ dateOfOpening 
+				+ "\n balance=" + balance;
+	}
+	
+}
+
+

@@ -1,0 +1,26 @@
+package com.cdac.acts.Person;
+
+import java.util.Date;
+
+import com.cdac.acts.Person.Address;
+public class Person 
+{
+	private String aadhaar;
+	private String name;
+	private Date dob;
+	private Address address;
+	public Person() 
+	{
+		this.aadhaar = "";
+		this.name = "";
+		this.dob = "0000-00-00";
+		
+	}
+	public Person(String aadhaar, String name, Date dob, Address address) 
+	{
+		this.aadhaar = aadhaar;
+		this.name = name;
+		this.dob = dob;
+		this.address = address;
+	}
+}

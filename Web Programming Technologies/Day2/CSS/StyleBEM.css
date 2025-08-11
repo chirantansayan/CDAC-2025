@@ -1,0 +1,29 @@
+body{
+    background-color: rgb(5, 132, 206);
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+}
+.maindiv{
+    text-align: center;
+    margin-top: 100px;
+    padding: 20px;
+    text-align: center;
+}
+.middle{
+    text-align: center;
+    
+}
+.button{
+    align-items: center;
+}
+.btn{
+    justify-content: center;
+    font-size: medium;
+    border: solid 0.1rem;
+    background-color: rgb(5, 132, 206);
+    color: rgb(255, 255, 255);
+    margin-right: 10px;
+    height: auto;
+    width: auto;
+
+}

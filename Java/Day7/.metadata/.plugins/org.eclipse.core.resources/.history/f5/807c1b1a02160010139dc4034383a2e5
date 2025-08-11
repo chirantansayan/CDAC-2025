@@ -1,0 +1,32 @@
+package com.cdac.acts.Person;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import com.cdac.acts.Person.Address;
+public class Person 
+{
+	private String aadhaar;
+	private String name;
+	private static final String FORMAT = "yyyy-dd-MM";
+	public Person() 
+	{
+		this.aadhaar = "";
+		this.name = "";
+		this.dob = "0000-00-00";
+		this.address = null;
+	}
+	public Person(String aadhaar, String name, String dob, Address address) 
+	{
+		this.aadhaar = aadhaar;
+		this.name = name;
+		this.dob = dob;
+		this.address = address;
+	}
+	public static int CalcAge() throws ParseException
+	{
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat(FORMAT);
+		Date date = simpleDateFormat.parse(dob);
+	}
+}

@@ -1,0 +1,24 @@
+package com.cdac.acts.classes.accounts;
+
+import java.util.Date;
+
+import com.cdac.acts.classes.Account;
+
+public class SavingAccount extends Account
+{
+	public  SavingAccount(int accountNumber, String accountName, Date dateOfOpening, double balance) 
+	{
+		super();
+		this.accountNumber = accountNumber;
+		this.accountName = accountName;
+		this.dateOfOpening = dateOfOpening;
+		this.balance = balance;
+	}
+	@Override
+	public double applyInterest();
+	{
+		double interest = this.balance * 0.03;
+		return interest;
+		
+	}
+}

@@ -1,0 +1,56 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.Stack;
+
+public class StackOp implements Stack {
+	private char[] arr = new char[10];
+	private int top = -1;
+
+	@Override
+	public void push(char element) {
+		if (isEmpty()) {
+			throw new RuntimeException("Stack is EMPTY!");
+		} else {
+			if (element == '{' || element == '[' || element == '(') {
+				arr[++top] = element;
+
+			}
+		}
+	}
+
+	@Override
+	public char pop() {
+		if (arr[top] == '}' || arr[top] == ']' || arr[top] == ')') {
+			return arr[top--];
+		}
+		else
+		{
+			return 'F';
+		}
+	}
+
+	@Override
+	public char peek() {
+		return 0;
+
+	}
+
+	@Override
+	public boolean isEmpty() {
+		if (top == -1) {
+			return true;
+		}
+		return false;
+
+	}
+
+	@Override
+	public boolean isFull() {
+		if (top == 9) {
+			return true;
+		}
+		return false;
+
+	}
+
+}

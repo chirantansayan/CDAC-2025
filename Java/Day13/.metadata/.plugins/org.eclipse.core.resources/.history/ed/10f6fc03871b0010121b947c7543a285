@@ -1,0 +1,25 @@
+package com.cdac.acts.classes;
+
+import java.time.LocalDate;
+
+import com.cdac.acts.enums.Degrees;
+
+public class JobSeeker
+{
+	private String registrationId;
+	private String name;
+	private String email;
+	private String password;
+	private LocalDate dateOfBirth;
+	private long aadharId;
+	private long phoneNumber;
+	private LocalDate graduationDate;
+	private Degrees degree;
+	
+	public void addSeeker(String registrationId, String name, String email, String password,
+							LocalDate dateOfBirth, long aadharId, long phoneNumber,
+							LocalDate graduationDate, Degrees degree)
+	{
+		
+	}
+}

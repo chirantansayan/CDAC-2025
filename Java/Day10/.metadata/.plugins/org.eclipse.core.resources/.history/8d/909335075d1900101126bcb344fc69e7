@@ -1,0 +1,14 @@
+package com.cdac.acts.main;
+
+import Account.Account;
+
+public class AccountMain {
+
+	public static void main(String[] args) {
+		 Account acc = new Account();
+		 acc.addAccount();
+		 acc.toString();
+
+	}
+
+}

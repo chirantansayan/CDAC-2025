@@ -1,0 +1,9 @@
+package com.cdac.acts.pojos;
+
+public class MyArray
+{
+	private int size;
+	private int[] array;
+	
+	
+}

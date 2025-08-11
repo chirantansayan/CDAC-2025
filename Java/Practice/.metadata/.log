@@ -1,0 +1,716 @@
+!SESSION 2025-04-10 07:21:35.780 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-10 07:24:14.969
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-10 07:24:14.969
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-10 07:24:19.255
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+!SESSION 2025-04-11 07:29:41.940 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-11 07:30:06.644
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-11 07:30:06.644
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-11 07:30:10.001
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.ui.monitoring 2 0 2025-04-11 07:30:14.383
+!MESSAGE UI freeze of 0.66s at 07:30:13.712
+!SUBENTRY 1 org.eclipse.ui.monitoring 1 0 2025-04-11 07:30:14.383
+!MESSAGE Sample at 07:30:14.051 (+0.339s)
+Thread 'main' tid=1 (BLOCKED)
+!STACK 0
+Stack Trace
+	at org.eclipse.jdt.launching.JavaRuntime.initializeVMs(JavaRuntime.java:3192)
+	at org.eclipse.jdt.launching.JavaRuntime.getDefaultVMId(JavaRuntime.java:583)
+	at org.eclipse.jdt.launching.JavaRuntime.getDefaultVMInstall(JavaRuntime.java:528)
+	at org.eclipse.jdt.ui.wizards.NewJavaProjectWizardPageOne.initializeDefaultVM(NewJavaProjectWizardPageOne.java:1336)
+	at org.eclipse.jdt.ui.wizards.NewJavaProjectWizardPageOne.<init>(NewJavaProjectWizardPageOne.java:1321)
+	at org.eclipse.jdt.internal.ui.wizards.JavaProjectWizard.addPages(JavaProjectWizard.java:67)
+	at org.eclipse.jface.wizard.WizardDialog.createContents(WizardDialog.java:633)
+	at org.eclipse.jface.window.Window.create(Window.java:431)
+	at org.eclipse.jface.dialogs.Dialog.create(Dialog.java:1094)
+	at org.eclipse.ui.internal.navigator.wizards.WizardShortcutAction.run(WizardShortcutAction.java:99)
+	at org.eclipse.ui.internal.views.helpers.EmptyWorkspaceHelper$1.linkActivated(EmptyWorkspaceHelper.java:284)
+	at org.eclipse.ui.forms.widgets.AbstractHyperlink.handleActivate(AbstractHyperlink.java:215)
+	at org.eclipse.ui.forms.widgets.AbstractHyperlink.handleMouseUp(AbstractHyperlink.java:309)
+	at org.eclipse.ui.forms.widgets.AbstractHyperlink.lambda$3(AbstractHyperlink.java:117)
+	at org.eclipse.ui.forms.widgets.AbstractHyperlink$$Lambda$239/0x000000010036b8a8.handleEvent(Unknown Source)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:89)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4273)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1066)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4071)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3659)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1155)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:342)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1046)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:155)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:648)
+	at org.eclipse.ui.internal.Workbench$$Lambda$334/0x00000001004404c0.run(Unknown Source)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:342)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:555)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:152)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:208)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:136)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:104)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:402)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:255)
+	at java.base@17.0.14/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base@17.0.14/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base@17.0.14/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base@17.0.14/java.lang.reflect.Method.invoke(Method.java:569)
+	at app//org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:651)
+	at app//org.eclipse.equinox.launcher.Main.basicRun(Main.java:588)
+	at app//org.eclipse.equinox.launcher.Main.run(Main.java:1459)
+!SESSION 2025-04-12 17:20:04.668 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-12 17:20:20.935
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-12 17:20:20.935
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-12 17:20:25.779
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+!SESSION 2025-04-12 17:31:28.379 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-12 17:31:44.393
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-12 17:31:44.393
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-12 17:31:48.052
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+!SESSION 2025-04-23 20:00:56.240 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-23 20:01:37.584
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-23 20:01:37.584
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-23 20:01:41.366
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+!SESSION 2025-04-24 09:46:54.638 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-24 09:47:24.503
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-24 09:47:24.503
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-24 09:47:29.409
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+!SESSION 2025-04-24 10:52:40.438 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-24 10:53:20.110
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-24 10:53:20.110
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-24 10:53:23.365
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.epp.mpc.ui 4 0 2025-04-24 11:00:55.007
+!MESSAGE Query failed to complete
+!SUBENTRY 1 org.eclipse.equinox.p2.discovery 4 0 2025-04-24 11:00:55.007
+!MESSAGE MarketplaceDiscoveryStrategy failed with an error
+!STACK 1
+org.eclipse.core.runtime.CoreException: Cannot complete request to https://marketplace.eclipse.org/news/api/p?client=org.eclipse.epp.mpc.core&os=win32&platform.version=4.30: status code: 503, reason phrase: Service Unavailable
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:195)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:130)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:117)
+	at org.eclipse.epp.internal.mpc.core.service.DefaultMarketplaceService.news(DefaultMarketplaceService.java:759)
+	at org.eclipse.epp.internal.mpc.core.service.DefaultMarketplaceService.news(DefaultMarketplaceService.java:1)
+	at org.eclipse.epp.internal.mpc.core.service.CachingMarketplaceService.news(CachingMarketplaceService.java:405)
+	at org.eclipse.epp.internal.mpc.ui.catalog.MarketplaceDiscoveryStrategy.performNewsDiscovery(MarketplaceDiscoveryStrategy.java:937)
+	at org.eclipse.epp.internal.mpc.ui.catalog.MarketplaceCatalog.performNewsDiscovery(MarketplaceCatalog.java:584)
+	at org.eclipse.epp.internal.mpc.ui.wizards.MarketplaceWizard.lambda$6(MarketplaceWizard.java:978)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.run(ModalContext.java:122)
+Caused by: org.eclipse.epp.mpc.core.service.ServiceUnavailableException: status code: 503, reason phrase: Service Unavailable
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport.stream(HttpClientTransport.java:106)
+	at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.stream(FallbackTransportFactory.java:74)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:164)
+	... 9 more
+	Suppressed: org.eclipse.epp.mpc.core.service.ServiceUnavailableException: Marketplace service is temporarily unavailable.  Please try again later.
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.handleServiceUnavailable(TransportFactory.java:460)
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.handleStreamExceptions(TransportFactory.java:442)
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.lambda$0(TransportFactory.java:423)
+		at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.primaryFailed(FallbackTransportFactory.java:130)
+		at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.stream(FallbackTransportFactory.java:85)
+		... 10 more
+	Caused by: org.eclipse.core.runtime.CoreException: HTTP Server 'Service Unavailable': https://marketplace.eclipse.org/news/api/p?client=org.eclipse.epp.mpc.core&os=win32&platform.version=4.30
+		at org.eclipse.equinox.internal.p2.transport.ecf.RepositoryTransport.stream(RepositoryTransport.java:220)
+		at org.eclipse.oomph.p2.internal.core.CachingTransport.stream(CachingTransport.java:278)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		at org.eclipse.epp.internal.mpc.core.util.AbstractP2TransportFactory.invokeStream(AbstractP2TransportFactory.java:37)
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.lambda$0(TransportFactory.java:421)
+		... 12 more
+	Caused by: org.eclipse.ecf.filetransfer.IncomingFileTransferException: HttpComponents connection error response code 503.
+		at org.eclipse.ecf.provider.filetransfer.httpclient5.HttpClientRetrieveFileTransfer.openStreams(HttpClientRetrieveFileTransfer.java:622)
+		at org.eclipse.ecf.provider.filetransfer.retrieve.AbstractRetrieveFileTransfer.sendRetrieveRequest(AbstractRetrieveFileTransfer.java:887)
+		at org.eclipse.ecf.provider.filetransfer.retrieve.MultiProtocolRetrieveAdapter.sendRetrieveRequest(MultiProtocolRetrieveAdapter.java:148)
+		at org.eclipse.equinox.internal.p2.transport.ecf.FileReader.sendRetrieveRequest(FileReader.java:456)
+		at org.eclipse.equinox.internal.p2.transport.ecf.FileReader.read(FileReader.java:294)
+		at org.eclipse.equinox.internal.p2.transport.ecf.RepositoryTransport.stream(RepositoryTransport.java:211)
+		... 19 more
+Caused by: org.apache.hc.client5.http.HttpResponseException: status code: 503, reason phrase: Service Unavailable
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.RequestTemplate.handleResponseStatus(RequestTemplate.java:97)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport$1.handleResponse(HttpClientTransport.java:128)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport$1.handleResponse(HttpClientTransport.java:1)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.RequestTemplate.execute(RequestTemplate.java:46)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport.stream(HttpClientTransport.java:97)
+	... 11 more
+!SUBENTRY 2 org.eclipse.epp.mpc.core 4 0 2025-04-24 11:00:55.009
+!MESSAGE Cannot complete request to https://marketplace.eclipse.org/news/api/p?client=org.eclipse.epp.mpc.core&os=win32&platform.version=4.30: status code: 503, reason phrase: Service Unavailable
+!STACK 1
+org.eclipse.epp.mpc.core.service.ServiceUnavailableException: status code: 503, reason phrase: Service Unavailable
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport.stream(HttpClientTransport.java:106)
+	at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.stream(FallbackTransportFactory.java:74)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:164)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:130)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:117)
+	at org.eclipse.epp.internal.mpc.core.service.DefaultMarketplaceService.news(DefaultMarketplaceService.java:759)
+	at org.eclipse.epp.internal.mpc.core.service.DefaultMarketplaceService.news(DefaultMarketplaceService.java:1)
+	at org.eclipse.epp.internal.mpc.core.service.CachingMarketplaceService.news(CachingMarketplaceService.java:405)
+	at org.eclipse.epp.internal.mpc.ui.catalog.MarketplaceDiscoveryStrategy.performNewsDiscovery(MarketplaceDiscoveryStrategy.java:937)
+	at org.eclipse.epp.internal.mpc.ui.catalog.MarketplaceCatalog.performNewsDiscovery(MarketplaceCatalog.java:584)
+	at org.eclipse.epp.internal.mpc.ui.wizards.MarketplaceWizard.lambda$6(MarketplaceWizard.java:978)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.run(ModalContext.java:122)
+	Suppressed: org.eclipse.epp.mpc.core.service.ServiceUnavailableException: Marketplace service is temporarily unavailable.  Please try again later.
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.handleServiceUnavailable(TransportFactory.java:460)
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.handleStreamExceptions(TransportFactory.java:442)
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.lambda$0(TransportFactory.java:423)
+		at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.primaryFailed(FallbackTransportFactory.java:130)
+		at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.stream(FallbackTransportFactory.java:85)
+		... 10 more
+	Caused by: org.eclipse.core.runtime.CoreException: HTTP Server 'Service Unavailable': https://marketplace.eclipse.org/news/api/p?client=org.eclipse.epp.mpc.core&os=win32&platform.version=4.30
+		at org.eclipse.equinox.internal.p2.transport.ecf.RepositoryTransport.stream(RepositoryTransport.java:220)
+		at org.eclipse.oomph.p2.internal.core.CachingTransport.stream(CachingTransport.java:278)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		at org.eclipse.epp.internal.mpc.core.util.AbstractP2TransportFactory.invokeStream(AbstractP2TransportFactory.java:37)
+		at org.eclipse.epp.internal.mpc.core.util.TransportFactory.lambda$0(TransportFactory.java:421)
+		... 12 more
+	Caused by: org.eclipse.ecf.filetransfer.IncomingFileTransferException: HttpComponents connection error response code 503.
+		at org.eclipse.ecf.provider.filetransfer.httpclient5.HttpClientRetrieveFileTransfer.openStreams(HttpClientRetrieveFileTransfer.java:622)
+		at org.eclipse.ecf.provider.filetransfer.retrieve.AbstractRetrieveFileTransfer.sendRetrieveRequest(AbstractRetrieveFileTransfer.java:887)
+		at org.eclipse.ecf.provider.filetransfer.retrieve.MultiProtocolRetrieveAdapter.sendRetrieveRequest(MultiProtocolRetrieveAdapter.java:148)
+		at org.eclipse.equinox.internal.p2.transport.ecf.FileReader.sendRetrieveRequest(FileReader.java:456)
+		at org.eclipse.equinox.internal.p2.transport.ecf.FileReader.read(FileReader.java:294)
+		at org.eclipse.equinox.internal.p2.transport.ecf.RepositoryTransport.stream(RepositoryTransport.java:211)
+		... 19 more
+Caused by: org.apache.hc.client5.http.HttpResponseException: status code: 503, reason phrase: Service Unavailable
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.RequestTemplate.handleResponseStatus(RequestTemplate.java:97)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport$1.handleResponse(HttpClientTransport.java:128)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport$1.handleResponse(HttpClientTransport.java:1)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.RequestTemplate.execute(RequestTemplate.java:46)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport.stream(HttpClientTransport.java:97)
+	... 11 more
+!SUBENTRY 3 org.eclipse.epp.mpc.core 4 0 2025-04-24 11:00:55.009
+!MESSAGE status code: 503, reason phrase: Service Unavailable
+!STACK 0
+org.apache.hc.client5.http.HttpResponseException: status code: 503, reason phrase: Service Unavailable
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.RequestTemplate.handleResponseStatus(RequestTemplate.java:97)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport$1.handleResponse(HttpClientTransport.java:128)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport$1.handleResponse(HttpClientTransport.java:1)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.RequestTemplate.execute(RequestTemplate.java:46)
+	at org.eclipse.epp.internal.mpc.core.transport.httpclient.HttpClientTransport.stream(HttpClientTransport.java:97)
+	at org.eclipse.epp.internal.mpc.core.util.FallbackTransportFactory$FallbackTransport.stream(FallbackTransportFactory.java:74)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:164)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:130)
+	at org.eclipse.epp.internal.mpc.core.service.RemoteMarketplaceService.processRequest(RemoteMarketplaceService.java:117)
+	at org.eclipse.epp.internal.mpc.core.service.DefaultMarketplaceService.news(DefaultMarketplaceService.java:759)
+	at org.eclipse.epp.internal.mpc.core.service.DefaultMarketplaceService.news(DefaultMarketplaceService.java:1)
+	at org.eclipse.epp.internal.mpc.core.service.CachingMarketplaceService.news(CachingMarketplaceService.java:405)
+	at org.eclipse.epp.internal.mpc.ui.catalog.MarketplaceDiscoveryStrategy.performNewsDiscovery(MarketplaceDiscoveryStrategy.java:937)
+	at org.eclipse.epp.internal.mpc.ui.catalog.MarketplaceCatalog.performNewsDiscovery(MarketplaceCatalog.java:584)
+	at org.eclipse.epp.internal.mpc.ui.wizards.MarketplaceWizard.lambda$6(MarketplaceWizard.java:978)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.run(ModalContext.java:122)
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:03:22.045
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.045
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE Software being installed: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.045
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.045
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.045
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE From: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.mylyn.wikitext.textile.ui [4.6.0.v20241229-1209,4.6.0.v20241229-1209]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.045
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE From: Mylyn WikiText Textile UI 4.6.0.v20241229-1209 (org.eclipse.mylyn.wikitext.textile.ui 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.045
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:03:22.121
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.121
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE Software being installed: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.121
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.121
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.121
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.121
+!MESSAGE From: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.122
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.mylyn.wikitext.textile.ui [4.6.0.v20241229-1209,4.6.0.v20241229-1209]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:03:22.122
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.122
+!MESSAGE From: Mylyn WikiText Textile UI 4.6.0.v20241229-1209 (org.eclipse.mylyn.wikitext.textile.ui 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:03:22.122
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+!SESSION 2025-04-24 11:05:56.311 -----------------------------------------------
+eclipse.buildId=4.30.0.20231201-1200
+java.version=17.0.14
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.committers.product -product org.eclipse.epp.package.committers.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.committers.product -data file:/C:/Users/dac/Desktop/DACBatch1/Java/Practice/ -product org.eclipse.epp.package.committers.product
+
+!ENTRY org.eclipse.jface 2 0 2025-04-24 11:06:02.245
+!MESSAGE Keybinding conflicts occurred.  They may interfere with normal accelerator operation.
+!SUBENTRY 1 org.eclipse.jface 2 0 2025-04-24 11:06:02.245
+!MESSAGE A conflict occurred for CTRL+SHIFT+T:
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.jdt.ui.navigate.open.type,Open Type,
+		Open a type in a Java editor,
+		Category(org.eclipse.ui.category.navigate,Navigate,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.jdt.ui.navigate.open.type"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+Binding(CTRL+SHIFT+T,
+	ParameterizedCommand(Command(org.eclipse.lsp4e.symbolinworkspace,Go to Symbol in Workspace,
+		,
+		Category(org.eclipse.lsp4e.category,Language Servers,null,true),
+		WorkbenchHandlerServiceHandler("org.eclipse.lsp4e.symbolinworkspace"),
+		,,true),null),
+	org.eclipse.ui.defaultAcceleratorConfiguration,
+	org.eclipse.ui.contexts.window,,,system)
+
+!ENTRY org.eclipse.egit.ui 2 0 2025-04-24 11:06:04.966
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\dac'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:06:52.504
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.504
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.504
+!MESSAGE Software being installed: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.504
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.504
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.504
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.504
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.504
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.504
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.504
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.504
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.505
+!MESSAGE From: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.505
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.mylyn.wikitext.textile.ui [4.6.0.v20241229-1209,4.6.0.v20241229-1209]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.505
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.505
+!MESSAGE From: Mylyn WikiText Textile UI 4.6.0.v20241229-1209 (org.eclipse.mylyn.wikitext.textile.ui 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.505
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:06:52.658
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.658
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.658
+!MESSAGE Software being installed: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.658
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.658
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.658
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.658
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.659
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.659
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.659
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.659
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.659
+!MESSAGE From: Mylyn WikiText 4.6.0.v20250108-1719 (org.eclipse.mylyn.wikitext.feature.feature.group 4.6.0.v20250108-1719)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.659
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.mylyn.wikitext.textile.ui [4.6.0.v20241229-1209,4.6.0.v20241229-1209]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:06:52.659
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.659
+!MESSAGE From: Mylyn WikiText Textile UI 4.6.0.v20241229-1209 (org.eclipse.mylyn.wikitext.textile.ui 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:06:52.659
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:08:13.848
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.849
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE Software being installed: Mylyn Commons Activity 4.6.0.v20241229-1209 (org.eclipse.mylyn.commons.activity.feature.feature.group 4.6.0.v20241229-1209)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.849
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.849
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.849
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE From: Mylyn Commons Activity 4.6.0.v20241229-1209 (org.eclipse.mylyn.commons.activity.feature.feature.group 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.mylyn.commons.activity.ui [4.6.0.v20241229-1209,4.6.0.v20241229-1209]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.849
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE From: Mylyn Commons Activity Monitor 4.6.0.v20241229-1209 (org.eclipse.mylyn.commons.activity.ui 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.849
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:08:13.850
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.850
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE Software being installed: Mylyn Commons Activity 4.6.0.v20241229-1209 (org.eclipse.mylyn.commons.activity.feature.feature.group 4.6.0.v20241229-1209)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.850
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.850
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.850
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE From: Mylyn Commons Activity 4.6.0.v20241229-1209 (org.eclipse.mylyn.commons.activity.feature.feature.group 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.mylyn.commons.activity.ui [4.6.0.v20241229-1209,4.6.0.v20241229-1209]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:13.850
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE From: Mylyn Commons Activity Monitor 4.6.0.v20241229-1209 (org.eclipse.mylyn.commons.activity.ui 4.6.0.v20241229-1209)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:13.850
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:08:53.202
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.202
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE Software being installed: Node.js embedder from Wild Web Developer 1.2.1.202501211751 (org.eclipse.wildwebdeveloper.embedder.node.feature.feature.group 1.2.1.202501211751)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.202
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.202
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.202
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE From: Manager for embedded Node.js 1.0.7.202411181924 (org.eclipse.wildwebdeveloper.embedder.node 1.0.7.202411181924)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.202
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE From: Node.js embedder from Wild Web Developer 1.2.1.202501211751 (org.eclipse.wildwebdeveloper.embedder.node.feature.feature.group 1.2.1.202501211751)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.202
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.wildwebdeveloper.embedder.node [1.0.7.202411181924,1.0.7.202411181924]
+
+!ENTRY org.eclipse.equinox.p2.operations 4 0 2025-04-24 11:08:53.204
+!MESSAGE Operation details
+!SUBENTRY 1 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.204
+!MESSAGE Cannot complete the install because some dependencies are not satisfiable
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE Software being installed: Node.js embedder from Wild Web Developer 1.2.1.202501211751 (org.eclipse.wildwebdeveloper.embedder.node.feature.feature.group 1.2.1.202501211751)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE Software currently installed: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.204
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE To: org.eclipse.equinox.p2.iu; a.jre.javase 0.0.0
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.204
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE From: JustJ Adoptium OpenJDK Hotspot JRE Complete 17.0.14.v20250130-2147 (org.eclipse.justj.openjdk.hotspot.jre.full.feature.group 17.0.14.v20250130-2147)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.justj.openjdk.hotspot.jre.full [17.0.14.v20250130-2147,17.0.14.v20250130-2147]
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.204
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE From: Manager for embedded Node.js 1.0.7.202411181924 (org.eclipse.wildwebdeveloper.embedder.node 1.0.7.202411181924)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE To: osgi.ee; (&(osgi.ee=JavaSE)(version=21))
+!SUBENTRY 2 org.eclipse.equinox.p2.director 4 1 2025-04-24 11:08:53.204
+!MESSAGE Cannot satisfy dependency:
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE From: Node.js embedder from Wild Web Developer 1.2.1.202501211751 (org.eclipse.wildwebdeveloper.embedder.node.feature.feature.group 1.2.1.202501211751)
+!SUBENTRY 3 org.eclipse.equinox.p2.director 4 0 2025-04-24 11:08:53.204
+!MESSAGE To: org.eclipse.equinox.p2.iu; org.eclipse.wildwebdeveloper.embedder.node [1.0.7.202411181924,1.0.7.202411181924]

@@ -1,0 +1,16 @@
+package com.cdac.acts.builder;
+
+import java.util.Scanner;
+
+public class MobileFormat {
+
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner (System.in);
+		String phoneNo;
+		phoneNo = scanner.nextLine();
+		StringBuilder stringBuilder  = new StringBuilder();
+		stringBuilder.append(phoneNo)
+
+	}
+
+}

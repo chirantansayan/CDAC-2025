@@ -1,0 +1,11 @@
+package com.cdac.acts.Person;
+
+
+public class Address 
+{
+	private String HouseNo;
+	private String LaneNo;
+	private String area;
+	private String pincode;
+	
+}

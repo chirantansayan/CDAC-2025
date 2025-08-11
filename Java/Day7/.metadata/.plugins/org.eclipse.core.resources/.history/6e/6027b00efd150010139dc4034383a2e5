@@ -1,0 +1,73 @@
+package com.cdac.acts.student;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.text.ParseException;
+
+import com.cdac.acts.enummeration.Course;
+
+public class Student
+{
+		private long rollNo;
+		private String name;
+		private String dob;
+		private Course course;
+		
+		public Student() 
+		{
+			this.rollNo = 0;
+			this.name = "";
+			this.dob = "0000-00-00";
+			this.course = null;
+		}
+		
+		public void setRollNo(long rollNo)
+		{
+			this.rollNo = rollNo;
+		}
+		public void setName(String name)
+		{
+			this.name = name;
+		}
+		public void setDob(String dob)
+		{
+			this.dob = dob;
+		}
+		public void setCourse(Course course)
+		{
+			this.course = course;
+		}
+
+		@Override
+		public String toString()
+		{
+			return "\nStudent RollNo = " + rollNo 
+					+ "\nStudent Name = " + name 
+					+ "\nStudent DOB = " + dob 
+					+ "\nStudent Course = " + course.getvalue() + "\n";
+		}
+		public static void sortDate(Student[] student) throws ParseException
+		{
+			Student temp;
+			String strTemp = "";
+			for(int i = 0;i<2;i++)
+			{
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+				LocalDate loc1 = LocalDate.parse(strTemp);
+				strTemp = loc1.format(formatter);
+				loc1 = LocalDate.parse(strTemp);
+				for(int j = i+1;j<2; j++)
+				{
+					LocalDate loc2 = LocalDate.parse(student[j].dob);
+					strTemp = loc2.format(formatter);
+					loc2 = LocalDate.parse(strTemp);
+					if(loc1.isAfter(loc2))
+					{
+						temp = student[i];
+						student[i] = student[j];
+						student[j] = temp;
+					}
+				}
+			}
+		}
+}

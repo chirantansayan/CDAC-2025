@@ -1,0 +1,41 @@
+package com.cdac.acts.main;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.Student;
+import com.cdac.acts.classes.StudentKey;
+
+public class School
+{
+	public static void main(String args[])
+	{
+		try (Scanner scan = new Scanner(System.in))
+		{
+			String choice;
+			Map<StudentKey, Student> students = new HashMap<>();
+			
+			do {
+				
+				int ch;
+				System.out.println("1 Add book.\r\n"
+						+ "2 Display All books\r\n"
+						+ "3 Allot book to student (quantity -1). Find by book title\r\n"
+						+ "4 Take book return (quantity +1) Find by book title\r\n"
+						+ "5 Remove book\r\n"
+						+ "Enter your choice: ");
+				ch = scan.nextInt();
+				scan.nextLine();
+				switch(ch) 
+				{
+				
+				default:
+					System.out.println("\nINVALID INPUT!");
+				}
+				System.out.println("\nDo you want to continue(Y/N) ");
+				choice = scan.nextLine();
+				}while(!choice.equalsIgnoreCase("N"));
+		}
+	}
+}

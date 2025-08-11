@@ -1,0 +1,35 @@
+package com.cdac.acts.strings;
+
+import java.util.Scanner;
+
+public class StringTwenty
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		System.out.print("Enter a sentence: ");
+		String string = scan.nextLine();
+		
+		System.out.println("-------------- IMMUTABLE string operations ---------------");
+		System.out.println("1.In Upper case:- " + string.toUpperCase());
+		System.out.println("2.In Lower case:- " + string.toLowerCase());
+		System.out.println("3.Length :- " + string.length());
+		System.out.println("4.Third character:- " + string.charAt(2));
+		System.out.println("5.ASCII value of Third character:- " + string.codePointAt(2));
+		System.out.println("6.Concat String: " + string.concat(" World!"));
+		System.out.println("7.Matches(Hello): "+string.matches("Hello"));
+		string = string.replaceAll("Hello", "Sad");
+		System.out.println("8.Replace String(Hello to Sad): "+string);
+		System.out.println("9.Starts with(h): "+string.startsWith("h"));
+		string = string.trim();
+		System.out.println("10.Trim String: "+string);
+		
+		System.out.println("\n-------------- Mutable string operations -----------------");
+		StringBuilder stringBuilder = new StringBuilder();
+		stringBuilder.append(string);
+		System.out.println("Inserted at Third position:- " + stringBuilder.insert(4, " Not"));
+		
+		
+		scan.close();
+	}
+}

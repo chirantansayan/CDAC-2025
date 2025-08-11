@@ -1,0 +1,16 @@
+package com.cdac.acts.main;
+
+import java.util.Scanner;
+
+public class MainArrayOps
+{
+	public static void main(String args[])
+	{
+		try(Scanner scan = new Scanner(System.in))
+		{
+			System.out.print("Enter the size of array: ");
+			int size = scan.nextInt();
+			System.out.println("Enter the array :-");
+		}
+	}
+}

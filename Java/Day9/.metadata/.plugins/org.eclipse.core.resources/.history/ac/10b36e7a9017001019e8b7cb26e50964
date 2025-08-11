@@ -1,0 +1,9 @@
+package com.cdac.acts.interfaces;
+
+public interface I1
+{
+	default Number add(Number a, Number b)
+	{
+		return 23;
+	}
+}

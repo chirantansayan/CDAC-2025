@@ -1,0 +1,9 @@
+package com.cdac.acts.main;
+
+import com.cdac.acts.interfaces.I1;
+import com.cdac.acts.interfaces.I2;
+
+public class MainInterfaces implements I1, I2
+{
+	
+}

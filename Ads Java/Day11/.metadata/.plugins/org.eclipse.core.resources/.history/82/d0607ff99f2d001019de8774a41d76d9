@@ -1,0 +1,19 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.HashTable;
+
+public class HashtableLL implements HashTable{
+
+	@Override
+	public void insert(int key) {
+		SinglyLinkedList hashtable = new SinglyLinkedList();
+		
+	}
+
+	@Override
+	public void search(int key) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+}

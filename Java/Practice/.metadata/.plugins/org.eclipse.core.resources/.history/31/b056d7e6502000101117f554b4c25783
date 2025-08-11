@@ -1,0 +1,27 @@
+package com.cdac.acts.practice.classes;
+
+import com.cdac.acts.enums.ShoeType;
+
+public class ShoeGallery 
+{
+	private int shoeId;
+	private String name;
+	private String brand;
+	private int ratings;
+	private double price;
+	private boolean availableingallery;
+	private ShoeType shoetype;
+	public ShoeGallery() {
+		super();
+	}
+	public ShoeGallery(int shoeId, String name, String brand, int ratings, double price, boolean availableinGallery, ShoeType shoetype) {
+		super();
+		this.shoeId = shoeId;
+		this.name = name;
+		this.brand = brand;
+		this.ratings = ratings;
+		this.price = price;
+		this.availableingallery = availableinGallery;
+		this.shoetype = shoetype;
+	}
+}

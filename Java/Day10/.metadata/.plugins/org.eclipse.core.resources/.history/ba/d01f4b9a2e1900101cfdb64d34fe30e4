@@ -1,0 +1,26 @@
+package com.cdac.acts.list;
+
+import java.util.ArrayList;
+
+public class list 
+{
+	public static ArrayList<Integer> getArrayList()
+	{
+	ArrayList<Integer> integerList = new ArrayList<Integer>();
+	integerList.add(10);
+	integerList.add(20);
+	integerList.add(30);
+	integerList.add(40);
+	integerList.add(50);
+	return integerList;
+	}
+	public static void main(String...args)
+	{
+		ArrayList<Integer> integerList = getArrayList();
+		for(Integer list : integerList)
+		{
+			System.out.println(list);
+		}
+		System.out.println(lastIndexOf(3));
+	}
+}

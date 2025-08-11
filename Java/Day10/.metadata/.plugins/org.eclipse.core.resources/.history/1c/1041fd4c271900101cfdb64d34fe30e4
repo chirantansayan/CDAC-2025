@@ -1,0 +1,9 @@
+package com.cdac.acts.fruits;
+
+public class Fruits 
+{
+	private String name;
+	private String colour;
+	private double price;
+	private int quantity;
+}

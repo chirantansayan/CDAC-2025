@@ -1,0 +1,14 @@
+package com.cdac.acts;
+
+public class JobSeeker
+{
+	private String registrationID;
+	private String name;
+	private String email;
+	private String password;
+	private LocalDate dateOfBirth;
+	private long aadharID;
+	private long phoneNumber;
+	private LocalDate graduationDate;
+	private Degrees degree;
+}

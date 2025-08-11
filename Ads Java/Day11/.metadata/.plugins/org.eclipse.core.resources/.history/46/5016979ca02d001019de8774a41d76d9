@@ -1,0 +1,7 @@
+package com.cdac.acts.interfaces;
+
+public interface List {
+	void AddAtFront(int elelment);
+	boolean isEmpty();
+	void print();
+}

@@ -1,0 +1,46 @@
+package com.cdac.acts.wordNumber;
+
+import java.util.Scanner;
+
+public class NumberToWords
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		int number = 0, temp = number, digit = 0, ctr = 0;
+		String wordNum = "";
+		
+		System.out.print("Enter a number: ");
+		number = scan.nextInt();
+		
+		if(number<-99999 && number>99999)
+		{
+			System.out.println("Number is too BIG! or too SMALL!");
+		}
+		else
+		{
+			if(number<0)
+			{
+				wordNum = wordNum + "Minus ";
+			}
+			else
+			{
+				wordNum = wordNum + "Plus ";
+			}
+			
+			temp = number;
+			while(temp != 0)
+			{
+				ctr++;
+				switch(ctr)
+				{
+				
+				}
+				digit = temp % 10;
+				temp = temp / 10;
+			}
+		}
+		
+		scan.close();
+	}
+}

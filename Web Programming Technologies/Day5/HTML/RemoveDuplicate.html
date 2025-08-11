@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Duplicates</title>
+</head>
+<body>
+    <script>
+        str = prompt("Enter a string")
+        temp = str.split(" ")
+        for(i = 0; i < temp.length - 1; i++){
+            if(temp[i] == temp[i+1]){
+                temp[i+1] = null
+            } 
+        }
+        result = ""
+        for(i = 0; i < temp.length; i++){
+            if(temp != null){
+                result += temp[i]+ " "
+            }
+        }
+        document.write(result)
+    </script>
+</body>
+</html>

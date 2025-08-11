@@ -1,0 +1,19 @@
+package com.cdac.acts.classes;
+
+public class School extends SchoolKey
+{
+	private String name;
+	private int age;
+	
+	public School()
+	{
+		this.name = "NULL";
+		this.age = 0;
+	}
+	public School(int rollNo, String name, int age, String division, String standard)
+	{
+		super(rollNo, division, standard);
+		this.name = name;
+		this.age = age;
+	}
+}

@@ -1,0 +1,28 @@
+package com.cdac.acts.stock;
+
+import java.util.Scanner;
+import com.cdac.acts.stock.Item;
+
+public class MainItem
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		System.out.print("Enter how many items to add: ");
+		int size = scan.nextInt();
+		Item[] stockItems = new Item[size];
+		Item[] custItems = new Item[size];
+		
+		String ch = "";
+		do
+		{
+			System.out.println("------------------------ Menu -------------------------"
+					+ "\n1. Display Stock"
+					+ "\n2. Buy Item by item Code"
+					+ "\n3. Display Bill"
+					+ "-------------------------------------------------------");
+		}while(!ch.equalsIgnoreCase("n"));
+		
+		scan.close();
+	}
+}

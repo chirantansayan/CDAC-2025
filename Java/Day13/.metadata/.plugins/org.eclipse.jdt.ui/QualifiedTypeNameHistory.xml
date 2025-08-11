@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="java.util.concurrent.CopyOnWriteArrayList"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.exceptions.MinBalException"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.exceptions.CreateAccountNotFoundException"/>
+    <fullyQualifiedTypeName name="java.time.LocalDate"/>
+    <fullyQualifiedTypeName name="java.util.HashSet"/>
+    <fullyQualifiedTypeName name="java.util.Set"/>
+    <fullyQualifiedTypeName name="java.lang.Runtime"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.exceptions.DateOfBirthException"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.exceptions.GraduationDateException"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.exceptions.PhoneNumberException"/>
+    <fullyQualifiedTypeName name="java.lang.RuntimeException"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.exceptions.AadharIdException"/>
+    <fullyQualifiedTypeName name="java.lang.Comparable"/>
+    <fullyQualifiedTypeName name="java.util.Iterator"/>
+    <fullyQualifiedTypeName name="java.util.Collections"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="java.util.ArrayList"/>
+    <fullyQualifiedTypeName name="java.util.Comparator"/>
+    <fullyQualifiedTypeName name="java.lang.Override"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.comparators.DobComparator"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.comparators.GradComparator"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.enums.Degrees"/>
+    <fullyQualifiedTypeName name="com.cdac.acts.classes.JobSeeker"/>
+</qualifiedTypeNameHistroy>

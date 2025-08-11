@@ -1,0 +1,66 @@
+package com.cdac.acts.main;
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+import com.cdac.acts.search.BinarySearch;
+import com.cdac.acts.search.LinearSearch;
+import com.cdac.acts.sort.BubbleSort;
+import com.cdac.acts.sort.InsertionSort;
+
+public class MainArrayOps
+{
+	public static void add(int[] array, Scanner scan)
+	{
+		for(int i=0; i<array.length; i++)
+		{
+			array[i] = scan.nextInt();
+		}
+	}
+	
+	public static void main(String args[])
+	{
+		try(Scanner scan = new Scanner(System.in))
+		{
+			System.out.print("Enter the size of array: ");
+			int size = scan.nextInt();
+			int[] array = new int[size];
+			System.out.println("Enter the array :-");
+			add(array, scan);
+			
+			System.out.print("\nEnter the element to find using Linear Search: ");
+			int element = scan.nextInt();
+			LinearSearch li = new LinearSearch();
+			if(li.search(array, element))
+			{
+				System.out.println("Element has been found.");
+			}
+			else
+			{
+				System.out.println("Element Not Found!");
+			}
+			
+			System.out.print("\nEnter the element to find using Binary Search: ");
+			element = scan.nextInt();
+			BinarySearch bSearch = new BinarySearch();
+			if(bSearch.search(array, element))
+			{
+				System.out.println("Element has been found.");
+			}
+			else
+			{
+				System.out.println("Element Not Found!");
+			}
+			
+//			System.out.println("\nArray before sorting is = " + Arrays.toString(array));
+//			BubbleSort bSort = new BubbleSort();
+//			bSort.sort(array);
+//			System.out.println("Array sorted in Descending order using Bubble Sort = " + Arrays.toString(array));
+			
+			System.out.println("\nArray before sorting is = " + Arrays.toString(array));
+			InsertionSort iSort = new InsertionSort();
+			iSort.sort(array);
+			System.out.println("Array sorted in Descending order using Bubble Sort = " + Arrays.toString(array));
+		}
+	}
+}

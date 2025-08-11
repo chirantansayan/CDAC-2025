@@ -1,0 +1,9 @@
+package com.cdac.acts.exceptions;
+
+public class MinBalException extends RuntimeException
+{
+	public MinBalException(String message)
+	{
+		super(message);
+	}
+}

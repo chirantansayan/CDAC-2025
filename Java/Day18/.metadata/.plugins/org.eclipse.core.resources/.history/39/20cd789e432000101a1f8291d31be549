@@ -1,0 +1,9 @@
+package com.cdac.acts.classes;
+
+public class MobilePhone
+{
+	public static void main(String args[])
+	{
+		
+	}
+}

@@ -1,0 +1,48 @@
+package collectionPractice;
+
+import java.time.LocalDate;
+
+public class Account {
+
+	Integer accNo;
+	String accName;
+	AccType accType;
+	LocalDate dateOfOpening; 
+	Double accBalance;
+	static Integer count = 0;
+	
+	public Account() {
+		super();
+	}
+
+
+	public Account(String accName, AccType accType, LocalDate dateOfOpening, Double accBalance) {
+		super();
+		this.accNo =  ++count;
+		this.accName = accName;
+		this.accType = accType;
+		this.dateOfOpening = dateOfOpening;
+		this.accBalance = accBalance;
+	}
+
+
+	public Integer getAccNo() {
+		return accNo;
+	}
+
+
+	public void setAccNo(Integer accNo) {
+		this.accNo = accNo;
+	}
+
+
+	@Override
+	public String toString() {
+		return "Account [accNo=" + accNo + ", accName=" + accName + ", accType=" + accType + ", dateOfOpening="
+				+ dateOfOpening + ", accBalance=" + accBalance + "]";
+	}
+
+
+	
+	
+}

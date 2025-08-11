@@ -1,0 +1,8 @@
+package com.cdac.acts.employee;
+
+import com.cdac.acts.enummeration.Dept;
+
+public class Employee
+{
+	
+}

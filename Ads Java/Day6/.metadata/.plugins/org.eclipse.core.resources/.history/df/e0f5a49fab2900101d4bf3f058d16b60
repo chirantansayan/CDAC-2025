@@ -1,0 +1,20 @@
+package com.cdac.acts.classes;
+
+public class BTMain {
+
+	public static void testTraversal01() {
+		CountNodes nodes = new CountNodes();
+		System.out.println("\nCount of nodes is = " + nodes.nodeCount(bt01.root));
+		
+		BinaryTree bt01 = new BinaryTree();
+		bt01.buildTree01();
+
+		System.out.println("1. Preorder traversal ...");
+		bt01.order();
+	}
+
+	public static void main(String[] args) {
+		testTraversal01();
+	}
+
+}

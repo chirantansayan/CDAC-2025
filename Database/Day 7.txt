@@ -1,0 +1,747 @@
+1. Create a view emp_view having following columns
+   empno,ename,deptno,sal, comm
+
+Query:
+Create view v1
+AS Select empno,ename,deptno,sal,comm
+from emp;
+Output:
++-------+--------+--------+---------+---------+
+| empno | ename  | deptno | sal     | comm    |
++-------+--------+--------+---------+---------+
+|  7369 | SMITH  |     20 |  924.00 |    NULL |
+|  7499 | ALLEN  |     30 | 1848.00 |  300.00 |
+|  7521 | WARD   |     30 | 1443.75 |  500.00 |
+|  7566 | JONES  |     20 | 3436.13 |    NULL |
+|  7654 | MARTIN |     30 | 1443.75 | 1400.00 |
+|  7698 | BLAKE  |     30 | 3291.75 |    NULL |
+|  7782 | CLARK  |     10 | 2829.75 |    NULL |
+|  7788 | SCOTT  |     20 | 3465.00 |    NULL |
+|  7839 | KING   |     10 | 5775.00 |    NULL |
+|  7844 | TURNER |     30 | 1732.50 |    0.00 |
+|  7876 | ADAMS  |     20 | 1270.50 |    NULL |
+|  7900 | JAMES  |     30 | 1097.25 |    NULL |
+|  7902 | FORD   |     20 | 3465.00 |    NULL |
+|  7934 | MILLER |     10 | 1501.50 |    NULL |
++-------+--------+--------+---------+---------+
+14 rows in set (0.00 sec)
+-----------------------------------------------------------------------------------------------------
+
+2. Insert new employee having following information in the view
+   (1111,'Geeta',20,10000,300)
+   check the data inserted in the view as well as the base table.
+
+Query:
+Insert Into v1 values (1111,'Geeta',20,10000,300);
+Output:
+Virtual Table:
++-------+--------+--------+----------+---------+
+| empno | ename  | deptno | sal      | comm    |
++-------+--------+--------+----------+---------+
+|  1111 | Geeta  |     20 | 10000.00 |  300.00 |
+|  7369 | SMITH  |     20 |   924.00 |    NULL |
+|  7499 | ALLEN  |     30 |  1848.00 |  300.00 |
+|  7521 | WARD   |     30 |  1443.75 |  500.00 |
+|  7566 | JONES  |     20 |  3436.13 |    NULL |
+|  7654 | MARTIN |     30 |  1443.75 | 1400.00 |
+|  7698 | BLAKE  |     30 |  3291.75 |    NULL |
+|  7782 | CLARK  |     10 |  2829.75 |    NULL |
+|  7788 | SCOTT  |     20 |  3465.00 |    NULL |
+|  7839 | KING   |     10 |  5775.00 |    NULL |
+|  7844 | TURNER |     30 |  1732.50 |    0.00 |
+|  7876 | ADAMS  |     20 |  1270.50 |    NULL |
+|  7900 | JAMES  |     30 |  1097.25 |    NULL |
+|  7902 | FORD   |     20 |  3465.00 |    NULL |
+|  7934 | MILLER |     10 |  1501.50 |    NULL |
++-------+--------+--------+----------+---------+
+15 rows in set (0.00 sec)
+
+Base Table:
++-------+--------+-----------+------+------------+----------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL      | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+----------+---------+--------+
+|  1111 | Geeta  | NULL      | NULL | NULL       | 10000.00 |  300.00 |     20 |
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |   924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 |  1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 |  1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 |  3436.13 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 |  1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 |  3291.75 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 |  2829.75 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 |  3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 |  5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 |  1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 |  1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 |  1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 |  3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 |  1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+----------+---------+--------+
+15 rows in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------
+
+
+3. Create a view for deptno 20 as emp_v20 having following cloumns. This view should contain rows from dept20 only.
+   empno,ename,deptno,job.
+
+Query:
+Create View emp_v20
+As
+  (Select empno, ename, deptno, job
+   From emp
+   Where deptno = 20)
+With Check Option;
+
+Output:
++-------+-------+--------+---------+
+| empno | ename | deptno | job     |
++-------+-------+--------+---------+
+|  1111 | Geeta |     20 | NULL    |
+|  7369 | SMITH |     20 | CLERK   |
+|  7566 | JONES |     20 | MANAGER |
+|  7788 | SCOTT |     20 | ANALYST |
+|  7876 | ADAMS |     20 | CLERK   |
+|  7902 | FORD  |     20 | ANALYST |
++-------+-------+--------+---------+
+6 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------
+
+4. Insert new employee  in view emp_v20 having following information
+   (2222,'Raj',40,'Analyst') 
+   check the data inserted in the base table emp and also in the view.
+
+Query:
+Insert Into emp_v20
+Values(2222, 'Raj', 40, 'Analyst');
+
+Output:
+ERROR 1369 (HY000): CHECK OPTION failed 'dummy.emp_v20'
+
++-------+-------+--------+---------+
+| empno | ename | deptno | job     |
++-------+-------+--------+---------+
+|  1111 | Geeta |     20 | NULL    |
+|  7369 | SMITH |     20 | CLERK   |
+|  7566 | JONES |     20 | MANAGER |
+|  7788 | SCOTT |     20 | ANALYST |
+|  7876 | ADAMS |     20 | CLERK   |
+|  7902 | FORD  |     20 | ANALYST |
++-------+-------+--------+---------+
+6 rows in set (0.00 sec)
+
++-------+--------+-----------+------+------------+----------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL      | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+----------+---------+--------+
+|  1111 | Geeta  | NULL      | NULL | NULL       | 10000.00 |  300.00 |     20 |
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |   924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 |  1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 |  1443.75 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 |  3436.13 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 |  1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 |  3291.75 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 |  2829.75 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 |  3465.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 |  5775.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 |  1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 |  1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 |  1097.25 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 |  3465.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 |  1501.50 |    NULL |     10 |
++-------+--------+-----------+------+------------+----------+---------+--------+
+15 rows in set (0.00 sec)
+
+---------------------------------------------------------------------------------------
+
+5. Create a view for deptno 20 as new_emp_v20 having following cloumns
+   empno,ename,deptno,job with constraint 'check option' .
+
+Query:
+Create View emp_v20
+As
+  (Select empno, ename, deptno, job
+   From emp
+   Where deptno = 20)
+With Check Option;
+
+Output:
++-------+-------+--------+---------+
+| empno | ename | deptno | job     |
++-------+-------+--------+---------+
+|  1111 | Geeta |     20 | NULL    |
+|  7369 | SMITH |     20 | CLERK   |
+|  7566 | JONES |     20 | MANAGER |
+|  7788 | SCOTT |     20 | ANALYST |
+|  7876 | ADAMS |     20 | CLERK   |
+|  7902 | FORD  |     20 | ANALYST |
++-------+-------+--------+---------+
+6 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------------
+
+6. Insert below data in new_emp_v20 having following information
+   (2222,'Raj',40,'Analyst')
+   check the data inserted in the base table emp and also in the view.
+
+GOTO Q.4.
+-------------------------------------------------------------------------------------
+7. Check the views created.
+
+------------------------------------------------------------------------------------
+
+8. Create a view with columns as 
+   empno,ename, deptno and dname.
+   Check if you can enter the data in the above view.
+
+Query:
+Create view v2
+AS Select e.empno,e.ename,d.deptno,d.dname
+From emp e
+Join dept d
+ON e.deptno = d.deptno;
+
+Output:
++-------+--------+--------+------------+
+| empno | ename  | deptno | dname      |
++-------+--------+--------+------------+
+|  7782 | CLARK  |     10 | ACCOUNTING |
+|  7839 | KING   |     10 | ACCOUNTING |
+|  7934 | MILLER |     10 | ACCOUNTING |
+|  1111 | Geeta  |     20 | RESEARCH   |
+|  7369 | SMITH  |     20 | RESEARCH   |
+|  7566 | JONES  |     20 | RESEARCH   |
+|  7788 | SCOTT  |     20 | RESEARCH   |
+|  7876 | ADAMS  |     20 | RESEARCH   |
+|  7902 | FORD   |     20 | RESEARCH   |
+|  7499 | ALLEN  |     30 | SALES      |
+|  7521 | WARD   |     30 | SALES      |
+|  7654 | MARTIN |     30 | SALES      |
+|  7698 | BLAKE  |     30 | SALES      |
+|  7844 | TURNER |     30 | SALES      |
+|  7900 | JAMES  |     30 | SALES      |
++-------+--------+--------+------------+
+15 rows in set (0.00 sec)
+-------------------------------------------------------------------------------
+
+1. From emp table write a SQL query to find those employees whose ID matches any of the numbers 7902, 7876 and 7934. Display all columns.
+Query:
+Select * From emp
+Where empno IN (7902,7876,7934);
+
+Output:
++-------+--------+---------+------+------------+---------+------+--------+
+| EMPNO | ENAME  | JOB     | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+--------+---------+------+------------+---------+------+--------+
+|  7876 | ADAMS  | CLERK   | 7788 | 1983-01-12 | 1270.50 | NULL |     20 |
+|  7902 | FORD   | ANALYST | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
+|  7934 | MILLER | CLERK   | 7782 | 1982-01-23 | 1501.50 | NULL |     10 |
++-------+--------+---------+------+------------+---------+------+--------+
+3 rows in set (0.00 sec)
+---------------------------------------------------------------------------------------
+2. From emp table, write a SQL query to find the employee  whose salary is 3000 and reporting person’s ID is 7876. 
+
+Query:
+Select * From emp
+Where sal = 3000
+And mgr = 7876;
+
+Output:
+Empty set (0.00 sec)
+
+------------------------------------------------------------------------------------
+
+3. From emp table  write a SQL query to find those employees whose salary falls within 
+   the range of the minimum  salary and 2500.
+
+Query:
+Select * From emp
+Where sal >=
+(Select Min(sal) From emp)
+And sal <= 2500;
+
+Output:
++-------+--------+----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB      | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK    | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7654 | MARTIN | SALESMAN | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7844 | TURNER | SALESMAN | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK    | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7900 | JAMES  | CLERK    | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
+|  7934 | MILLER | CLERK    | 7782 | 1982-01-23 | 1501.50 |    NULL |     10 |
++-------+--------+----------+------+------------+---------+---------+--------+
+8 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------------
+  
+4. From emp table, write a SQL query to find those employees who do not work in the departments where managers’ IDs are between 7566 and 7698 (Begin and end values are included.) 
+
+Query:
+Select * From emp
+where deptno not in( Select deptno
+From emp
+Where empno in(Select mgr from emp Where mgr between 7566 and 7698));
+
++-------+--------+-----------+------+------------+---------+------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+--------+-----------+------+------------+---------+------+--------+
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2829.75 | NULL |     10 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5775.00 | NULL |     10 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1501.50 | NULL |     10 |
++-------+--------+-----------+------+------------+---------+------+--------+
+3 rows in set (0.00 sec)
+
+-----------------------------------------------------------------------------------------------
+
+5. From emp table, write a SQL query to find those employees who get second-highest salary.
+
+Query:
+Select * From emp
+Where sal =
+(Select sal From emp
+ Order By sal Desc
+ Limit 1 Offset 1);
+ 
+Output:
++-------+-------+---------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB     | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+---------+------+------------+---------+------+--------+
+|  7788 | SCOTT | ANALYST | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7902 | FORD  | ANALYST | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+---------+------+------------+---------+------+--------+
+2 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------------
+  
+6. From emp table, write a SQL query to find those employees who work in a department where the
+employee’s name contains the letter 'J'. 
+
+Query:
+Select * From emp
+Where deptno In
+(Select deptno From emp
+ Where ename Like '%J%');
+ 
+Output:
++-------+--------+----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB      | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK    | 7902 | 1980-12-17 |  924.00 |    NULL |     20 |
+|  7566 | JONES  | MANAGER  | 7839 | 1981-04-02 | 3436.13 |    NULL |     20 |
+|  7788 | SCOTT  | ANALYST  | 7566 | 1982-12-09 | 3465.00 |    NULL |     20 |
+|  7876 | ADAMS  | CLERK    | 7788 | 1983-01-12 | 1270.50 |    NULL |     20 |
+|  7902 | FORD   | ANALYST  | 7566 | 1981-12-03 | 3465.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7654 | MARTIN | SALESMAN | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER  | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7844 | TURNER | SALESMAN | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7900 | JAMES  | CLERK    | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
++-------+--------+----------+------+------------+---------+---------+--------+
+11 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------------
+
+7. From emp table, write a SQL query to find those employees who earn more than the average salary 
+and work in the same department as an employee whose first name contains the letter 'J'. Return employee ID, first name and salary.  
+
+Query:
+Select empno, ename, sal
+From emp
+Where sal >
+(Select Avg(sal) From emp)
+And deptno In
+(Select deptno From emp
+ Where ename Like 'J%');
+ 
+Output:
++-------+-------+---------+
+| empno | ename | sal     |
++-------+-------+---------+
+|  7566 | JONES | 3436.13 |
+|  7698 | BLAKE | 3291.75 |
+|  7788 | SCOTT | 3465.00 |
+|  7902 | FORD  | 3465.00 |
++-------+-------+---------+
+4 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------------------------
+
+8. From emp table, write a SQL query to find those employees whose salaries are higher than the average salaries of  all departments.
+
+Query:
+Select * From emp
+Where sal >All
+(Select Avg(sal) From emp
+ Group By deptno);
+ 
+Output:
++-------+-------+-----------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB       | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+-----------+------+------------+---------+------+--------+
+|  7566 | JONES | MANAGER   | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7788 | SCOTT | ANALYST   | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7839 | KING  | PRESIDENT | NULL | 1981-11-17 | 5775.00 | NULL |     10 |
+|  7902 | FORD  | ANALYST   | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+-----------+------+------------+---------+------+--------+
+4 rows in set (0.00 sec)
+
+--------------------------------------------------------------------------------------------------------
+
+9. From emp table, write a SQL query to find those employees whose salary matches that of the employee 
+   who works in department  30
+
+Query:
+Select * From emp
+Where sal =Any
+(Select sal From emp
+ Where deptno = 30);
+ 
+Output:
++-------+--------+----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB      | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+----------+------+------------+---------+---------+--------+
+|  7499 | ALLEN  | SALESMAN | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7654 | MARTIN | SALESMAN | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER  | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7844 | TURNER | SALESMAN | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7900 | JAMES  | CLERK    | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
++-------+--------+----------+------+------------+---------+---------+--------+
+6 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------------------------
+
+10. From emp table, write a SQL query to find employees who work for the department in which employee ID 7788 is employed.
+
+Query:
+Select * From emp
+Where deptno =
+(Select deptno From emp
+ Where empno = 7788);
+ 
+Output:
++-------+-------+---------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB     | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+---------+------+------------+---------+------+--------+
+|  7369 | SMITH | CLERK   | 7902 | 1980-12-17 |  924.00 | NULL |     20 |
+|  7566 | JONES | MANAGER | 7839 | 1981-04-02 | 3436.13 | NULL |     20 |
+|  7788 | SCOTT | ANALYST | 7566 | 1982-12-09 | 3465.00 | NULL |     20 |
+|  7876 | ADAMS | CLERK   | 7788 | 1983-01-12 | 1270.50 | NULL |     20 |
+|  7902 | FORD  | ANALYST | 7566 | 1981-12-03 | 3465.00 | NULL |     20 |
++-------+-------+---------+------+------------+---------+------+--------+
+5 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------------------------
+
+11. Insert data in dept table and solve the following query
+    Insert into dept values(50,’MKT’,CHICAGO);
+    From emp table, write a SQL query to display all employees working in the department whose location is as that of the location of dept 30 .
+	
+Query Insert:
+Insert Into dept
+Values(50, 'MKT', 'CHICAGO');
+
+Output:
++--------+------------+----------+
+| DEPTNO | DNAME      | LOC      |
++--------+------------+----------+
+|     10 | ACCOUNTING | NEW YORK |
+|     20 | RESEARCH   | DALLAS   |
+|     30 | SALES      | CHICAGO  |
+|     40 | OPERATIONS | BOSTON   |
+|     50 | MKT        | CHICAGO  |
++--------+------------+----------+
+5 rows in set (0.00 sec)
+
+Query:
+Select * From emp
+Where deptno In
+(Select deptno From dept
+ Where loc =
+ (Select loc From dept
+  Where deptno = 30));
+  
+Output:
++-------+--------+----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB      | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+----------+------+------------+---------+---------+--------+
+|  7499 | ALLEN  | SALESMAN | 7698 | 1981-02-20 | 1848.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN | 7698 | 1981-02-22 | 1443.75 |  500.00 |     30 |
+|  7654 | MARTIN | SALESMAN | 7698 | 1981-09-28 | 1443.75 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER  | 7839 | 1981-05-01 | 3291.75 |    NULL |     30 |
+|  7844 | TURNER | SALESMAN | 7698 | 1981-09-08 | 1732.50 |    0.00 |     30 |
+|  7900 | JAMES  | CLERK    | 7698 | 1981-12-03 | 1097.25 |    NULL |     30 |
++-------+--------+----------+------+------------+---------+---------+--------+
+6 rows in set (0.00 sec)
+
+--------------------------------------------------------------------------------------------------------------
+
+12. Consider emp,dept,salgrade tables for the following
+    Company decides to give rise to all employees depending on their salary grade. Information of which is stored in increment table. Create the table. Store the data and solve the query.
+    Create table increment
+    (grade int,
+     Hike int);
+    Insert following data
+    (1,10),(2,7),(3,5),(4,2),(5,null)
+    Display empno,ename,deptno,dname,sal,grade and hike for all employees.
+
+Query Create:
+Create Table increment
+(
+ grade int,
+ Hike int
+);
+
+Output:
++-------+------+------+-----+---------+-------+
+| Field | Type | Null | Key | Default | Extra |
++-------+------+------+-----+---------+-------+
+| grade | int  | YES  |     | NULL    |       |
+| Hike  | int  | YES  |     | NULL    |       |
++-------+------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+Query Insert:
+Insert Into increment
+Values(1, 10),
+      (2, 7),
+	  (3, 5),
+	  (4, 2),
+	  (5, null);
+	  
+Output:
++-------+------+
+| grade | Hike |
++-------+------+
+|     1 |   10 |
+|     2 |    7 |
+|     3 |    5 |
+|     4 |    2 |
+|     5 | NULL |
++-------+------+
+5 rows in set (0.00 sec)
+
+Query:
+Select e.empno, e.ename, e.deptno,
+d.dname, e.sal, s.grade, i.Hike
+From emp e Join dept d
+On e.deptno = d.deptno
+Join salgrade s
+On e.sal Between s.LOSAL And s.HISAL
+Join increment i
+On s.GRADE = i.grade;
+
+Output:
++-------+--------+--------+------------+---------+-------+------+
+| empno | ename  | deptno | dname      | sal     | grade | Hike |
++-------+--------+--------+------------+---------+-------+------+
+|  7369 | SMITH  |     20 | RESEARCH   |  924.00 |     1 |   10 |
+|  7499 | ALLEN  |     30 | SALES      | 1848.00 |     3 |    5 |
+|  7521 | WARD   |     30 | SALES      | 1443.75 |     3 |    5 |
+|  7566 | JONES  |     20 | RESEARCH   | 3436.13 |     5 | NULL |
+|  7654 | MARTIN |     30 | SALES      | 1443.75 |     3 |    5 |
+|  7698 | BLAKE  |     30 | SALES      | 3291.75 |     5 | NULL |
+|  7782 | CLARK  |     10 | ACCOUNTING | 2829.75 |     4 |    2 |
+|  7788 | SCOTT  |     20 | RESEARCH   | 3465.00 |     5 | NULL |
+|  7839 | KING   |     10 | ACCOUNTING | 5775.00 |     5 | NULL |
+|  7844 | TURNER |     30 | SALES      | 1732.50 |     3 |    5 |
+|  7876 | ADAMS  |     20 | RESEARCH   | 1270.50 |     2 |    7 |
+|  7900 | JAMES  |     30 | SALES      | 1097.25 |     1 |   10 |
+|  7902 | FORD   |     20 | RESEARCH   | 3465.00 |     5 | NULL |
+|  7934 | MILLER |     10 | ACCOUNTING | 1501.50 |     3 |    5 |
++-------+--------+--------+------------+---------+-------+------+
+14 rows in set (0.00 sec)
+
+--------------------------------------------------------------------------------------------------------
+
+1. Write a query to get the distinct Mondays from hiredate in emp tables.
+Query:
+Select ename, hiredate,
+date_format(hiredate, '%W') As "Distinct Mondays"
+From emp
+Where date_format(hiredate, '%W') = 'Monday';
+
+Output:
++--------+------------+------------------+
+| ename  | hiredate   | Distinct Mondays |
++--------+------------+------------------+
+| MARTIN | 1981-09-28 | Monday           |
++--------+------------+------------------+
+1 row in set (0.00 sec)
+
+----------------------------------------------------------------------------------------------------------------
+2. Write a query to calculate your age in years.
+Query:
+Select Floor(datediff(curdate(), '2000-02-11')/365) As "My Age";
+Output:
++--------+
+| My Age |
++--------+
+|     25 |
++--------+
+1 row in set (0.00 sec)
+----------------------------------------------------------------------------------------------------------------
+3. Write a query to get the current date in the following format.
+   Sample date : 04-sep-2014
+   Output : September 4, 2014
+Query:
+Select date_format(curdate(),'%M %d, %Y') AS DATE;
+Output:
++----------------+
+| DATE           |
++----------------+
+| March 26, 2025 |
++----------------+
+1 row in set (0.00 sec)
+------------------------------------------------------------------------------------------------------------------
+
+4. Write a query to get the current date in Thursday September 2014 format.
+   Thursday September 2014
+   
+Query:
+Select date_format(curdate(),'%W %M %Y') AS DATE;
+
+Output:
++----------------------+
+| DATE                 |
++----------------------+
+| Wednesday March 2025 |
++----------------------+
+1 row in set (0.00 sec)
+
+----------------------------------------------------------------------------------------------------
+5. Write a query to extract the year from the current date.
+
+Query:
+Select Date_format(Curdate(), '%Y') As Date;
+
+Output:
++------+
+| Date |
++------+
+| 2025 |
++------+
+1 row in set (0.00 sec)
+
+--------------------------------------------------------------------------------------------
+
+6. Write a query to get the  name and hire date from employees table 
+   where hire date between '1987-06-01' and '1987-07-30'
+   
+Query:
+Select ename, hiredate
+From emp
+Where hiredate Between '1987-06-01' And '1987-07-30';
+
+Output:
+Empty set (0.00 sec)
+
+----------------------------------------------------------------------------------------------
+
+7. Write a query to display the current date in the following format.
+   Sample output: Thursday 4th September 2014 00:00:00
+   
+Query:
+Select Date_format(Curdate(), '%W %D %M %Y %T');
+
+Output:
++------------------------------------------+
+| Date_format(Curdate(), '%W %D %M %Y %T') |
++------------------------------------------+
+| Wednesday 26th March 2025 00:00:00       |
++------------------------------------------+
+1 row in set (0.00 sec)
+   
+--------------------------------------------------------------------------------------------   
+8. Write a query to display the current date in the following format.
+   Sample output: 05/09/2014
+   
+Query:
+Select Date_format(Curdate(), '%d/%m/%Y');
+
+Output:
++------------------------------------+
+| Date_format(Curdate(), '%d/%m/%Y') |
++------------------------------------+
+| 26/03/2025                         |
++------------------------------------+
+1 row in set (0.00 sec)
+
+---------------------------------------------------------------------------------------------
+   
+9. Write a query to display the current date in the following format.
+   Sample output: 12:00 AM Sep 5, 2014
+   
+Query:
+Select Date_Format(curdate(), '%H:%I %p %b %d, %Y');
+
+Output:
++----------------------------------------------+
+| Date_Format(curdate(), '%H:%I %p %b %d, %Y') |
++----------------------------------------------+
+| 00:12 AM Mar 26, 2025                        |
++----------------------------------------------+
+1 row in set (0.00 sec)
+
+----------------------------------------------------------------------------------------------------------   
+10. Write a query to get the employees who joined in the month of June.
+
+Query:
+Select ename from emp
+Where date_format(hiredate, '%M') = 'June';
+Output:
++-------+
+| ename |
++-------+
+| CLARK |
++-------+
+1 row in set (0.00 sec)
+--------------------------------------------------------------------------------------------------------
+
+11. Write a query to get the years in which more than 10 employees joined.
+Query:
+Select Date_Format(hiredate,'%Y') 
+From emp
+Group By date_format(hiredate, '%Y')
+Having Count(*)>10;
+Output:
+Empty set (0.00 sec)
+--------------------------------------------------------------------------------------------------------
+
+12. Write a query to get   name of employees who joined in 1987.
+Query:
+Select ename from emp
+Where date_format(hiredate,'%Y') = 1987;
+Output:
+Empty set (0.00 sec)
+-------------------------------------------------------------------------------------------------------
+
+13. Write a query to get employee ID,  name, and date of first salary of the 
+    employees.  
+Query:
+Select empno,ename,date_add(hiredate,interval 1 month)
+From emp;
+
+Output:
++-------+--------+-------------------------------------+
+| empno | ename  | date_add(hiredate,interval 1 month) |
++-------+--------+-------------------------------------+
+|  7369 | SMITH  | 1981-01-17                          |
+|  7499 | ALLEN  | 1981-03-20                          |
+|  7521 | WARD   | 1981-03-22                          |
+|  7566 | JONES  | 1981-05-02                          |
+|  7654 | MARTIN | 1981-10-28                          |
+|  7698 | BLAKE  | 1981-06-01                          |
+|  7782 | CLARK  | 1981-07-09                          |
+|  7788 | SCOTT  | 1983-01-09                          |
+|  7839 | KING   | 1981-12-17                          |
+|  7844 | TURNER | 1981-10-08                          |
+|  7876 | ADAMS  | 1983-02-12                          |
+|  7900 | JAMES  | 1982-01-03                          |
+|  7902 | FORD   | 1982-01-03                          |
+|  7934 | MILLER | 1982-02-23                          |
++-------+--------+-------------------------------------+
+14 rows in set (0.00 sec)
+--------------------------------------------------------------------------------------------END------------------------------------------------------------------------------------

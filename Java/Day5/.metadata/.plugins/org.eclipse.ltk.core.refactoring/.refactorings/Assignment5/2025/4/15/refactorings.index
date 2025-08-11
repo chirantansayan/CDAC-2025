@@ -1,0 +1,8 @@
+1744092629166	Rename package 'com.cdac.acts.Banking'
+1744094095399	Rename type 'Accounts'
+1744095931840	Rename package 'com.cdac.acts.AccountTester'
+1744110142608	Delete element
+1744110308716	Encapsulate field 'itemCode'
+1744110314524	Encapsulate field 'itemName'
+1744110320346	Encapsulate field 'price'
+1744110325544	Encapsulate field 'quantity'

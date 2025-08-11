@@ -1,0 +1,11 @@
+package com.cdac.acts.stock;
+
+import com.cdac.acts.stock.Item;
+
+public class MainItem
+{
+	public static void main(String[] args)
+	{
+		
+	}
+}

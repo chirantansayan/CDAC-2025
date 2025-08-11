@@ -1,0 +1,9 @@
+package com.cdac.acts.validations;
+
+public class DuplicateBookEntry extends RuntimeException
+{
+	public DuplicateBookEntry(String message)
+	{
+		super(message);
+	}
+}

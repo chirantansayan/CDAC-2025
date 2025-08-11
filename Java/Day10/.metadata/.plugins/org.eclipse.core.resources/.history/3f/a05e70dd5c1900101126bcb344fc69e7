@@ -1,0 +1,50 @@
+package Account;
+
+import java.time.LocalDate;
+import java.util.Scanner;
+
+public class Account {
+	private int accountNumber;
+	private String accountName;
+	private Double balance;
+	LocalDate dateOfOpening;
+	
+	public Account() {
+		
+	}
+
+
+	public Account(int accountNumber, String accountName, Double balance) {
+		super();
+		this.accountNumber = accountNumber;
+		this.accountName = accountName;
+		this.balance = balance;
+		this.dateOfOpening = LocalDate.now();	
+	}
+
+	public void addAccount()
+	{   Scanner sc = new Scanner(System.in);
+		System.out.println("Enter account details ");
+	    accountNumber=sc.nextInt();
+	    sc.nextLine();
+	    accountName=sc.nextLine();
+	    balance=sc.nextDouble();
+	    System.out.println("before localdate ");
+        dateOfOpening=LocalDate.now();	
+        System.out.println("after localdate ");
+ 	}
+    
+	
+	
+	@Override
+	public String toString() {
+		return "Account [accountNumber=" + accountNumber + ", accountName=" + accountName + ", balance=" + balance
+				+ ", dateOfOpening=" + dateOfOpening + "]";
+	}
+
+
+	
+	
+	
+
+}

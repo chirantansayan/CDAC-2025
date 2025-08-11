@@ -1,0 +1,11 @@
+package com.cdac.acts.classes;
+
+public class Employee 
+{
+	private int empid;
+	private String name;
+	private double salary;
+	private Address address;
+	
+	
+}

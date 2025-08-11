@@ -1,0 +1,9 @@
+package com.cdac.acts.interfaces;
+
+public interface Graph {
+	void addEdge(int v, int e);
+
+	void addEdge(int v, int e, int w);
+
+	void printBFS(int );
+}

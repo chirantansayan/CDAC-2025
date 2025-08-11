@@ -1,0 +1,42 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.Stack;
+
+public class StackOp implements Stack {
+	private char[] arr = new char[10];
+	private int top = -1;
+
+	@Override
+	public int push(int element) {
+		if(isEmpty())
+		{
+			throw new RuntimeException("Stack is EMPTY!");
+		}
+		return 0;
+	}
+
+	@Override
+	public void pop() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void peek() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public boolean isEmpty() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public boolean isFull() {
+		// TODO Auto-generated method stub
+
+	}
+
+}

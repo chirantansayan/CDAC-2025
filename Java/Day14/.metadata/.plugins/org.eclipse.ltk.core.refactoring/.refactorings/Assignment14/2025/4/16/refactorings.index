@@ -1,0 +1,13 @@
+1744981965966	Rename type 'BookTitle'
+1744983037491	Delete element
+1744988615780	Delete element
+1744989322992	Encapsulate field 'name'
+1744989328645	Encapsulate field 'age'
+1744989335805	Encapsulate field 'rollNo'
+1744989341276	Encapsulate field 'division'
+1744989345475	Encapsulate field 'standard'
+1744990242781	Rename type 'School'
+1744990259547	Rename type 'SchoolKey'
+1744990582603	Rename type 'SchoolMain'
+1744992336915	Rename type 'BookMain'
+1744992489631	Rename type 'School'

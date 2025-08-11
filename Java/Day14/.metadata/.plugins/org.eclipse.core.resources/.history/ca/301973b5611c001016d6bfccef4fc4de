@@ -1,0 +1,115 @@
+package com.cdac.acts.main;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.BookDetails;
+import com.cdac.acts.enums.BookType;
+
+public class BookMain 
+{
+	public void add(Scanner scan,Map<String,BookDetails> books)
+	{
+		BookDetails book = new BookDetails();
+		String title;
+		String bookType;
+		double price;
+		String publishedDate;
+		String authorName;
+		int quantity;
+		
+		System.out.println("Enter Title of Book: ");
+		title = scan.nextLine();
+		System.out.println("Enter Type of Book BIO,NOVEL,FIC,SCIFI,THRILL: ");
+		bookType = scan.nextLine();
+		System.out.println("Enter Price of Book: ");
+		price = scan.nextDouble();
+		scan.nextLine();
+		System.out.println("Enter publishedDate ");
+		publishedDate = scan.next();
+		scan.nextLine();
+		System.out.println("Enter Author Name of Book: ");
+		authorName = scan.nextLine();
+		System.out.println("Enter Quantity of Book: ");
+		quantity = scan.nextInt();
+		scan.nextLine();
+		
+		book = new BookDetails(title,BookType.valueOf(bookType),price, LocalDate.parse(publishedDate),authorName,quantity);
+		books.put(book.getTitle(),book);
+	}
+	public void display(Map<String, BookDetails> books)
+	{
+		System.out.println(books);
+	}
+	public void allot(Scanner scan, Map<String, BookDetails> books)
+	{
+		System.out.println("Enter book title to borrow: ");
+		String userTitle = scan.nextLine();
+		BookDetails book = new BookDetails();
+		book = books.get(userTitle);
+		book.setQuantity(book.getQuantity() - 1);
+	}
+	public void bookReturn(Scanner scan, Map<String, BookDetails> books)
+	{
+		System.out.println("Enter book title to return: ");
+		String userTitle = scan.nextLine();
+		BookDetails book = new BookDetails();
+		book = books.get(userTitle);
+		book.setQuantity(book.getQuantity() + 1);
+	}
+	public void remove(Scanner scan, Map<String, BookDetails> books)
+	{
+		System.out.println("Enter book title to remove: ");
+		String userTitle = scan.nextLine();
+		books.remove(userTitle);
+	}
+	public static void main(String[] args) {
+		try (Scanner scan = new Scanner(System.in)) {
+			String choice;
+			
+			Map<String,BookDetails> books = new HashMap<>();
+			BookMain bookm = new BookMain();
+			
+			do {
+				
+				int ch;
+				System.out.println("1 Add book.\r\n"
+						+ "2 Display All books\r\n"
+						+ "3 Allot book to student (quantity -1). Find by book title\r\n"
+						+ "4 Take book return (quantity +1) Find by book title\r\n"
+						+ "5 Remove book\r\n"
+						+ "Enter your choice: ");
+				ch = scan.nextInt();
+				scan.nextLine();
+				switch(ch) 
+				{
+				case 1:
+					bookm.add(scan,books);
+					break;
+				case 2:
+					System.out.println();
+					bookm.display(books);
+					break;
+				case 3:
+					bookm.allot(scan, books);
+					break;
+				case 4:
+					bookm.bookReturn(scan ,books);
+					break;
+				case 5:
+					bookm.remove(scan, books);
+					break;
+				default:
+					System.out.println("INVALID INPUT!");
+				}
+				System.out.println("\nDo you want to continue(Y/N) ");
+				choice = scan.nextLine();
+				} while (!choice.equalsIgnoreCase("N"));
+				
+		}
+
+	}
+
+}

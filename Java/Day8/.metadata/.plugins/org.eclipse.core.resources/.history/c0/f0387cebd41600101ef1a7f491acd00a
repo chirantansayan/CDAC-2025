@@ -1,0 +1,46 @@
+package com.cdac.acts.main;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.accounts.CurrentAccount;
+import com.cdac.acts.classes.accounts.DepositAccount;
+import com.cdac.acts.classes.accounts.SavingAccount;
+
+public class MainAccount 
+{
+	public static void main(String []args)
+	{
+		Scanner sc = new Scanner(System.in);
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+		int accountNumber;
+		String accountName;
+		Date dateOfOpening;
+		double balance;
+		
+		for(int i =0; i<3; i++)
+		{
+			System.out.print("Account Number: ");
+			accountNumber = sc.nextInt();
+			System.out.print("Account Name: ");
+			sc.nextLine();
+			accountName = sc.nextLine();
+			System.out.print("Account opening Date: ");
+			dateOfOpening = 
+			if(i == 0)
+			{
+				CurrentAccount current = new CurrentAccount(0, null, null, 0);
+			}
+			else if(i == 1)
+			{
+				SavingAccount savingaccount = new SavingAccount(i, null, null, i);
+			}
+			else
+			{
+				DepositAccount depositaccount = new DepositAccount(i, null, null, i);
+			}
+		}
+		sc.close();
+	}
+}

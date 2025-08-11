@@ -1,0 +1,103 @@
+package com.cdac.acts.classes.main;
+
+import java.time.LocalDate;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.JobSeeker;
+import com.cdac.acts.enums.Degrees;
+
+public class JobPortal
+{
+	public static void main(String args[])
+	{
+		try (Scanner sc = new Scanner(System.in))
+		{
+			JobSeeker job = new JobSeeker();
+			char ch;
+			int choice;
+			do
+			{
+				System.out.print("--------------------------- Menu -------------------------"
+								+ "\n1. Job Seeker Registration" 
+								+ "\n2. Update Email" 
+								+ "\n3. Display Job Seeker by Degree"
+								+ "\n4. Sort Job Seeker by Email" 
+								+ "\n5. Sort Job Seeker by Date of Birth" 
+								+ "\n6. Sort Job Seeker by Graduation Date"
+								+ "\n----------------------------------------------------------"
+								+ "\nEnter your choice: ");
+				choice = sc.nextInt();
+				sc.nextLine();
+
+				switch(choice)
+				{
+				case 1:
+				{
+					System.out.print("\nEnter Job Seeker details :-" + "\nRegistration ID: ");
+					String reg = sc.nextLine();
+					System.out.print("Name: ");
+					String name = sc.nextLine();
+					System.out.print("Email: ");
+					String mail = sc.nextLine();
+					System.out.print("Password: ");
+					String password = sc.nextLine();
+					System.out.print("Date of Birth: ");
+					String dob = sc.next();
+					LocalDate birthDate = LocalDate.parse(dob);
+					System.out.print("Aadhar ID: ");
+					long aadhar = sc.nextLong();
+					System.out.print("Phone Number: ");
+					long phone = sc.nextLong();
+					sc.nextLine();
+					System.out.print("Graduation Date: ");
+					String grad = sc.next();
+					LocalDate gradDate = LocalDate.parse(grad);
+					System.out.print("Degree: ");
+					sc.nextLine();
+					String degree = sc.nextLine();
+					job.addSeeker(reg, name, mail, password, birthDate, aadhar, phone, gradDate, Degrees.valueOf(degree));
+					break;
+				}
+				case 2:
+				{
+					System.out.print("Enter the email ID to change: ");
+					String oldMail = sc.nextLine();
+					System.out.print("Enter the new email ID: ");
+					String newMail = sc.nextLine();
+					job.updateEmail(oldMail, newMail);
+					break;
+				}
+				case 3:
+				{
+					System.out.print("Enter the degree to display Details: ");
+					String degree = sc.nextLine();
+					job.displayByDegree(degree);
+					break;
+				}
+				case 4:
+				{
+					
+					break;
+				}
+				case 5:
+				{
+					
+					break;
+				}
+				case 6:
+				{
+					
+					break;
+				}
+				default :
+				{
+					System.out.println("Wrong choice!");
+				}
+				}
+				
+				System.out.print("\nDo you want to continue(y/n): ");
+				ch = sc.next().charAt(0);
+			} while (ch != 'n');
+		}
+	}
+}

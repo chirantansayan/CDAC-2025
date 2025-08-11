@@ -1,0 +1,90 @@
+package com.cdac.acts.accounts;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Account 
+{
+	private String accNo;
+	private String accName;
+	private LocalDate dateOfOpening;
+	private double balance;
+	
+	public Account() 
+	{
+		super();
+	}
+	public Account(String accNo, String accName, LocalDate dateOfOpening, double balance)
+	{
+		super();
+		this.accNo = accNo;
+		this.accName = accName;
+		this.dateOfOpening = dateOfOpening;
+		this.balance = balance;
+	}
+	
+	public String getAccountNumber()
+	{
+		return accNo;
+	}
+	public void setAccountNumber(String accNo)
+	{
+		this.accNo = accNo;
+	}
+	public String getAccName()
+	{
+		return accName;
+	}
+	public void setAccName(String accName)
+	{
+		this.accName = accName;
+	}
+	public LocalDate getDateOfOpening()
+	{
+		return dateOfOpening;
+	}
+	public void setDateOfOpening(LocalDate dateOfOpening)
+	{
+		this.dateOfOpening = dateOfOpening;
+	}
+	public double getBalance()
+	{
+		return balance;
+	}
+	public void setBalance(double balance)
+	{
+		this.balance = balance;
+	}
+	
+	@Override
+	public String toString() {
+		return "\nAccount Number = " + accNo 
+				+ "\nAccount Name = " + accName 
+				+ "\nDate of Opening = " + dateOfOpening
+				+ "\nBalance = " + balance + "\n";
+		
+	}
+	public static void main(String[] args)
+	{
+		try (Scanner scanner = new Scanner(System.in)){
+		
+		List <Account> accountList = new ArrayList<>();
+		
+		System.out.println("Enter Details of accounts :");
+		for(int i = 0; i<2 ;i++)
+		{
+		System.out.println("Enter Details of accounts :");
+		String accno = scanner.next();
+		String accName = scanner.next();
+		String date1 = scanner.next();
+		LocalDate date = LocalDate.parse(date1);
+		double balance = scanner.nextDouble();
+		Account acc = new Account(accno,accName,date,balance);
+		accountList.add(acc);
+		}
+		System.out.println(accountList);
+		}
+	}	
+}

@@ -1,0 +1,17 @@
+package com.cdac.acts.wordNumber;
+
+import java.util.Scanner;
+
+public class NumberToWords
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		int number = 0;
+		
+		System.out.print("Enter a number: ");
+		number = scan.nextInt();
+		
+		scan.close();
+	}
+}

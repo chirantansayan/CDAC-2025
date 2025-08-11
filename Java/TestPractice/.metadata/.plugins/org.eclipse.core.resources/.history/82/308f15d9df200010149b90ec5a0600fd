@@ -1,0 +1,37 @@
+package collectionPractice;
+
+import java.time.LocalDate;
+
+public class Account {
+
+	Integer accNo;
+	String accName;
+	AccType accType;
+	LocalDate dateOfOpening; 
+	Double accBalance;
+	
+	
+	public Account() {
+		super();
+	}
+
+
+	public Account(int accNo, String accName, AccType accType, LocalDate dateOfOpening, Double accBalance) {
+		super();
+		this.accNo = accNo;
+		this.accName = accName;
+		this.accType = accType;
+		this.dateOfOpening = dateOfOpening;
+		this.accBalance = accBalance;
+	}
+
+
+	@Override
+	public String toString() {
+		return "Account [accNo=" + accNo + ", accName=" + accName + ", accType=" + accType + ", dateOfOpening="
+				+ dateOfOpening + ", accBalance=" + accBalance + "]";
+	}
+	
+	
+	
+}

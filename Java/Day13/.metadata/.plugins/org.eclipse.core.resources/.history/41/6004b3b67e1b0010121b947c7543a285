@@ -1,0 +1,9 @@
+package com.cdac.acts.exceptions;
+
+public class CreateAccountNotFoundException extends RuntimeException
+{
+	public CreateAccountNotFoundException(String message)
+	{
+		super(message);
+	}
+}

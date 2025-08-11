@@ -1,0 +1,9 @@
+package com.cdac.acts.classes.exceptions;
+
+public class PhoneNumberException extends RuntimeException
+{
+	public PhoneNumberException(String message)
+	{
+		super(message);
+	}
+}

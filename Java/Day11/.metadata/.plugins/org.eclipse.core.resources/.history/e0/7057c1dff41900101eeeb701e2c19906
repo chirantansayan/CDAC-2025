@@ -1,0 +1,17 @@
+package com.cdac.acts.Main;
+
+public class Dog extends Animal{
+
+	public void make_a_sound()
+	{
+		System.out.println("make a sound dog");
+		
+	}
+	
+	@Override
+	public void bark()
+	{
+		System.out.println("make a sound dog");
+	}
+	
+}

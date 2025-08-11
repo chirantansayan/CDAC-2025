@@ -1,0 +1,213 @@
+package com.cdac.acts.wordNumber;
+
+import java.util.Scanner;
+
+public class NumberToWords
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		int number = 0, temp = number, digit = 0, ctr = 0;
+		String wordNum = "";
+		
+		System.out.print("Enter a number: ");
+		number = scan.nextInt();
+		
+		if(number<-9999 && number>9999)
+		{
+			System.out.println("Number is too BIG! or too SMALL!");
+		}
+		else
+		{	
+			temp = number;
+			while(temp != 0)
+			{
+				ctr++;
+				switch(ctr)
+				{
+				case 1:
+				{
+					switch(digit)
+					{
+					case 1:
+					{
+						wordNum = " One" + wordNum;
+					}
+					case 2:
+					{
+						wordNum = " Two" + wordNum;
+					}
+					case 3:
+					{
+						wordNum = " Three" + wordNum;
+					}
+					case 4:
+					{
+						wordNum = " Four" + wordNum;
+					}
+					case 5:
+					{
+						wordNum = " Five" + wordNum;
+					}
+					case 6:
+					{
+						wordNum = " Six" + wordNum;
+					}
+					case 7:
+					{
+						wordNum = " Seven" + wordNum;
+					}
+					case 8:
+					{
+						wordNum = " Eight" + wordNum;
+					}
+					case 9:
+					{
+						wordNum = " Nine" + wordNum;
+					}
+					}
+				}
+				case 2:
+				{
+					switch(digit)
+					{
+					case 1:
+					{
+						wordNum = " Ten" + wordNum;
+					}
+					case 2:
+					{
+						wordNum = " Twenty" + wordNum;
+					}
+					case 3:
+					{
+						wordNum = " Thirty" + wordNum;
+					}
+					case 4:
+					{
+						wordNum = " Fourty" + wordNum;
+					}
+					case 5:
+					{
+						wordNum = " Fifty" + wordNum;
+					}
+					case 6:
+					{
+						wordNum = " Sixty" + wordNum;
+					}
+					case 7:
+					{
+						wordNum = " Seventy" + wordNum;
+					}
+					case 8:
+					{
+						wordNum = " Eighty" + wordNum;
+					}
+					case 9:
+					{
+						wordNum = " Ninety" + wordNum;
+					}
+					}
+				}
+				case 3:
+				{
+					switch(digit)
+					{
+					case 1:
+					{
+						wordNum = " One Hundred" + wordNum;
+					}
+					case 2:
+					{
+						wordNum = " Two Hundred" + wordNum;
+					}
+					case 3:
+					{
+						wordNum = " Three Hundred" + wordNum;
+					}
+					case 4:
+					{
+						wordNum = " Four Hundred" + wordNum;
+					}
+					case 5:
+					{
+						wordNum = " Five Hundred" + wordNum;
+					}
+					case 6:
+					{
+						wordNum = " Six Hundred" + wordNum;
+					}
+					case 7:
+					{
+						wordNum = " Seven Hundred" + wordNum;
+					}
+					case 8:
+					{
+						wordNum = " Eight Hundred" + wordNum;
+					}
+					case 9:
+					{
+						wordNum = " Nine Hundred" + wordNum;
+					}
+					}
+				}
+				case 4:
+				{
+					switch(digit)
+					{
+					case 1:
+					{
+						wordNum = " One Thousand" + wordNum;
+					}
+					case 2:
+					{
+						wordNum = " Two Thousand" + wordNum;
+					}
+					case 3:
+					{
+						wordNum = " Three Thousand" + wordNum;
+					}
+					case 4:
+					{
+						wordNum = " Four Thousand" + wordNum;
+					}
+					case 5:
+					{
+						wordNum = " Five Thousand" + wordNum;
+					}
+					case 6:
+					{
+						wordNum = " Six Thousand" + wordNum;
+					}
+					case 7:
+					{
+						wordNum = " Seven Thousand" + wordNum;
+					}
+					case 8:
+					{
+						wordNum = " Eight Thousand" + wordNum;
+					}
+					case 9:
+					{
+						wordNum = " Nine Thousand" + wordNum;
+					}
+					}
+				}
+				}
+				digit = temp % 10;
+				temp = temp / 10;
+				
+				if(number < 0)
+				{
+					wordNum = "Minus" + wordNum;
+				}
+				else
+				{
+					wordNum = "Plus" + wordNum;
+				}
+			}
+		}
+		
+		scan.close();
+	}
+}

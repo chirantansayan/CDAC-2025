@@ -1,0 +1,29 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.Graph;
+
+public class AdjListGraph implements Graph {
+	class EdgeInfo{
+		private int vertex;
+		private int edge;
+		public EdgeInfo(int v, int e){
+			this.vertex = v;
+			this.edge = e;
+		}
+	}
+	@Override
+	public void addEdge(int v, int e) {
+		
+	}
+
+	@Override
+	public void addEdge(int v, int e, int w) {
+		
+	}
+
+	@Override
+	public void printBFS() {
+		
+	}
+
+}

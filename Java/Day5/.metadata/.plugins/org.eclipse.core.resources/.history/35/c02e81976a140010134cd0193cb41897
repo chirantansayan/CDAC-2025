@@ -1,0 +1,16 @@
+package com.cdac.acts.stock;
+
+import java.util.Scanner;
+import com.cdac.acts.stock.Item;
+
+public class MainItem
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		System.out.print("Enter how many items to add: ");
+		int size = scan.nextInt();
+		Item[] items = new Item[size];
+		scan.close();
+	}
+}

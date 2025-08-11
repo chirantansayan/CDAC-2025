@@ -1,0 +1,10 @@
+package com.cdac.acts.enums;
+
+public enum BookType 
+{
+	BIO("Biography"),
+	NOVELS("Novels"),
+	FIC("Fiction"),
+	SCIFI("Science Fiction"),
+	
+}

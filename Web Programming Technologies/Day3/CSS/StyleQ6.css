@@ -1,0 +1,31 @@
+body{
+    background-color: #FFFFFF;
+    color: black;
+}
+
+.main-container{
+    width: 50%;
+}
+
+.heading{
+    /* font-size: 60px; */
+    /* font-weight: 400; */
+}
+
+.para{
+     width: 80%;
+}
+
+table tr td, table tr th{
+  background-color: rgba(210,130,240, 0.0) !important;
+  color: black;
+  LINE-HEIGHT:35px
+}
+
+li{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+    color: gray;
+}

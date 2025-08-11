@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename Java project &apos;Student&apos; to &apos;Assignment4&apos;&#x0D;&#x0A;- Original element: &apos;Student&apos;&#x0D;&#x0A;- Renamed element: &apos;Student&apos;&#x0D;&#x0A;- Update references to refactored element" description="Rename Java project &apos;Student&apos;" flags="7" id="org.eclipse.jdt.ui.rename.java.project" input="=Student" name="Assignment4" references="true" stamp="1744037385360" version="1.0"/>
+</session>

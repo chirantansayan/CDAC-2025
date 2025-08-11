@@ -1,0 +1,61 @@
+package com.cdac.acts.Main;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Scanner;
+
+import com.cdac.acts.classes.Accounts;
+import com.cdac.acts.comparators.accNameComparator;
+
+public class AccountsMain {
+
+	public static void main(String[] args) {
+		List<Accounts> accountsList = new ArrayList<>();
+		try ( Scanner sc = new Scanner(System.in)) {
+
+			int choice;
+			do {
+
+				System.out.println("1. Add account\r\n"
+						+ "2. Print all accounts\r\n"
+						+ "3. Sort by account no desc\r\n"
+						+ "4. Sort by accName\r\n"
+						+ "5. Sort by Date of opening\r\n"
+						+ "6. Sort by balance desc\r\n"
+						+ "7. exit");
+
+				System.out.println("Please enter your choice");
+
+				choice = sc.nextInt();
+
+				switch(choice) {
+				case 1: {
+
+					System.out.println("Please enter Account Number");
+					int accNo = sc.nextInt();
+					System.out.println("Please enter name");
+					String accName = sc.next();
+					System.out.println("Please enter dob in yyyy-mm-dd format");
+					String dob = sc.next();
+					System.out.println("Please enter course");
+					Double balance = sc.nextDouble();
+					break;
+				}
+				case 2: {
+					for(Accounts acc : accountsList) {
+					System.out.println(acc);
+					}
+				} break;
+				case 3: {
+					Collections.sort(accountsList, new accNameComparator());
+				}break;
+				
+				case 4:
+				{
+					Collections.sort(accountsList, accNoComparator);
+					break;
+				}
+				}
+			}
+		}

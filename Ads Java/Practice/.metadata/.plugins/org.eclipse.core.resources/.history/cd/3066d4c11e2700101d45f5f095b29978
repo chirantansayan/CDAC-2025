@@ -1,0 +1,37 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.Stack;
+
+public class StackOp implements Stack {
+
+	@Override
+	public int push(int element) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public void pop() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void peek() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void isEmpty() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void isFull() {
+		// TODO Auto-generated method stub
+
+	}
+
+}

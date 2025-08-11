@@ -1,0 +1,497 @@
+Name:- Aniruddha Dnyanraj Patil
+PRN:- 250240120026
+Subject:- Database Technologies
+
+
+***Q.01
+1.
+
+Query:
+Select e.empno, e.sal, e.hiredate,
+d.deptno, d.dname
+From emp e Join dept d
+On e.deptno = d.deptno;
+
+Output:
++-------+---------+------------+--------+------------+
+| empno | sal     | hiredate   | deptno | dname      |
++-------+---------+------------+--------+------------+
+|  7782 | 2517.00 | 1981-06-09 |     10 | ACCOUNTING |
+|  7839 | 5168.00 | 1981-11-17 |     10 | ACCOUNTING |
+|  7934 | 1321.00 | 1982-01-23 |     10 | ACCOUNTING |
+|  7369 |  802.00 | 1980-12-17 |     20 | RESEARCH   |
+|  7566 | 3063.00 | 1981-04-02 |     20 | RESEARCH   |
+|  7788 | 3089.00 | 1982-12-09 |     20 | RESEARCH   |
+|  7876 | 1113.00 | 1983-01-12 |     20 | RESEARCH   |
+|  7902 | 3089.00 | 1981-12-03 |     20 | RESEARCH   |
+|  7499 | 1633.00 | 1981-02-20 |     30 | SALES      |
+|  7521 | 1269.00 | 1981-02-22 |     30 | SALES      |
+|  7654 | 1269.00 | 1981-09-28 |     30 | SALES      |
+|  7698 | 2933.00 | 1981-05-01 |     30 | SALES      |
+|  7844 | 1529.00 | 1981-09-08 |     30 | SALES      |
+|  7900 |  958.00 | 1981-12-03 |     30 | SALES      |
++-------+---------+------------+--------+------------+
+14 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------
+2.
+
+Query:
+Select e.empno, e.ename, d.dname,
+e.sal, d.deptno
+From emp e Join dept d
+On e.deptno = d.deptno
+Where e.job = 'CLERK';
+
+Output:
++-------+--------+------------+---------+--------+
+| empno | ename  | dname      | sal     | deptno |
++-------+--------+------------+---------+--------+
+|  7369 | SMITH  | RESEARCH   |  802.00 |     20 |
+|  7876 | ADAMS  | RESEARCH   | 1113.00 |     20 |
+|  7900 | JAMES  | SALES      |  958.00 |     30 |
+|  7934 | MILLER | ACCOUNTING | 1321.00 |     10 |
++-------+--------+------------+---------+--------+
+4 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------
+3.
+
+Query:
+Select * From dept
+Where loc Like '%o';
+
+Output:
++--------+-------+---------+
+| DEPTNO | DNAME | LOC     |
++--------+-------+---------+
+|     30 | SALES | CHICAGO |
++--------+-------+---------+
+1 row in set (0.00 sec)
+
+-------------------------------------------------------------------------------
+4.
+
+Query:
+Select * From emp
+Where date_format(hiredate, '%M') = 'May';
+
+Output:
++-------+-------+---------+------+------------+---------+------+--------+
+| EMPNO | ENAME | JOB     | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+-------+---------+------+------------+---------+------+--------+
+|  7698 | BLAKE | MANAGER | 7839 | 1981-05-01 | 2933.00 | NULL |     30 |
++-------+-------+---------+------+------------+---------+------+--------+
+1 row in set (0.01 sec)
+
+-------------------------------------------------------------------------------
+5.
+
+Query:
+Select * From emp
+Where sal Between 1001 And 4999;
+
+Output:
++-------+--------+----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB      | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+----------+------+------------+---------+---------+--------+
+|  7499 | ALLEN  | SALESMAN | 7698 | 1981-02-20 | 1633.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN | 7698 | 1981-02-22 | 1269.00 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER  | 7839 | 1981-04-02 | 3063.00 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN | 7698 | 1981-09-28 | 1269.00 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER  | 7839 | 1981-05-01 | 2933.00 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER  | 7839 | 1981-06-09 | 2517.00 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST  | 7566 | 1982-12-09 | 3089.00 |    NULL |     20 |
+|  7844 | TURNER | SALESMAN | 7698 | 1981-09-08 | 1529.00 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK    | 7788 | 1983-01-12 | 1113.00 |    NULL |     20 |
+|  7902 | FORD   | ANALYST  | 7566 | 1981-12-03 | 3089.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK    | 7782 | 1982-01-23 | 1321.00 |    NULL |     10 |
++-------+--------+----------+------+------------+---------+---------+--------+
+11 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------
+
+***Q.02
+1.
+
+Query:
+Select e.ename As "Employee Name",
+m.ename As "Manager Name",
+d.dname As "Department Name"
+From emp e Join emp m
+On e.mgr = m.empno
+Join dept d
+On e.deptno = d.deptno
+Where d.loc = 'NEW YORK';
+
+Output:
++---------------+--------------+-----------------+
+| Employee Name | Manager Name | Department Name |
++---------------+--------------+-----------------+
+| CLARK         | KING         | ACCOUNTING      |
+| MILLER        | CLARK        | ACCOUNTING      |
++---------------+--------------+-----------------+
+2 rows in set (0.00 sec)
+
+-------------------------------------------------------------------------------
+2.
+
+Query:
+Select d.dname, d.deptno, e.ename
+From dept d Join emp e
+On d.deptno = e.deptno
+Order By d.deptno, e.ename;
+
+Output:
++------------+--------+--------+
+| dname      | deptno | ename  |
++------------+--------+--------+
+| ACCOUNTING |     10 | CLARK  |
+| ACCOUNTING |     10 | KING   |
+| ACCOUNTING |     10 | MILLER |
+| RESEARCH   |     20 | ADAMS  |
+| RESEARCH   |     20 | FORD   |
+| RESEARCH   |     20 | JONES  |
+| RESEARCH   |     20 | SCOTT  |
+| RESEARCH   |     20 | SMITH  |
+| SALES      |     30 | ALLEN  |
+| SALES      |     30 | BLAKE  |
+| SALES      |     30 | JAMES  |
+| SALES      |     30 | MARTIN |
+| SALES      |     30 | TURNER |
+| SALES      |     30 | WARD   |
++------------+--------+--------+
+14 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------
+3.
+
+Query:
+Select e.ename, d.dname,
+Count(*) Over(Partition By d.deptno)
+As "Total Employees"
+From emp e Join dept d
+On e.deptno = d.deptno;
+
+Output:
++--------+------------+
+| ename  | dname      |
++--------+------------+
+| CLARK  | ACCOUNTING |
+| KING   | ACCOUNTING |
+| SMITH  | RESEARCH   |
+| JONES  | RESEARCH   |
+| SCOTT  | RESEARCH   |
+| ADAMS  | RESEARCH   |
+| FORD   | RESEARCH   |
+| ALLEN  | SALES      |
+| WARD   | SALES      |
+| MARTIN | SALES      |
+| BLAKE  | SALES      |
+| TURNER | SALES      |
+| JAMES  | SALES      |
++--------+------------+
+13 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------
+4.
+
+Query:
+Select ename As "Employee Name",
+sal*12 As "Annual Salary"
+From emp
+Order By sal*12 Desc;
+
+Output:
++---------------+---------------+
+| Employee Name | Annual Salary |
++---------------+---------------+
+| KING          |      62016.00 |
+| SCOTT         |      37068.00 |
+| FORD          |      37068.00 |
+| JONES         |      36756.00 |
+| BLAKE         |      35196.00 |
+| CLARK         |      30204.00 |
+| ALLEN         |      19596.00 |
+| TURNER        |      18348.00 |
+| MILLER        |      15852.00 |
+| WARD          |      15228.00 |
+| MARTIN        |      15228.00 |
+| ADAMS         |      13356.00 |
+| JAMES         |      11496.00 |
+| SMITH         |       9624.00 |
++---------------+---------------+
+14 rows in set (0.00 sec)
+
+------------------------------------------------------------------------------
+
+***Q.03
+
+Query:
+Delimiter //
+Create Function countEmp(dno int)
+Returns int
+Begin
+	Declare cnt int Default 0;
+	Select Count(*) Into cnt
+	From emp
+	Where deptno = dno;
+	Return cnt;
+End //
+Delimiter ;
+
+Output:
+mysql> Select countEmp(10) As "Employee Count";
++----------------+
+| Employee Count |
++----------------+
+|              3 |
++----------------+
+1 row in set (0.00 sec)
+
+------------------------------------------------------------------------------
+
+***Q.04
+
+Create Query:
+Create Table backup_emp
+As
+	Select * From emp;
+
+Output:
+mysql> Describe backup_emp;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| EMPNO    | int          | NO   |     | NULL    |       |
+| ENAME    | varchar(12)  | YES  |     | NULL    |       |
+| JOB      | varchar(9)   | YES  |     | NULL    |       |
+| MGR      | int          | YES  |     | NULL    |       |
+| HIREDATE | date         | YES  |     | NULL    |       |
+| SAL      | decimal(7,2) | YES  |     | NULL    |       |
+| COMM     | decimal(7,2) | YES  |     | NULL    |       |
+| DEPTNO   | int          | YES  |     | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+Trigger Query:
+Delimiter //
+Create Trigger backup
+Before Delete
+On emp
+For Each Row
+Begin
+	Insert Into backup_emp
+	Values(Old.empno, Old.ename,
+	       Old.job, Old.mgr,
+		   Old.hiredate, Old.sal,
+		   Old.comm, Old.deptno);
+End //
+Delimiter ;
+
+Output:
+mysql> Select * From emp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  802.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1633.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1269.00 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3063.00 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1269.00 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 2933.00 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2517.00 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3089.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5168.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1529.00 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1113.00 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 |  958.00 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3089.00 |    NULL |     20 |
+|  7934 | MILLER | CLERK     | 7782 | 1982-01-23 | 1321.00 |    NULL |     10 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+14 rows in set (0.00 sec)
+
+mysql> Select * From backup_emp;
+Empty set (0.00 sec)
+
+mysql> Delete From emp
+    -> Where empno = 7934;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * From emp;
++-------+--------+-----------+------+------------+---------+---------+--------+
+| EMPNO | ENAME  | JOB       | MGR  | HIREDATE   | SAL     | COMM    | DEPTNO |
++-------+--------+-----------+------+------------+---------+---------+--------+
+|  7369 | SMITH  | CLERK     | 7902 | 1980-12-17 |  802.00 |    NULL |     20 |
+|  7499 | ALLEN  | SALESMAN  | 7698 | 1981-02-20 | 1633.00 |  300.00 |     30 |
+|  7521 | WARD   | SALESMAN  | 7698 | 1981-02-22 | 1269.00 |  500.00 |     30 |
+|  7566 | JONES  | MANAGER   | 7839 | 1981-04-02 | 3063.00 |    NULL |     20 |
+|  7654 | MARTIN | SALESMAN  | 7698 | 1981-09-28 | 1269.00 | 1400.00 |     30 |
+|  7698 | BLAKE  | MANAGER   | 7839 | 1981-05-01 | 2933.00 |    NULL |     30 |
+|  7782 | CLARK  | MANAGER   | 7839 | 1981-06-09 | 2517.00 |    NULL |     10 |
+|  7788 | SCOTT  | ANALYST   | 7566 | 1982-12-09 | 3089.00 |    NULL |     20 |
+|  7839 | KING   | PRESIDENT | NULL | 1981-11-17 | 5168.00 |    NULL |     10 |
+|  7844 | TURNER | SALESMAN  | 7698 | 1981-09-08 | 1529.00 |    0.00 |     30 |
+|  7876 | ADAMS  | CLERK     | 7788 | 1983-01-12 | 1113.00 |    NULL |     20 |
+|  7900 | JAMES  | CLERK     | 7698 | 1981-12-03 |  958.00 |    NULL |     30 |
+|  7902 | FORD   | ANALYST   | 7566 | 1981-12-03 | 3089.00 |    NULL |     20 |
++-------+--------+-----------+------+------------+---------+---------+--------+
+13 rows in set (0.00 sec)
+
+mysql> Select * From backup_emp;
++-------+--------+-------+------+------------+---------+------+--------+
+| EMPNO | ENAME  | JOB   | MGR  | HIREDATE   | SAL     | COMM | DEPTNO |
++-------+--------+-------+------+------------+---------+------+--------+
+|  7934 | MILLER | CLERK | 7782 | 1982-01-23 | 1321.00 | NULL |     10 |
++-------+--------+-------+------+------------+---------+------+--------+
+1 row in set (0.00 sec)
+
+----------------------------------------------------------------------------------
+
+***Q.05
+
+Create Query & Output:
+test> show dbs
+
+Batch2    40.00 KiB
+admin     40.00 KiB
+batch_2  128.00 KiB
+config    72.00 KiB
+dac       56.00 KiB
+local     72.00 KiB
+test      72.00 KiB
+
+test> use sample_db
+
+switched to db sample_db
+
+sample_db> db.createCollection('my_col')
+
+{ ok: 1 }
+
+sample_db> show dbs
+
+Batch2      40.00 KiB
+admin       40.00 KiB
+batch_2    128.00 KiB
+config      72.00 KiB
+dac         56.00 KiB
+local       72.00 KiB
+sample_db    8.00 KiB
+test        72.00 KiB
+
+sample_db> show collections
+
+my_col
+
+sample_db> db.my_col.insert([{title: "MongoDB Overview",
+...                           description: "MongoDB is no SQL database",
+...                           by: "tutorials point",
+...                           url: "http://www.tutorialspoint.com",
+...                           tags: ["mongodb", "database", "NoSQL"],
+...                           likes: 100},
+...                          {title: "NoSQL Database",
+...                           description: "NoSQL database doesn't have tables",
+...                           by: "tutorials point",
+...                           url: "http://www.tutorialspoint.com",
+...                           tags: ["mongodb", "database", "NoSQL"],
+...                           likes: 20,
+...                           comments: [{user: "user1", message: "My first comment",
+...                                       dateCreated: new Date(2013, 11, 10, 2, 35),
+...                                       like: 0}]
+...                          }
+...                         ])
+
+DeprecationWarning: Collection.insert() is deprecated. Use insertOne, insertMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('67ecd3213f10b93283b71236'),
+    '1': ObjectId('67ecd3213f10b93283b71237')
+  }
+}
+
+sample_db> db.my_col.find()
+
+[
+  {
+    _id: ObjectId('67ecd3213f10b93283b71236'),
+    title: 'MongoDB Overview',
+    description: 'MongoDB is no SQL database',
+    by: 'tutorials point',
+    url: 'http://www.tutorialspoint.com',
+    tags: [ 'mongodb', 'database', 'NoSQL' ],
+    likes: 100
+  },
+  {
+    _id: ObjectId('67ecd3213f10b93283b71237'),
+    title: 'NoSQL Database',
+    description: "NoSQL database doesn't have tables",
+    by: 'tutorials point',
+    url: 'http://www.tutorialspoint.com',
+    tags: [ 'mongodb', 'database', 'NoSQL' ],
+    likes: 20,
+    comments: [
+      {
+        user: 'user1',
+        message: 'My first comment',
+        dateCreated: ISODate('2013-12-09T21:05:00.000Z'),
+        like: 0
+      }
+    ]
+  }
+]
+
+--------------------------------------------------------------------------------
+1.
+
+Query & Output:
+sample_db> db.my_col.find({likes: {$lt: 100}})
+
+[
+  {
+    _id: ObjectId('67ecd3213f10b93283b71237'),
+    title: 'NoSQL Database',
+    description: "NoSQL database doesn't have tables",
+    by: 'tutorials point',
+    url: 'http://www.tutorialspoint.com',
+    tags: [ 'mongodb', 'database', 'NoSQL' ],
+    likes: 20,
+    comments: [
+      {
+        user: 'user1',
+        message: 'My first comment',
+        dateCreated: ISODate('2013-12-09T21:05:00.000Z'),
+        like: 0
+      }
+    ]
+  }
+]
+
+---------------------------------------------------------------------------------
+2.
+
+Query & Output:
+sample_db> db.my_col.find({title: 'NoSQL Database'})
+
+[
+  {
+    _id: ObjectId('67ecd3213f10b93283b71237'),
+    title: 'NoSQL Database',
+    description: "NoSQL database doesn't have tables",
+    by: 'tutorials point',
+    url: 'http://www.tutorialspoint.com',
+    tags: [ 'mongodb', 'database', 'NoSQL' ],
+    likes: 20,
+    comments: [
+      {
+        user: 'user1',
+        message: 'My first comment',
+        dateCreated: ISODate('2013-12-09T21:05:00.000Z'),
+        like: 0
+      }
+    ]
+  }
+]
+
+-------------------------------------------------------------------------***END***--------------------------------------------------------------------------------------------------

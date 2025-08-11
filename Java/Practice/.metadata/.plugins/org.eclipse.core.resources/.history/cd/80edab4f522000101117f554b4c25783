@@ -1,0 +1,28 @@
+package com.cdac.acts.main;
+
+import java.util.Scanner;
+
+import com.cdac.acts.enums.ShoeType;
+
+public class ShoeTester 
+{
+	public static void main(String[] args)
+	{
+	try(Scanner scan = new Scanner(System.in))
+	{
+		String name;
+		String brand;
+		int ratings;
+		double price;
+		boolean availableingallery;
+		ShoeType shoetype;
+		String choice;
+		
+	}
+		do {
+			System.out.println("Enter name of Shoe :");
+			
+		}
+	}
+	
+}

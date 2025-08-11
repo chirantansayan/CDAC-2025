@@ -1,0 +1,15 @@
+package com.cdac.acts.strings;
+
+import java.util.Scanner;
+
+public class ReverseString
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		String input;
+		System.out.print("Enter a sentence: ");
+		input = scan.nextLine();
+		scan.close();
+	}
+}

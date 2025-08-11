@@ -1,0 +1,19 @@
+package com.cdac.acts.classes;
+
+import com.cdac.acts.interfaces.HashTable;
+import com.cdac.acts.classes.HashtableLL;
+
+public class HashTableOP {
+	public static void test01(HashTable ht) {
+		System.out.println("--------Inserting---------");
+		int[] keysToinsert = {10,11,12,13,14,15};
+		for(int key: keysToinsert) {
+			ht.insert(key);
+		}
+	}
+	public static void main(String[] args)
+	{
+		HashTableLL ht = new HashTableLL();
+		test01(ht);
+	}
+}

@@ -1,0 +1,121 @@
+package com.cdac.acts.wordNumber;
+
+import java.util.Scanner;
+
+public class NumberToWords
+{
+	public static void main(String[] args)
+	{
+		Scanner scan = new Scanner(System.in);
+		int number = 0, temp = number, digit = 0, ctr = 0;
+		String wordNum = "";
+		
+		System.out.print("Enter a number: ");
+		number = scan.nextInt();
+		
+		if(number<-99999 && number>99999)
+		{
+			System.out.println("Number is too BIG! or too SMALL!");
+		}
+		else
+		{	
+			temp = number;
+			while(temp != 0)
+			{
+				ctr++;
+				switch(ctr)
+				{
+				case 1:
+				{
+					switch(digit)
+					{
+					case 1:
+					{
+						wordNum = " One" + wordNum;
+					}
+					case 2:
+					{
+						wordNum = " Two" + wordNum;
+					}
+					case 3:
+					{
+						wordNum = " Three" + wordNum;
+					}
+					case 4:
+					{
+						wordNum = " Four" + wordNum;
+					}
+					case 5:
+					{
+						wordNum = " Five" + wordNum;
+					}
+					case 6:
+					{
+						wordNum = " Six" + wordNum;
+					}
+					case 7:
+					{
+						wordNum = " Seven" + wordNum;
+					}
+					case 8:
+					{
+						wordNum = " Eight" + wordNum;
+					}
+					case 9:
+					{
+						wordNum = " Nine" + wordNum;
+					}
+					}
+				}
+				case 2:
+				{
+					switch(digit)
+					{
+					case 1:
+					{
+						wordNum = " Ten" + wordNum;
+					}
+					case 2:
+					{
+						wordNum = " Twenty" + wordNum;
+					}
+					case 3:
+					{
+						wordNum = " Thirty" + wordNum;
+					}
+					case 4:
+					{
+						wordNum = " Fourty" + wordNum;
+					}
+					case 5:
+					{
+						wordNum = " Fifty" + wordNum;
+					}
+					case 6:
+					{
+						wordNum = " Sixty" + wordNum;
+					}
+					case 7:
+					{
+						wordNum = " Seventy" + wordNum;
+					}
+					case 8:
+					{
+						wordNum = " Eighty" + wordNum;
+					}
+					case 9:
+					{
+						wordNum = " Ninety" + wordNum;
+					}
+					}
+				}
+				
+				}
+				digit = temp % 10;
+				temp = temp / 10;
+			}
+		}
+		
+		scan.close();
+	}
+}

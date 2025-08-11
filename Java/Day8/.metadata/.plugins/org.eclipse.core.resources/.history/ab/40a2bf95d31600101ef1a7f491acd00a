@@ -1,0 +1,10 @@
+package com.cdac.acts.main;
+
+import com.cdac.acts.classes.accounts.CurrentAccount;
+
+public class MainAccount 
+{
+	for(int i =0; i<3; i++)
+	{
+	CurrentAccount current = new CurrentAccount(0, null, null, 0);
+}

@@ -1,0 +1,17 @@
+package com.cdac.acts.list;
+
+import java.util.ArrayList;
+
+public class list 
+{
+	public static ArrayList<Integer> getArrayList()
+	{
+	ArrayList<Integer> integerlist = new ArrayList<Integer>();
+	integerlist.add(10);
+	integerlist.add(20);
+	integerlist.add(30);
+	integerlist.add(40);
+	integerlist.add(50);
+	return integerlist;
+	}
+}

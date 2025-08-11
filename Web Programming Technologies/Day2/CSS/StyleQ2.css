@@ -1,0 +1,27 @@
+body{
+    background-color: rgb(114, 230, 139);
+    .great-vibes-regular {
+  font-family: "Great Vibes", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+}
+.maindiv{
+    background-color: aliceblue;
+    margin:200px;
+}
+.input1{
+    padding: 15px;
+    display: flex;
+    margin: 10px;
+    text-align: center;
+}
+
+.input{
+
+    background: #008700;
+    border: 0;
+    padding: 12px;
+    width: 90%;
+
+}

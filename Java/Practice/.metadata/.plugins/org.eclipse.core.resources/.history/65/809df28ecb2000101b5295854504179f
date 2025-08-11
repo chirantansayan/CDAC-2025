@@ -1,0 +1,8 @@
+package com.cdac.acts.practice.classes;
+
+import java.lang.management.RuntimeMXBean;
+
+public class ShoesException implements 
+{
+	
+}

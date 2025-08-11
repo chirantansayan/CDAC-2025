@@ -1,0 +1,9 @@
+package com.cdac.acts.interfaces;
+
+public interface Stack {
+	int push(int element);
+	void pop();
+	void peek();
+	void isEmpty();
+	void isFull();
+}
